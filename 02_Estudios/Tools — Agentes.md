@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 1
-ultimo_repaso: 2026-11-25
-proximo_repaso: 2026-11-26
+etapa_repaso: 2
+ultimo_repaso: 2026-12-07
+proximo_repaso: 2026-12-12
 fuente: "[[Escuelas/Escuela de AI/Agentes/Tools|Tools (Agentes)]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Tools|Tools]] del curso de agentes (Escuela de AI, prioridad critica). No es la nota de Tools del arco Vercel AI SDK, que sigue fuera de repaso. Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · What are Tools?](https://huggingface.co/learn/agents-course/unit1/tools), [HF · Actions](https://huggingface.co/learn/agents-course/unit1/actions), [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) y [Model Context Protocol](https://modelcontextprotocol.io/introduction) (consultadas 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[Think Act Observe ReAct — Agentes]].
@@ -42,3 +42,11 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Tools|Tools]] del curso de agentes
 - **Día de curva:** etapa 0 (primera práctica). Las dos preguntas evaluadas correctas por reconocimiento. Avanza a etapa 1, próximo 2026-11-26.
 - **Orden 3, cómo llega una tool y quién la ejecuta:** resultado correcto (opción C) · ayuda ninguna · autocorreccion false.
 - **Orden 4, definición de la tool «rendimiento de los últimos N meses»:** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+
+## Repaso
+
+- **Fecha:** 2026-12-07 (America/Buenos_Aires), ~21:26, repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 1 (prevista 2026-11-26, 11 días de atraso). Correcta por reconocimiento. Avanza a etapa 2, próximo 2026-12-12.
+- **Orden 6, pregunta 4 (quién ejecuta la tool):** resultado correcto (opción C) · ayuda ninguna · autocorreccion false. El LLM solo escribe qué tool y con qué argumentos; el agente (harness) la ejecuta y ahí van los controles.
+- **Transferencia:** no hubo.
+- **Pendiente:** pregunta 1 (reserva) no evaluada.

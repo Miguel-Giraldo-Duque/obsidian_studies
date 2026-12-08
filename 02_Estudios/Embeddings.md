@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-22
-etapa_repaso: 1
-ultimo_repaso: 2026-11-25
-proximo_repaso: 2026-11-26
+etapa_repaso: 2
+ultimo_repaso: 2026-12-07
+proximo_repaso: 2026-12-12
 fuente: "[[Escuelas/Escuela de AI/Embeddings]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Embeddings|Embeddings]] (Escuela de AI, prioridad critica). Generada el 2026-11-22 tras el cambio a práctica/evaluación sin Cornell. Contraste con [Gemini API · Embeddings](https://ai.google.dev/gemini-api/docs/embeddings) (consultada 2026-11-22).
@@ -65,3 +65,16 @@ Práctica de [[Escuelas/Escuela de AI/Embeddings|Embeddings]] (Escuela de AI, pr
 ### Dudas emergentes
 
 - 2026-11-25 · pregunta_origen: P4 rey−hombre+mujer · duda_literal: «Pero eso tiene realmente sentido en el comportamiento real de los embeddings o qué?» · contexto_situacion: tras la explicación con números de juguete · clasificacion: ampliacion_no_cubierta
+
+## Repaso
+
+- **Fecha:** 2026-12-07 (America/Buenos_Aires), ~21:26, repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento de todas las preguntas sin ayuda.
+- **Día de curva:** etapa 1 (prevista 2026-11-26, 11 días de atraso). Tres de cuatro correctas por reconocimiento; P4a incorrecta en el primer intento. Avanza a etapa 2, próximo 2026-12-12.
+- **Orden 1, pregunta 1 (qué es un embedding):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+- **Orden 2, pregunta 4a (rey − hombre, qué queda):** resultado incorrecto (opción C) · ayuda ninguna en el primer intento; después se le dio la respuesta como corrección · autocorreccion true. Eligió «queda la idea de persona, porque se quita el poder». Al reexplicar sin leer: «quedaría la realeza, porque le quitamos el factor de hombre». La re-explicación posterior no convierte el primer intento en acierto.
+- **Orden 3, pregunta 4b (+ mujer ≈ reina):** resultado correcto (opción C) · ayuda ninguna · autocorreccion false.
+- **Orden 4, pregunta 2 (usos de los embeddings):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false. El pendiente del 25/11 (pregunta 2 sin evaluar) quedó cubierto por reconocimiento.
+- **Nota de curva:** P4a falló el 22/11, el 25/11 y el 07/12: conviene partirla más (avisar al Maestro).
+- **Transferencia:** no hubo.
+- **Pendiente:** preguntas 1 y 4 siguen sin evaluarse en respuesta libre (hoy salieron por reconocimiento).
+- **Pregunta para mañana:** sin releer, explicá qué hace cada paso de rey − hombre + mujer y por qué terminás cerca de reina.
