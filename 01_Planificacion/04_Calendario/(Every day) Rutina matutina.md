@@ -7,10 +7,9 @@ startRecur: 2026-11-10
 startTime: 07:00
 endTime: 08:00
 timezone: America/Buenos_Aires
-skipDates: []
+skipDates: ["2026-12-06"]
 category: Rutina
 ---
-
 # Rutina matutina (07:00–08:00)
 
 Cadena AM compacta. Canon: [[01_Planificacion/Mapa_Cues_Habitos]].

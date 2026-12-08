@@ -2,6 +2,7 @@
 tags:
   - sesion-estudio
 estudio_estado: raw
+prioridad: standby
 fecha_raw: 2026-11-03
 fecha_cornell: ""
 fuente: ""

@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-06-29
+prioridad: standby
 ---
 Preguntas y respuestas para fijar los conceptos de [[Aprender de tus experiencias]], dentro del bloque *Manejo de errores* de _El mito del carisma_.
 

@@ -2,6 +2,7 @@
 tags:
   - sesion-estudio
 estudio_estado: cards
+prioridad: standby
 fecha_raw: 2026-10-27
 fecha_cornell: 2026-10-30
 fuente: ""

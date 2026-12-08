@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-06-01
+prioridad: standby
 ---
 Aquí tienes una lista de preguntas y respuestas diseñadas para fortalecer y enriquecer tus notas, integrando los conceptos técnicos del libro _El mito del carisma_ y las investigaciones sobre psicología del poder y la autocompasión:
 

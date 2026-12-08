@@ -1,9 +1,10 @@
 ---
 tags:
   - sesion-estudio
-estudio_estado: raw
+estudio_estado: cards
+prioridad: standby
 fecha_raw: 2026-11-05
-fecha_cornell: ""
+fecha_cornell: 2026-11-25
 fuente: ""
 ---
 # Sesión estudio — Sin título

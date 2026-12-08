@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-06-29
+prioridad: standby
 ---
 Preguntas y respuestas sobre [[Método de aprendizaje éxitos y errores OMA optimizado]]: el sistema de feedback loop (Oportunidad–Motivación–Habilidad) para aprender de éxitos y errores sin activar los sesgos defensivos.
 

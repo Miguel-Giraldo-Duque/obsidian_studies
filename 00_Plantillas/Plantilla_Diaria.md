@@ -19,484 +19,469 @@ vowIds1: []
 # 🧠 Dashboard Diario: <% tp.file.title %>
 
 ## Misiones pendientes días Anteriores
-> [!warning] Tareas de esta semana que quedaron sin marcar 
+> Inbox: `scheduled` **antes de hoy**, aún abiertas. Check → completa por **id** (no por texto).
+
 ```dataviewjs
-function prioNivel(text) {
-    const raw = String(text || "");
-    if (/\^{3}/.test(raw)) return 3;
-    if (/\^{2}/.test(raw)) return 2;
-    if (/\^/.test(raw)) return 1;
-    return 0;
+const INBOX_PATH = "01_Planificacion/02_Semanal/Inbox.md";
+const SKIP = new Set(["Hecho", "Backlog"]);
+function field(raw, key) {
+    const m = String(raw || "").match(new RegExp("\\[" + key + "::\\s*([^\\]]*)\\]", "i"));
+    return m ? m[1].trim() : "";
 }
-function prioTag(n) {
-    return n === 3 ? "^^^" : n === 2 ? "^^" : n === 1 ? "^" : "";
+function cleanText(raw) {
+    return String(raw || "").replace(/\[(\w+)::\s*[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
 }
-function prioClean(text) {
-    return String(text || "")
-        .replace(/\*{0,2}\^{1,3}\*{0,2}/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+function escapeRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function normPath(p) {
-    return String(p || "").replace(/\\/g, "/");
+function stampNow() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-function normTaskText(s) {
-    return String(s || "")
-        .replace(/\*{0,2}\^{1,3}\*{0,2}/g, "")
-        .replace(/\*\*/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .toLowerCase();
-}
-function getMarkdownViewFor(path) {
-    const target = normPath(path);
-    for (const leaf of app.workspace.getLeavesOfType("markdown")) {
-        const view = leaf.view;
-        if (view?.file && normPath(view.file.path) === target) return view;
+function sectionBounds(lines, name) {
+    const re = new RegExp("^##\\s+" + escapeRe(name) + "\\s*$");
+    const headIdx = lines.findIndex((l) => re.test(l));
+    if (headIdx < 0) return null;
+    let sectionEnd = lines.length;
+    for (let i = headIdx + 1; i < lines.length; i++) {
+        if (/^##\s/.test(lines[i]) || /^#\s/.test(lines[i])) { sectionEnd = i; break; }
     }
-    return null;
+    return { headIdx, sectionEnd };
 }
-async function readSemanalLines(path) {
-    const view = getMarkdownViewFor(path);
-    if (view?.editor) return view.editor.getValue().split("\n");
-    const af = app.vault.getAbstractFileByPath(normPath(path));
-    if (!af) return null;
-    return (await app.vault.read(af)).split("\n");
+function taskLineDone(body, stamp, proy) {
+    const text = cleanText(body);
+    const id = field(body, "id");
+    const parent = field(body, "parent");
+    const origen = field(body, "origen");
+    const cuando = field(body, "cuando");
+    const scheduled = field(body, "scheduled");
+    const prio = field(body, "prio_dia");
+    const estim = field(body, "estim_min");
+    const e = field(body, "e") || "3";
+    const t = field(body, "t") || "3";
+    const i = field(body, "i") || "3";
+    return `- [x] ${text} [id:: ${id}]${parent ? ` [parent:: ${parent}]` : ""} [estado:: hecha]${origen ? ` [origen:: ${origen}]` : ""}${cuando ? ` [cuando:: ${cuando}]` : ""}${scheduled ? ` [scheduled:: ${scheduled}]` : ""}${prio ? ` [prio_dia:: ${prio}]` : ""}${estim ? ` [estim_min:: ${estim}]` : ""}${proy ? ` [proy:: ${proy}]` : ""} [done:: ${stamp}] [e:: ${e}] [t:: ${t}] [i:: ${i}]`;
 }
-async function writeSemanalLines(path, lines) {
-    const next = lines.join("\n");
-    const view = getMarkdownViewFor(path);
-    if (view?.editor) {
-        view.editor.setValue(next);
-        // Sin save, Dataview no reindexa y Live Preview puede revertir.
-        if (typeof view.save === "function") await view.save();
-        return true;
+async function completeByIds(ids) {
+    const idSet = new Set(ids);
+    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
+    if (!af) return;
+    let lines = (await app.vault.read(af)).split("\n");
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (pid && idSet.has(pid) && iid) idSet.add(iid);
     }
-    const af = app.vault.getAbstractFileByPath(normPath(path));
-    if (!af) return false;
-    await app.vault.modify(af, next);
-    return true;
-}
-const TASK_RE = /^(\s*(?:>\s*)?- )\[[^\]]*\]/;
-function applyToggle(line, done) {
-    if (!TASK_RE.test(line)) return null;
-    return line.replace(TASK_RE, `$1[${done ? "x" : " "}]`);
-}
-function lineMatchesTask(line, taskText) {
-    if (!taskText) return true;
-    const needle = normTaskText(taskText);
-    if (!needle) return true;
-    const body = normTaskText(line.replace(TASK_RE, ""));
-    return body.includes(needle) || needle.includes(body);
-}
-async function toggleSemanal(path, line, done, taskText) {
-    try {
-        const lines = await readSemanalLines(path);
-        if (!lines) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
+    const openByParent = {};
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (pid && iid) {
+            if (!openByParent[pid]) openByParent[pid] = [];
+            openByParent[pid].push(iid);
         }
-        let i = line - 1;
-        let next = null;
-        if (i >= 0 && i < lines.length && TASK_RE.test(lines[i]) && lineMatchesTask(lines[i], taskText)) {
-            next = applyToggle(lines[i], done);
-        }
-        if (next == null && taskText) {
-            const needle = normTaskText(taskText);
-            i = lines.findIndex((l) => TASK_RE.test(l) && normTaskText(l.replace(TASK_RE, "")) === needle);
-            if (i < 0) {
-                i = lines.findIndex((l) => {
-                    if (!TASK_RE.test(l)) return false;
-                    const body = normTaskText(l.replace(TASK_RE, ""));
-                    return body.includes(needle) || needle.includes(body);
-                });
-            }
-            if (i >= 0) next = applyToggle(lines[i], done);
-        }
-        if (next == null || i < 0) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
-        }
-        lines[i] = next;
-        const ok = await writeSemanalLines(path, lines);
-        if (!ok) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
-        }
-        return true;
-    } catch (e) {
-        console.error(e);
-        new Notice("No pude marcar la misión en la semanal");
-        return false;
     }
-}
-function stylePrioBadge(el, n) {
-    el.style.fontFamily = "var(--font-monospace)";
-    el.style.fontWeight = "800";
-    el.style.flex = "0 0 auto";
-    el.style.letterSpacing = "0.06em";
-    el.style.fontSize = n === 3 ? "0.82em" : "0.78em";
-    el.style.padding = "3px 9px";
-    el.style.borderRadius = "999px";
-    el.style.minWidth = "3em";
-    el.style.textAlign = "center";
-    el.style.lineHeight = "1.35";
-    el.style.border = "1px solid transparent";
-    if (n === 3) {
-        el.style.background = "rgba(245, 197, 66, 0.22)";
-        el.style.color = "#f0c14b";
-        el.style.borderColor = "rgba(245, 197, 66, 0.75)";
-        el.style.boxShadow = "0 0 10px rgba(245, 197, 66, 0.35)";
-        el.title = "Main · máxima prioridad";
-    } else if (n === 2) {
-        el.style.background = "rgba(126, 184, 255, 0.18)";
-        el.style.color = "#7eb8ff";
-        el.style.borderColor = "rgba(126, 184, 255, 0.6)";
-        el.style.boxShadow = "0 0 6px rgba(126, 184, 255, 0.22)";
-        el.title = "Side · alta";
-    } else if (n === 1) {
-        el.style.background = "rgba(110, 207, 150, 0.16)";
-        el.style.color = "#6bcf8e";
-        el.style.borderColor = "rgba(110, 207, 150, 0.5)";
-        el.title = "Quest · importante";
-    } else {
-        el.style.background = "transparent";
-        el.style.color = "var(--text-faint)";
-        el.style.borderColor = "var(--background-modifier-border)";
-        el.style.opacity = "0.55";
-        el.title = "Secundaria";
+    for (const [pid, kids] of Object.entries(openByParent)) {
+        if (kids.every((k) => idSet.has(k))) idSet.add(pid);
     }
+    const stamp = stampNow();
+    const moved = [];
+    const next = [];
+    let section = "";
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) section = hm[1].trim();
+        if (!/^\s*- \[ \]/.test(line)) { next.push(line); continue; }
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const iid = field(body, "id");
+        if (iid && idSet.has(iid)) {
+            const proy = SKIP.has(section) ? (field(body, "proy") || "") : section;
+            moved.push(taskLineDone(body, stamp, proy));
+            continue;
+        }
+        next.push(line);
+    }
+    const bounds = sectionBounds(next, "Hecho");
+    if (!bounds) next.push("", "## Hecho", ...moved);
+    else next.splice(bounds.sectionEnd, 0, ...moved);
+    await app.vault.modify(af, next.join("\n"));
+    window.__lastCompletedIds = [...idSet];
 }
-function renderMisiones(tasks, path, opts = {}) {
-    const removeWhenDone = !!opts.removeWhenDone;
-    const list = [...tasks].sort((a, b) => {
-        const d = prioNivel(b.text) - prioNivel(a.text);
-        if (d !== 0) return d;
-        return (a.line || 0) - (b.line || 0);
-    });
+
+const hoyStr = dv.current().file.name;
+const hoy = moment(hoyStr, "YYYY-MM-DD");
+(async () => {
+    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
+    if (!af || !hoy.isValid()) {
+        dv.paragraph("_Sin Inbox o fecha inválida._");
+        return;
+    }
+    const lines = (await app.vault.read(af)).split("\n");
+    let current = "";
+    const rows = [];
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) { current = hm[1].trim(); continue; }
+        if (!current || SKIP.has(current)) continue;
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const scheduled = field(body, "scheduled");
+        if (!scheduled) continue;
+        const d = moment(scheduled, "YYYY-MM-DD");
+        if (!d.isValid() || !d.isBefore(hoy, "day")) continue;
+        rows.push({
+            id: field(body, "id"),
+            text: cleanText(body),
+            proyecto: current,
+            scheduled,
+            parent: field(body, "parent"),
+        });
+    }
+    if (!rows.length) {
+        dv.paragraph("✅ Sin pendientes de días anteriores en Inbox.");
+        return;
+    }
     const wrap = dv.el("div");
-    for (const t of list) {
-        const n = prioNivel(t.text);
+    for (const r of rows.sort((a, b) => a.scheduled.localeCompare(b.scheduled))) {
         const row = wrap.createEl("div");
-        row.style.display = "flex";
-        row.style.gap = "10px";
-        row.style.alignItems = "center";
-        row.style.margin = "4px 0";
-        row.style.padding = n === 3 ? "5px 8px" : "3px 6px";
-        row.style.borderRadius = "8px";
-        if (n === 3) {
-            row.style.background = "rgba(245, 197, 66, 0.07)";
-            row.style.outline = "1px solid rgba(245, 197, 66, 0.22)";
-        } else if (n === 2) {
-            row.style.background = "rgba(126, 184, 255, 0.05)";
-        }
+        row.style.cssText = "display:flex;gap:8px;align-items:center;margin:4px 0";
         const chk = row.createEl("input");
         chk.type = "checkbox";
-        chk.checked = !!t.completed;
         chk.addEventListener("change", async () => {
-            const done = chk.checked;
-            chk.disabled = true;
-            const ok = await toggleSemanal(path, t.line, done, t.text);
-            if (!ok) {
-                chk.checked = !done;
-                chk.disabled = false;
-                return;
-            }
-            if (done && removeWhenDone) {
-                row.remove();
-                if (!wrap.querySelector("input[type='checkbox']")) {
-                    wrap.createEl("p", { text: "✅ ¡Todo al día, no hay pendientes de días anteriores!" });
-                }
-                return;
-            }
-            chk.disabled = false;
+            if (!chk.checked || !r.id) return;
+            await completeByIds([r.id]);
+            new Notice("Completada en Inbox");
+            row.style.opacity = "0.4";
+            row.style.textDecoration = "line-through";
         });
-        const tag = row.createEl("span", { text: prioTag(n) || "·" });
-        stylePrioBadge(tag, n);
-        const label = row.createEl("span", { text: prioClean(t.text) || "(sin texto)" });
-        label.style.flex = "1 1 auto";
-        if (n === 3) label.style.fontWeight = "600";
-        if (n === 0) label.style.opacity = "0.72";
+        const label = row.createEl("span", {
+            text: `${r.scheduled} · ${r.proyecto} · ${r.text}${r.parent ? " (sub)" : ""}`,
+        });
+        label.style.flex = "1";
     }
-    return list.length > 0;
-}
-
-let hoyStr = dv.current().file.name;
-let fechaNota = moment(hoyStr, "YYYY-MM-DD");
-
-if (fechaNota.isValid()) {
-    let numeroSemanaISO = String(fechaNota.isoWeek()).padStart(2, '0');
-    let nombreSemana = fechaNota.format("YYYY") + "-W" + numeroSemanaISO;
-    let sem = dv.pages("#sprint/semanal").find(p =>
-        p.file.name.toLowerCase().includes(nombreSemana.toLowerCase())
-    );
-
-    if (sem) {
-        let cache = app.metadataCache.getFileCache(
-            app.vault.getAbstractFileByPath(sem.file.path)
-        );
-
-        let headingsAnteriores = (cache.headings || [])
-            .map(h => h.heading)
-            .filter(h => {
-                let match = h.match(/^(\d{4}-\d{2}-\d{2})/);
-                if (!match) return false;
-                let fechaHeading = moment(match[1], "YYYY-MM-DD");
-                return fechaHeading.isValid() && fechaHeading.isBefore(fechaNota, 'day');
-            });
-
-        if (headingsAnteriores.length === 0) {
-            dv.paragraph("✅ No hay días anteriores en esta semana.");
-        } else {
-            let tareasPendientes = sem.file.tasks.where(t => {
-                if (t.completed) return false;
-                if (t.text.startsWith("habito")) return false;
-                let subpath = t.section?.subpath || "";
-                return headingsAnteriores.some(h => subpath.startsWith(h.substring(0, 10)));
-            });
-
-            if (!renderMisiones(tareasPendientes, sem.file.path, { removeWhenDone: true })) {
-                dv.paragraph("✅ ¡Todo al día, no hay pendientes de días anteriores!");
-            }
-        }
-    } else {
-        dv.paragraph("❌ No se encontró la semana: " + nombreSemana);
-    }
-}
+})().catch((e) => { console.error(e); dv.paragraph("_Error pendientes._"); });
 ```
 
 ---
 
 ## Misiones de hoy
-> [!info] Bloque de hoy 
+> Inbox con `scheduled` = **hoy**. Check actualiza por **id**. Cupo = bloques calendario × proyecto. Carga = `estim_min × 2`.
+
 ```dataviewjs
-function prioNivel(text) {
-    const raw = String(text || "");
-    if (/\^{3}/.test(raw)) return 3;
-    if (/\^{2}/.test(raw)) return 2;
-    if (/\^/.test(raw)) return 1;
-    return 0;
+const INBOX_PATH = "01_Planificacion/02_Semanal/Inbox.md";
+const CAL_ROOT = "01_Planificacion/04_Calendario";
+const SKIP = new Set(["Hecho", "Backlog"]);
+const CARGA_FACTOR = 2;
+function field(raw, key) {
+    const m = String(raw || "").match(new RegExp("\\[" + key + "::\\s*([^\\]]*)\\]", "i"));
+    return m ? m[1].trim() : "";
 }
-function prioTag(n) {
-    return n === 3 ? "^^^" : n === 2 ? "^^" : n === 1 ? "^" : "";
+function cleanText(raw) {
+    return String(raw || "").replace(/\[(\w+)::\s*[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
 }
-function prioClean(text) {
-    return String(text || "")
-        .replace(/\*{0,2}\^{1,3}\*{0,2}/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+function escapeRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function normPath(p) {
-    return String(p || "").replace(/\\/g, "/");
+function stampNow() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-function normTaskText(s) {
-    return String(s || "")
-        .replace(/\*{0,2}\^{1,3}\*{0,2}/g, "")
-        .replace(/\*\*/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .toLowerCase();
+function parseMin(t) {
+    const m = String(t || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return null;
+    return Number(m[1]) * 60 + Number(m[2]);
 }
-function getMarkdownViewFor(path) {
-    const target = normPath(path);
-    for (const leaf of app.workspace.getLeavesOfType("markdown")) {
-        const view = leaf.view;
-        if (view?.file && normPath(view.file.path) === target) return view;
+function sectionBounds(lines, name) {
+    const re = new RegExp("^##\\s+" + escapeRe(name) + "\\s*$");
+    const headIdx = lines.findIndex((l) => re.test(l));
+    if (headIdx < 0) return null;
+    let sectionEnd = lines.length;
+    for (let i = headIdx + 1; i < lines.length; i++) {
+        if (/^##\s/.test(lines[i]) || /^#\s/.test(lines[i])) { sectionEnd = i; break; }
     }
-    return null;
+    return { headIdx, sectionEnd };
 }
-async function readSemanalLines(path) {
-    const view = getMarkdownViewFor(path);
-    if (view?.editor) return view.editor.getValue().split("\n");
-    const af = app.vault.getAbstractFileByPath(normPath(path));
-    if (!af) return null;
-    return (await app.vault.read(af)).split("\n");
+function taskLineDone(body, stamp, proy) {
+    const text = cleanText(body);
+    const id = field(body, "id");
+    const parent = field(body, "parent");
+    const origen = field(body, "origen");
+    const cuando = field(body, "cuando");
+    const scheduled = field(body, "scheduled");
+    const prio = field(body, "prio_dia");
+    const estim = field(body, "estim_min");
+    const e = field(body, "e") || "3";
+    const t = field(body, "t") || "3";
+    const i = field(body, "i") || "3";
+    return `- [x] ${text} [id:: ${id}]${parent ? ` [parent:: ${parent}]` : ""} [estado:: hecha]${origen ? ` [origen:: ${origen}]` : ""}${cuando ? ` [cuando:: ${cuando}]` : ""}${scheduled ? ` [scheduled:: ${scheduled}]` : ""}${prio ? ` [prio_dia:: ${prio}]` : ""}${estim ? ` [estim_min:: ${estim}]` : ""}${proy ? ` [proy:: ${proy}]` : ""} [done:: ${stamp}] [e:: ${e}] [t:: ${t}] [i:: ${i}]`;
 }
-async function writeSemanalLines(path, lines) {
-    const next = lines.join("\n");
-    const view = getMarkdownViewFor(path);
-    if (view?.editor) {
-        view.editor.setValue(next);
-        // Sin save, Dataview no reindexa y Live Preview puede revertir.
-        if (typeof view.save === "function") await view.save();
-        return true;
+function taskLineOpen(r) {
+    const parent = r.parent ? ` [parent:: ${r.parent}]` : "";
+    const origen = r.origen ? ` [origen:: ${r.origen}]` : "";
+    const cuando = r.cuando ? ` [cuando:: ${r.cuando}]` : "";
+    const scheduled = r.scheduled ? ` [scheduled:: ${r.scheduled}]` : "";
+    const prio = r.prio_dia ? ` [prio_dia:: ${r.prio_dia}]` : "";
+    const estim = (r.estim_min != null && r.estim_min !== "") ? ` [estim_min:: ${r.estim_min}]` : "";
+    return `- [ ] ${r.text} [id:: ${r.id}]${parent} [estado:: ${r.estado}]${origen}${cuando}${scheduled}${prio}${estim} [e:: ${r.e}] [t:: ${r.t}] [i:: ${r.i}]`;
+}
+async function completeByIds(ids) {
+    const idSet = new Set(ids);
+    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
+    if (!af) return;
+    let lines = (await app.vault.read(af)).split("\n");
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (pid && idSet.has(pid) && iid) idSet.add(iid);
     }
-    const af = app.vault.getAbstractFileByPath(normPath(path));
-    if (!af) return false;
-    await app.vault.modify(af, next);
-    return true;
-}
-const TASK_RE = /^(\s*(?:>\s*)?- )\[[^\]]*\]/;
-function applyToggle(line, done) {
-    if (!TASK_RE.test(line)) return null;
-    return line.replace(TASK_RE, `$1[${done ? "x" : " "}]`);
-}
-function lineMatchesTask(line, taskText) {
-    if (!taskText) return true;
-    const needle = normTaskText(taskText);
-    if (!needle) return true;
-    const body = normTaskText(line.replace(TASK_RE, ""));
-    return body.includes(needle) || needle.includes(body);
-}
-async function toggleSemanal(path, line, done, taskText) {
-    try {
-        const lines = await readSemanalLines(path);
-        if (!lines) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
+    const openByParent = {};
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (pid && iid) {
+            if (!openByParent[pid]) openByParent[pid] = [];
+            openByParent[pid].push(iid);
         }
-        let i = line - 1;
-        let next = null;
-        if (i >= 0 && i < lines.length && TASK_RE.test(lines[i]) && lineMatchesTask(lines[i], taskText)) {
-            next = applyToggle(lines[i], done);
-        }
-        if (next == null && taskText) {
-            const needle = normTaskText(taskText);
-            i = lines.findIndex((l) => TASK_RE.test(l) && normTaskText(l.replace(TASK_RE, "")) === needle);
-            if (i < 0) {
-                i = lines.findIndex((l) => {
-                    if (!TASK_RE.test(l)) return false;
-                    const body = normTaskText(l.replace(TASK_RE, ""));
-                    return body.includes(needle) || needle.includes(body);
-                });
-            }
-            if (i >= 0) next = applyToggle(lines[i], done);
-        }
-        if (next == null || i < 0) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
-        }
-        lines[i] = next;
-        const ok = await writeSemanalLines(path, lines);
-        if (!ok) {
-            new Notice("No pude marcar la misión en la semanal");
-            return false;
-        }
-        return true;
-    } catch (e) {
-        console.error(e);
-        new Notice("No pude marcar la misión en la semanal");
-        return false;
     }
-}
-function stylePrioBadge(el, n) {
-    el.style.fontFamily = "var(--font-monospace)";
-    el.style.fontWeight = "800";
-    el.style.flex = "0 0 auto";
-    el.style.letterSpacing = "0.06em";
-    el.style.fontSize = n === 3 ? "0.82em" : "0.78em";
-    el.style.padding = "3px 9px";
-    el.style.borderRadius = "999px";
-    el.style.minWidth = "3em";
-    el.style.textAlign = "center";
-    el.style.lineHeight = "1.35";
-    el.style.border = "1px solid transparent";
-    if (n === 3) {
-        el.style.background = "rgba(245, 197, 66, 0.22)";
-        el.style.color = "#f0c14b";
-        el.style.borderColor = "rgba(245, 197, 66, 0.75)";
-        el.style.boxShadow = "0 0 10px rgba(245, 197, 66, 0.35)";
-        el.title = "Main · máxima prioridad";
-    } else if (n === 2) {
-        el.style.background = "rgba(126, 184, 255, 0.18)";
-        el.style.color = "#7eb8ff";
-        el.style.borderColor = "rgba(126, 184, 255, 0.6)";
-        el.style.boxShadow = "0 0 6px rgba(126, 184, 255, 0.22)";
-        el.title = "Side · alta";
-    } else if (n === 1) {
-        el.style.background = "rgba(110, 207, 150, 0.16)";
-        el.style.color = "#6bcf8e";
-        el.style.borderColor = "rgba(110, 207, 150, 0.5)";
-        el.title = "Quest · importante";
-    } else {
-        el.style.background = "transparent";
-        el.style.color = "var(--text-faint)";
-        el.style.borderColor = "var(--background-modifier-border)";
-        el.style.opacity = "0.55";
-        el.title = "Secundaria";
+    for (const [pid, kids] of Object.entries(openByParent)) {
+        if (kids.every((k) => idSet.has(k))) idSet.add(pid);
     }
+    const stamp = stampNow();
+    const moved = [];
+    const next = [];
+    let section = "";
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) section = hm[1].trim();
+        if (!/^\s*- \[ \]/.test(line)) { next.push(line); continue; }
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const iid = field(body, "id");
+        if (iid && idSet.has(iid)) {
+            const proy = SKIP.has(section) ? (field(body, "proy") || "") : section;
+            moved.push(taskLineDone(body, stamp, proy));
+            continue;
+        }
+        next.push(line);
+    }
+    const bounds = sectionBounds(next, "Hecho");
+    if (!bounds) next.push("", "## Hecho", ...moved);
+    else next.splice(bounds.sectionEnd, 0, ...moved);
+    await app.vault.modify(af, next.join("\n"));
+    window.__lastCompletedIds = [...idSet];
 }
-function renderMisiones(tasks, path, opts = {}) {
-    const removeWhenDone = !!opts.removeWhenDone;
-    const list = [...tasks].sort((a, b) => {
-        const d = prioNivel(b.text) - prioNivel(a.text);
-        if (d !== 0) return d;
-        return (a.line || 0) - (b.line || 0);
-    });
+async function restoreByIds(ids) {
+    if (!ids || !ids.length) {
+        new Notice("Nada para deshacer");
+        return;
+    }
+    const idSet = new Set(ids);
+    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
+    if (!af) return;
+    let lines = (await app.vault.read(af)).split("\n");
+    const restored = [];
+    const next = [];
+    let section = "";
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) section = hm[1].trim();
+        if (!/^\s*- \[[xX]\]/.test(line)) { next.push(line); continue; }
+        const body = line.replace(/^\s*- \[[xX]\]\s*/, "");
+        const iid = field(body, "id");
+        const pid = field(body, "parent");
+        if (!(iid && idSet.has(iid)) && !(pid && idSet.has(pid))) { next.push(line); continue; }
+        if (iid) idSet.add(iid);
+        const proy = field(body, "proy") || (section !== "Hecho" ? section : "Qnow web");
+        const scheduled = field(body, "scheduled");
+        restored.push({
+            id: iid,
+            parent: field(body, "parent"),
+            text: cleanText(body),
+            proyecto: proy,
+            estado: scheduled ? "activa" : "inbox",
+            origen: field(body, "origen"),
+            cuando: field(body, "cuando"),
+            scheduled,
+            prio_dia: field(body, "prio_dia"),
+            estim_min: field(body, "estim_min"),
+            e: field(body, "e") || "3",
+            t: field(body, "t") || "3",
+            i: field(body, "i") || "3",
+        });
+    }
+    if (!restored.length) {
+        new Notice("No encontré esas ids en Hecho");
+        return;
+    }
+    const byProy = {};
+    for (const r of restored) {
+        if (!byProy[r.proyecto]) byProy[r.proyecto] = [];
+        byProy[r.proyecto].push(r);
+    }
+    let out = next.slice();
+    for (const [proy, rows] of Object.entries(byProy)) {
+        let bounds = sectionBounds(out, proy);
+        const block = rows.map((r) => taskLineOpen(r));
+        if (!bounds) {
+            const hechoIdx = out.findIndex((l) => /^##\s+Hecho\b/.test(l));
+            const insertAt = hechoIdx >= 0 ? hechoIdx : out.length;
+            out = out.slice(0, insertAt).concat([`## ${proy}`, ...block, ""], out.slice(insertAt));
+        } else {
+            out = out.slice(0, bounds.sectionEnd).concat(block, out.slice(bounds.sectionEnd));
+        }
+    }
+    await app.vault.modify(af, out.join("\n"));
+    window.__lastCompletedIds = null;
+    new Notice(`Deshecho · ${restored.length} tarea(s)`);
+}
+function cupoHoy(hoyStr) {
+    const map = {};
+    const folder = app.vault.getAbstractFileByPath(CAL_ROOT);
+    if (!folder) return map;
+    const files = [];
+    const walk = (node) => {
+        if (node.children) for (const c of node.children) walk(c);
+        else if (node.path && node.path.endsWith(".md") && !node.path.includes("/ActivityWatch/")) files.push(node);
+    };
+    walk(folder);
+    for (const f of files) {
+        const fm = app.metadataCache.getFileCache(f)?.frontmatter;
+        if (!fm || !fm.proyecto) continue;
+        const proy = String(fm.proyecto).trim();
+        const a = parseMin(fm.startTime);
+        const b = parseMin(fm.endTime);
+        if (a == null || b == null || b <= a) continue;
+        const skip = new Set((fm.skipDates || []).map(String));
+        if (skip.has(hoyStr)) continue;
+        if (fm.startRecur && hoyStr < String(fm.startRecur).slice(0, 10)) continue;
+        const dowLetters = ["U", "M", "T", "W", "R", "F", "S"];
+        const daysFilter = Array.isArray(fm.daysOfWeek) && fm.daysOfWeek.length
+            ? new Set(fm.daysOfWeek.map(String))
+            : null;
+        if (daysFilter) {
+            const letter = dowLetters[moment(hoyStr, "YYYY-MM-DD").day()];
+            if (!daysFilter.has(letter)) continue;
+            if (!map[proy]) map[proy] = 0;
+            map[proy] += (b - a);
+        } else if (fm.fcrDaily || fm.type === "recurring") {
+            if (!map[proy]) map[proy] = 0;
+            map[proy] += (b - a);
+        } else if (String(fm.date || fm.startDate || "").slice(0, 10) === hoyStr) {
+            if (!map[proy]) map[proy] = 0;
+            map[proy] += (b - a);
+        }
+    }
+    return map;
+}
+
+const hoyStr = dv.current().file.name;
+(async () => {
+    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
+    if (!af) {
+        dv.paragraph("_Falta Inbox global._");
+        return;
+    }
+    const lines = (await app.vault.read(af)).split("\n");
+    let current = "";
+    const rows = [];
+    const allOpen = [];
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) { current = hm[1].trim(); continue; }
+        if (!current || SKIP.has(current)) continue;
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const estimRaw = field(body, "estim_min");
+        const row = {
+            id: field(body, "id"),
+            text: cleanText(body),
+            proyecto: current,
+            parent: field(body, "parent"),
+            prio: field(body, "prio_dia"),
+            estado: field(body, "estado"),
+            scheduled: field(body, "scheduled"),
+            estim_min: estimRaw === "" ? null : Number(estimRaw),
+        };
+        allOpen.push(row);
+        if (row.scheduled === hoyStr) rows.push(row);
+    }
+    function cargaOf(r) {
+        if (r.estim_min != null && Number.isFinite(r.estim_min)) return r.estim_min * CARGA_FACTOR;
+        const kids = allOpen.filter((x) => x.parent === r.id);
+        if (!kids.length) return 0;
+        return kids.reduce((s, k) => s + cargaOf(k), 0);
+    }
+    const cupo = cupoHoy(hoyStr);
+    const usado = {};
+    for (const r of rows) {
+        if (r.parent) continue;
+        if (!usado[r.proyecto]) usado[r.proyecto] = 0;
+        usado[r.proyecto] += cargaOf(r);
+    }
+
     const wrap = dv.el("div");
-    for (const t of list) {
-        const n = prioNivel(t.text);
+    const top = wrap.createEl("div");
+    top.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px";
+    const cupoEl = top.createEl("div");
+    cupoEl.style.cssText = "font-size:.85em;opacity:.9;flex:1";
+    const proyKeys = new Set([...Object.keys(cupo), ...Object.keys(usado)]);
+    if (!proyKeys.size) {
+        cupoEl.textContent = "Sin cupo de calendario con proyecto: para hoy.";
+    } else {
+        cupoEl.innerHTML = "<strong>Cupo hoy:</strong> " + [...proyKeys].map((p) => {
+            const u = usado[p] || 0;
+            const c = cupo[p] || 0;
+            const over = c > 0 && u > c;
+            return `${p} ${u}/${c || "—"}m${over ? " ⚠" : ""}`;
+        }).join(" · ");
+    }
+    const undoBtn = top.createEl("button", { text: "↩ Deshacer" });
+    undoBtn.style.cssText = "height:28px;padding:2px 10px;border-radius:6px;border:1px solid var(--background-modifier-border);background:var(--background-secondary);color:var(--text-normal);cursor:pointer";
+    undoBtn.addEventListener("click", async () => {
+        await restoreByIds(window.__lastCompletedIds);
+    });
+
+    if (!rows.length) {
+        wrap.createEl("p", { text: "Nada con scheduled = hoy. Asigná día en Priorizar semanal." }).style.opacity = ".7";
+        return;
+    }
+    rows.sort((a, b) => Number(b.prio || 0) - Number(a.prio || 0) || a.text.localeCompare(b.text));
+    for (const r of rows) {
         const row = wrap.createEl("div");
-        row.style.display = "flex";
-        row.style.gap = "10px";
-        row.style.alignItems = "center";
-        row.style.margin = "4px 0";
-        row.style.padding = n === 3 ? "5px 8px" : "3px 6px";
-        row.style.borderRadius = "8px";
-        if (n === 3) {
-            row.style.background = "rgba(245, 197, 66, 0.07)";
-            row.style.outline = "1px solid rgba(245, 197, 66, 0.22)";
-        } else if (n === 2) {
-            row.style.background = "rgba(126, 184, 255, 0.05)";
-        }
+        row.style.cssText = "display:flex;gap:8px;align-items:flex-start;margin:6px 0";
         const chk = row.createEl("input");
         chk.type = "checkbox";
-        chk.checked = !!t.completed;
+        chk.style.marginTop = "4px";
         chk.addEventListener("change", async () => {
-            const done = chk.checked;
-            chk.disabled = true;
-            const ok = await toggleSemanal(path, t.line, done, t.text);
-            if (!ok) {
-                chk.checked = !done;
-                chk.disabled = false;
-                return;
-            }
-            if (done && removeWhenDone) {
-                row.remove();
-                if (!wrap.querySelector("input[type='checkbox']")) {
-                    wrap.createEl("p", { text: "✅ ¡Todo al día, no hay pendientes de días anteriores!" });
-                }
-                return;
-            }
-            chk.disabled = false;
+            if (!chk.checked || !r.id) return;
+            await completeByIds([r.id]);
+            new Notice("Completada en Inbox · " + r.id);
+            row.style.opacity = "0.4";
+            row.style.textDecoration = "line-through";
         });
-        const tag = row.createEl("span", { text: prioTag(n) || "·" });
-        stylePrioBadge(tag, n);
-        const label = row.createEl("span", { text: prioClean(t.text) || "(sin texto)" });
-        label.style.flex = "1 1 auto";
-        if (n === 3) label.style.fontWeight = "600";
-        if (n === 0) label.style.opacity = "0.72";
+        const col = row.createEl("div");
+        col.style.flex = "1";
+        const carga = cargaOf(r);
+        const title = col.createEl("div", {
+            text: `${r.prio === "3" ? "^^^ " : r.prio === "2" ? "^^ " : r.prio === "1" ? "^ " : ""}${r.text}`,
+        });
+        title.style.fontWeight = "600";
+        const meta = col.createEl("div", {
+            text: `${r.proyecto} · carga ${carga || "—"}m · ${r.id || "sin-id"}${r.parent ? ` · parent ${r.parent}` : ""} · ${r.estado || "—"}`,
+        });
+        meta.style.cssText = "font-size:.8em;opacity:.7;font-family:var(--font-monospace)";
     }
-    return list.length > 0;
-}
-
-let hoyStr = dv.current().file.name;
-let numeroSemana = String(moment(hoyStr).isoWeek()).padStart(2, '0');
-let nombreSemana = moment(hoyStr).format("YYYY") + "-W" + numeroSemana;
-
-let sem = dv.pages("#sprint/semanal").find(p => p.file.name.toLowerCase().includes(nombreSemana.toLowerCase()));
-
-if (sem) {
-    let cache = app.metadataCache.getFileCache(app.vault.getAbstractFileByPath(sem.file.path));
-    let encabezadoHoy = cache.headings?.find(h => h.heading.startsWith(hoyStr));
-
-    if (encabezadoHoy) {
-        const tasksHoy = sem.file.tasks.where(t =>
-            !String(t.text || "").startsWith("habito") &&
-            (t.section?.subpath || "").startsWith(hoyStr)
-        );
-        if (!renderMisiones(tasksHoy, sem.file.path)) {
-            dv.paragraph("_Sin tareas en el bloque de hoy._");
-        }
-    } else {
-        dv.paragraph("✅ ¡No tienes bloques de trabajo asignados para hoy, manito!");
-    }
-} else {
-    dv.paragraph("❌ No se encontró la semana: " + nombreSemana);
-}
+})().catch((e) => { console.error(e); dv.paragraph("_Error misiones hoy._"); });
 ```
-
----
 
 ## 🧠 Acciones de estudio
 ```dataviewjs
@@ -645,20 +630,18 @@ El mas importante
 - [ ] Plan salida / ejecutar `mision_salida` 
 
 ## Captura del día
-> ≤2 min → hacer · >1 paso → romper · inesperado hoy → 1:30H
-> **Se guarda en** [[01_Planificacion/02_Semanal/Inbox|Inbox global]] por proyecto → Priorizar semanal (E·T·I allá).
+> Alta → Inbox con `id` + `estado:: inbox`. Sin prioridad fina (E·T·I en Priorizar). Padre/hijo con `parent`.
 
 ```dataviewjs
-/** Captura → Inbox.md. Sin dv.page(Inbox) para no re-render al guardar. */
 const INBOX_PATH = "01_Planificacion/02_Semanal/Inbox.md";
 const SKIP_SECTIONS = new Set(["Hecho", "Backlog"]);
-const DEFAULT_PROJECTS = ["Qnow", "Emprendimiento", "Ventas", "Lina", "Zora", "Pasaporte", "BTZ", "Familia", "Social"];
+const DEFAULT_PROJECTS = ["Qnow web", "Qnow marketing", "Emprendimiento", "Ventas", "Lina", "Zora", "Pasaporte", "BTZ", "Familia", "Vida social"];
 const CUANDOS = ["hoy", "7d", "luego"];
 const ORIGENES = ["yo", "pedido"];
 const CACHE_KEY = "__capturaInboxSession";
 
-function uid() {
-    return "c-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+function newId() {
+    return "t_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
 function cleanText(raw) {
     return String(raw || "").replace(/\[(\w+)::\s*[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
@@ -670,19 +653,29 @@ function field(raw, key) {
 function escapeRe(s) {
     return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+function stampNow() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 function taskLine(r, done) {
     const text = (r.text || "Nueva tarea").trim();
+    const id = r.id || newId();
+    const parent = r.parent ? ` [parent:: ${r.parent}]` : "";
+    const estado = done ? "hecha" : (r.estado || "inbox");
     const origen = r.origen ? ` [origen:: ${r.origen}]` : "";
     const cuando = r.cuando ? ` [cuando:: ${r.cuando}]` : "";
-    const e = r.e ?? 3;
-    const tm = r.t ?? 3;
-    const i = r.i ?? 3;
-    return `- [${done ? "x" : " "}] ${text}${origen}${cuando} [e:: ${e}] [t:: ${tm}] [i:: ${i}]`;
+    const scheduled = r.scheduled ? ` [scheduled:: ${r.scheduled}]` : "";
+    const prioDia = r.prio_dia ? ` [prio_dia:: ${r.prio_dia}]` : "";
+    const estim = (r.estim_min != null && r.estim_min !== "") ? ` [estim_min:: ${r.estim_min}]` : "";
+    const proy = (done && r.proyecto) ? ` [proy:: ${r.proyecto}]` : "";
+    const doneF = done && r.done ? ` [done:: ${r.done}]` : (done ? ` [done:: ${stampNow()}]` : "");
+    const e = r.e ?? 3, tm = r.t ?? 3, i = r.i ?? 3;
+    return `- [${done ? "x" : " "}] ${text} [id:: ${id}]${parent} [estado:: ${estado}]${origen}${cuando}${scheduled}${prioDia}${estim}${proy}${doneF} [e:: ${e}] [t:: ${tm}] [i:: ${i}]`;
 }
 function getEditorFor(path) {
     for (const leaf of app.workspace.getLeavesOfType("markdown")) {
-        const view = leaf.view;
-        if (view?.file?.path === path && view.editor) return view.editor;
+        if (leaf.view?.file?.path === path && leaf.view.editor) return leaf.view.editor;
     }
     return null;
 }
@@ -728,10 +721,7 @@ function parseInboxRows(lines) {
     let current = "";
     for (const line of lines) {
         const hm = line.match(/^##\s+(.+?)\s*$/);
-        if (hm) {
-            current = hm[1].trim();
-            continue;
-        }
+        if (hm) { current = hm[1].trim(); continue; }
         if (!current || SKIP_SECTIONS.has(current)) continue;
         if (!/^\s*- \[ \]/.test(line)) continue;
         const body = line.replace(/^\s*- \[ \]\s*/, "");
@@ -740,12 +730,19 @@ function parseInboxRows(lines) {
         const e = Number(field(body, "e"));
         const tm = Number(field(body, "t"));
         const i = Number(field(body, "i"));
+        const _id = field(body, "id") || newId();
         rows.push({
-            key: uid(),
+            key: _id,
+            id: _id,
+            parent: field(body, "parent") || "",
             text,
             proyecto: current,
+            estado: field(body, "estado") || "inbox",
             cuando: field(body, "cuando") || "7d",
             origen: field(body, "origen") || "yo",
+            scheduled: field(body, "scheduled") || "",
+            prio_dia: field(body, "prio_dia") || "",
+            estim_min: field(body, "estim_min") === "" ? "" : Number(field(body, "estim_min")),
             e: Number.isFinite(e) && e > 0 ? e : 3,
             t: Number.isFinite(tm) && tm > 0 ? tm : 3,
             i: Number.isFinite(i) && i > 0 ? i : 3,
@@ -754,27 +751,109 @@ function parseInboxRows(lines) {
     }
     return rows;
 }
+/** Completa id + hijas; mueve a ## Hecho con timestamp. */
+async function completeByIds(ids) {
+    const idSet = new Set(ids);
+    let lines = await readPath(INBOX_PATH);
+    if (!lines) return;
+    // expand: also children of any id
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (pid && idSet.has(pid) && iid) idSet.add(iid);
+    }
+    // if completing children, check if parent should close
+    const openByParent = {};
+    for (const line of lines) {
+        if (!/^\s*- \[ \]/.test(line)) continue;
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const pid = field(body, "parent");
+        const iid = field(body, "id");
+        if (!pid || !iid) continue;
+        if (!openByParent[pid]) openByParent[pid] = [];
+        openByParent[pid].push(iid);
+    }
+    for (const [pid, kids] of Object.entries(openByParent)) {
+        if (kids.every((k) => idSet.has(k))) idSet.add(pid);
+    }
+    const stamp = stampNow();
+    const moved = [];
+    const nextLines = [];
+    let section = "";
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) section = hm[1].trim();
+        if (!/^\s*- \[ \]/.test(line)) {
+            nextLines.push(line);
+            continue;
+        }
+        const body = line.replace(/^\s*- \[ \]\s*/, "");
+        const iid = field(body, "id");
+        if (iid && idSet.has(iid)) {
+            const text = cleanText(body);
+            const r = {
+                id: iid,
+                parent: field(body, "parent"),
+                text,
+                proyecto: SKIP_SECTIONS.has(section) ? (field(body, "proy") || "") : section,
+                estado: "hecha",
+                origen: field(body, "origen"),
+                cuando: field(body, "cuando"),
+                scheduled: field(body, "scheduled"),
+                prio_dia: field(body, "prio_dia"),
+                estim_min: field(body, "estim_min"),
+                e: Number(field(body, "e")) || 3,
+                t: Number(field(body, "t")) || 3,
+                i: Number(field(body, "i")) || 3,
+                done: stamp,
+            };
+            moved.push(taskLine(r, true));
+            continue;
+        }
+        nextLines.push(line);
+    }
+    window.__lastCompletedIds = [...idSet];
+    // Evitar duplicar la misma id en ## Hecho si ya estaba.
+    const already = hechaIdsFrom(nextLines);
+    const fresh = moved.filter((line) => {
+        const iid = field(line, "id");
+        return iid && !already.has(iid);
+    });
+    if (!fresh.length && !moved.length) {
+        // Nada abierto que mover: ya estaba hecha o id fantasma.
+        return;
+    }
+    let bounds = sectionBounds(nextLines, "Hecho");
+    if (!bounds) {
+        nextLines.push("", "## Hecho", ...fresh);
+    } else {
+        nextLines.splice(bounds.sectionEnd, 0, ...fresh);
+    }
+    await writePath(INBOX_PATH, nextLines.join("\n"));
+}
 
 let localRows = [];
 const wrap = dv.el("div");
-const tip = wrap.createEl("div", {
-    text: "Alta → Inbox por proyecto. Prioridad (E·T·I) en Priorizar semanal.",
-});
-tip.style.opacity = "0.7";
-tip.style.fontSize = "0.85em";
-tip.style.marginBottom = "8px";
+wrap.style.cssText = "width:100%;max-width:100%;box-sizing:border-box";
+// Evita que Live Preview / CodeMirror robe clics y teclas del widget.
+for (const ev of ["pointerdown", "mousedown", "click", "keydown", "keyup", "keypress"]) {
+    wrap.addEventListener(ev, (e) => e.stopPropagation());
+}
+wrap.createEl("div", { text: "Captura rápida · tarjetas · E·T·I y Día en Priorizar" }).style.cssText = "opacity:.7;font-size:.85em;margin-bottom:8px";
 
+function stopEditorSteal(el) {
+    for (const ev of ["pointerdown", "mousedown", "mouseup", "click", "keydown", "keyup", "keypress", "beforeinput", "input"]) {
+        el.addEventListener(ev, (e) => e.stopPropagation());
+    }
+    el.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
+    });
+}
 function styleSelect(sel, wide) {
-    sel.style.cssText = [
-        wide ? "max-width:140px" : "width:72px",
-        "height:28px",
-        "padding:2px 4px",
-        "font-size:12px",
-        "border-radius:6px",
-        "border:1px solid var(--background-modifier-border)",
-        "background:var(--background-primary)",
-        "color:var(--text-normal)",
-    ].join(";");
+    sel.style.cssText = `${wide ? "max-width:160px" : "width:84px"};height:28px;padding:2px 4px;font-size:12px;border-radius:6px;border:1px solid var(--background-modifier-border);background:var(--background-primary);color:var(--text-normal)`;
 }
 function optionSelect(parent, value, options, onPick, wide) {
     const sel = document.createElement("select");
@@ -788,46 +867,57 @@ function optionSelect(parent, value, options, onPick, wide) {
         sel.appendChild(opt);
     }
     sel.value = String(value || options[0]);
-    for (const ev of ["pointerdown", "mousedown", "mouseup", "click"]) {
-        sel.addEventListener(ev, (e) => e.stopPropagation());
-    }
-    sel.addEventListener("change", (e) => {
-        e.stopPropagation();
-        onPick(sel.value);
-    });
+    stopEditorSteal(sel);
+    sel.addEventListener("change", (e) => { e.stopPropagation(); onPick(sel.value); });
     return sel;
 }
 
-const table = wrap.createEl("table");
-table.style.width = "100%";
-table.style.tableLayout = "fixed";
-table.style.borderCollapse = "collapse";
-table.style.fontSize = "0.92em";
-const cg = table.createEl("colgroup");
-for (const w of ["36px", "auto", "130px", "80px", "90px"]) {
-    cg.createEl("col").style.width = w;
+const scroll = wrap.createEl("div");
+scroll.style.cssText = "max-height:340px;overflow-y:auto;overflow-x:hidden;padding:4px 2px 8px;border:1px solid var(--background-modifier-border);border-radius:10px;background:var(--background-secondary)";
+const list = scroll.createEl("div");
+list.style.cssText = "display:flex;flex-direction:column;gap:10px;width:100%;padding:4px";
+scroll.addEventListener("scroll", () => {
+    window.__capturaScrollTop = scroll.scrollTop;
+}, { passive: true });
+function restoreCapturaScroll() {
+    const y = Number(window.__capturaScrollTop || 0);
+    if (!y) return;
+    const apply = () => { scroll.scrollTop = y; };
+    apply();
+    requestAnimationFrame(() => {
+        apply();
+        requestAnimationFrame(apply);
+    });
 }
-const hr = table.createEl("thead").createEl("tr");
-for (const [label, align] of [
-    ["✓", "center"], ["Tarea", "left"], ["Proyecto", "center"],
-    ["Cuando", "center"], ["Origen", "center"],
-]) {
-    const th = hr.createEl("th", { text: label });
-    th.style.textAlign = align;
-    th.style.padding = "6px 4px";
-    th.style.borderBottom = "1px solid var(--background-modifier-border)";
-}
-const tbody = table.createEl("tbody");
 
+function hechaIdsFrom(lines) {
+    const ids = new Set();
+    let section = "";
+    for (const line of lines) {
+        const hm = line.match(/^##\s+(.+?)\s*$/);
+        if (hm) { section = hm[1].trim(); continue; }
+        if (section !== "Hecho") continue;
+        if (!/^\s*- \[[xX]\]/.test(line)) continue;
+        const iid = field(line, "id");
+        if (iid) ids.add(iid);
+    }
+    return ids;
+}
 async function persistOpen() {
     const lines = await readPath(INBOX_PATH);
-    if (!lines) { new Notice("Falta Inbox global"); return; }
+    if (!lines) { new Notice("Falta Inbox"); return; }
+    const doneIds = hechaIdsFrom(lines);
+    // No re-escribir como abiertas tareas que ya están en ## Hecho (fantasma de sesión).
+    localRows = localRows.filter((r) => r.id && !doneIds.has(r.id));
+    saveSession();
     const projects = listProjectHeads(lines);
     const byProj = {};
     for (const p of projects) byProj[p] = [];
-    for (const r of localRows.filter((x) => !x.done)) {
-        const p = r.proyecto || projects[0] || "Qnow";
+    for (const r of localRows) {
+        const p = r.proyecto || projects[0] || "Qnow web";
         if (!byProj[p]) byProj[p] = [];
+        if (!r.id) r.id = newId();
+        if (!r.estado) r.estado = "inbox";
         byProj[p].push(r);
     }
     let next = lines.slice();
@@ -836,176 +926,277 @@ async function persistOpen() {
         if (!bounds) {
             const hechoIdx = next.findIndex((l) => /^##\s+Hecho\b/.test(l));
             const insertAt = hechoIdx >= 0 ? hechoIdx : next.length;
-            next = next.slice(0, insertAt).concat(
-                [`## ${name}`, ...byProj[name].map((r) => taskLine(r, false)), ""],
-                next.slice(insertAt)
-            );
+            next = next.slice(0, insertAt).concat([`## ${name}`, ...byProj[name].map((r) => taskLine(r, false)), ""], next.slice(insertAt));
             continue;
         }
-        const { headIdx, sectionEnd } = bounds;
-        next = next.slice(0, headIdx + 1).concat(
-            byProj[name].map((r) => taskLine(r, false)),
-            next.slice(sectionEnd)
-        );
+        next = next.slice(0, bounds.headIdx + 1).concat(byProj[name].map((r) => taskLine(r, false)), next.slice(bounds.sectionEnd));
     }
     await writePath(INBOX_PATH, next.join("\n"));
 }
-
+function isCapturaEditing() {
+    const ae = document.activeElement;
+    if (!ae) return false;
+    if (wrap.contains(ae)) return true;
+    const tag = (ae.tagName || "").toLowerCase();
+    return tag === "textarea" || tag === "input" || tag === "select";
+}
 function schedulePersist() {
     clearTimeout(window.__capturaInboxPersist);
     window.__capturaInboxPersist = setTimeout(() => {
-        persistOpen().catch((e) => { console.error(e); new Notice("No se pudo guardar en Inbox"); });
-    }, 400);
+        // No escribir Inbox mientras editás: vault.modify remonta Dataview y mata el foco.
+        if (isCapturaEditing()) {
+            schedulePersist();
+            return;
+        }
+        persistOpen().catch((e) => { console.error(e); new Notice("No se pudo guardar Inbox"); });
+    }, 700);
 }
-
-async function completeRow(r) {
-    localRows = localRows.filter((x) => x.key !== r.key);
+function wireDeleteButton(delBtn, r, onConfirm) {
+    stopEditorSteal(delBtn);
+    let armed = false;
+    let timer = null;
+    const idleCss = "position:absolute;top:8px;right:8px;height:28px;width:28px;padding:0;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--text-muted);cursor:pointer;line-height:1;font-size:14px;opacity:.55";
+    const armedCss = "position:absolute;top:8px;right:8px;height:28px;min-width:36px;padding:0 6px;border-radius:6px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.14);color:#ef4444;cursor:pointer;line-height:1;font-size:12px;opacity:1;font-weight:600";
+    const reset = () => {
+        armed = false;
+        clearTimeout(timer);
+        delBtn.textContent = "🗑";
+        delBtn.title = "Borrar: un clic arma, segundo confirma (sin diálogo)";
+        delBtn.style.cssText = idleCss;
+    };
+    reset();
+    delBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!armed) {
+            armed = true;
+            delBtn.textContent = "¿Sí?";
+            delBtn.title = "Segundo clic borra · se cancela solo en 3s";
+            delBtn.style.cssText = armedCss;
+            clearTimeout(timer);
+            timer = setTimeout(reset, 3000);
+            return;
+        }
+        reset();
+        onConfirm();
+    });
+}
+async function deleteRow(r) {
+    const kids = localRows.filter((x) => x.parent === r.id);
+    const idSet = new Set([r.id, ...kids.map((k) => k.id)]);
+    // No window.confirm: roba el foco de Obsidian. Preservar foco de otra tarjeta.
+    if (window.__capturaFocus && idSet.has(window.__capturaFocus.key)) delete window.__capturaFocus;
+    localRows = localRows.filter((x) => !idSet.has(x.id));
+    if (window.__capturaStickId && idSet.has(window.__capturaStickId)) window.__capturaStickId = null;
     saveSession();
     paint();
     await persistOpen();
-    const lines = await readPath(INBOX_PATH);
-    if (!lines) return;
-    let bounds = sectionBounds(lines, "Hecho");
-    const doneLine = taskLine(r, true);
-    let next = lines;
-    if (!bounds) {
-        next = lines.concat(["", "## Hecho", doneLine]);
-    } else {
-        next = lines.slice(0, bounds.sectionEnd).concat([doneLine], lines.slice(bounds.sectionEnd));
-    }
-    await writePath(INBOX_PATH, next.join("\n"));
-    new Notice("Movida a Inbox · Hecho");
+    new Notice(kids.length ? `Borrada · ${r.id} (+${kids.length} sub)` : `Borrada · ${r.id}`);
 }
-
-function patchRow(key, partial) {
-    const r = localRows.find((x) => x.key === key);
+async function completeRow(r) {
+    // inbox y activa se completan igual; el estado no bloquea el check.
+    const kids = localRows.filter((x) => x.parent === r.id).map((x) => x.id);
+    const idSet = new Set([r.id, ...kids]);
+    localRows = localRows.filter((x) => !idSet.has(x.id));
+    saveSession();
+    paint();
+    await completeByIds([...idSet]);
+    // Por si el archivo ya no tenía la línea abierta (caché fantasma): igual limpio UI.
+    localRows = localRows.filter((x) => !idSet.has(x.id));
+    saveSession();
+    paint();
+    new Notice("Completada · " + r.id + (r.estado === "inbox" ? " (estaba por organizar)" : ""));
+}
+function patchRow(id, partial) {
+    const r = localRows.find((x) => x.id === id);
     if (!r) return;
     Object.assign(r, partial);
     saveSession();
     schedulePersist();
 }
-
 function paint() {
-    tbody.empty();
-    const view = [...localRows].sort((a, b) => String(a.proyecto).localeCompare(String(b.proyecto)) || a.text.localeCompare(b.text));
+    window.__capturaScrollTop = scroll.scrollTop || window.__capturaScrollTop || 0;
+    list.empty();
+    const stickId = window.__capturaStickId || null;
+    let view = [...localRows];
+    view.sort((a, b) => {
+        if (stickId) {
+            if (a.id === stickId && b.id !== stickId) return 1;
+            if (b.id === stickId && a.id !== stickId) return -1;
+        }
+        // Orden estable por id (no por texto): si ordenás por texto, la tarjeta salta al escribir.
+        return String(a.proyecto).localeCompare(String(b.proyecto)) || String(a.id).localeCompare(String(b.id));
+    });
     if (!view.length) {
-        const tr = tbody.createEl("tr");
-        const td = tr.createEl("td", { text: "Inbox vacío — + Tarea", attr: { colspan: "5" } });
-        td.style.padding = "10px 8px";
-        td.style.opacity = "0.7";
+        const empty = list.createEl("div", { text: "Inbox vacío — + Tarea abajo" });
+        empty.style.cssText = "padding:12px;opacity:.7";
         return;
     }
     view.forEach((r) => {
-        const tr = tbody.createEl("tr");
-        const tdChk = tr.createEl("td");
-        tdChk.style.textAlign = "center";
-        const chk = tdChk.createEl("input");
+        const card = list.createEl("div");
+        if (stickId && r.id === stickId) card.setAttribute("data-captura-stick", "1");
+        card.style.cssText = "position:relative;display:flex;gap:10px;align-items:flex-start;padding:10px 36px 10px 12px;border:1px solid var(--background-modifier-border);border-radius:10px;border-left:3px solid var(--text-warning);background:var(--background-primary);width:100%;box-sizing:border-box";
+
+        const delBtn = card.createEl("button", { text: "🗑" });
+        wireDeleteButton(delBtn, r, () => { deleteRow(r).catch(console.error); });
+
+        const chk = card.createEl("input");
         chk.type = "checkbox";
-        chk.title = "Completar → ## Hecho en Inbox";
-        for (const ev of ["pointerdown", "mousedown", "click"]) {
-            chk.addEventListener(ev, (e) => e.stopPropagation());
-        }
-        chk.addEventListener("change", () => {
-            if (chk.checked) completeRow(r).catch(console.error);
+        chk.title = "Completar (vale inbox o activa)";
+        chk.style.marginTop = "8px";
+        stopEditorSteal(chk);
+        chk.addEventListener("change", () => { if (chk.checked) completeRow(r).catch(console.error); });
+
+        const main = card.createEl("div");
+        main.style.cssText = "flex:1;min-width:0;display:flex;flex-direction:column;gap:8px";
+
+        const inp = main.createEl("textarea");
+        inp.rows = 2;
+        inp.value = r.text || "";
+        inp.placeholder = "Qué surgió…";
+        inp.setAttribute("data-captura-key", r.id);
+        inp.style.cssText = "width:100%;box-sizing:border-box;padding:8px 10px;resize:vertical;min-height:52px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;border-radius:8px;border:1px solid var(--background-modifier-border);background:var(--background-secondary);color:var(--text-normal);font:inherit";
+        stopEditorSteal(inp);
+        inp.addEventListener("focus", () => {
+            clearTimeout(window.__capturaBlurTimer);
+            window.__capturaFocus = { key: r.id, start: inp.selectionStart, end: inp.selectionEnd };
+        });
+        inp.addEventListener("input", () => {
+            r.text = inp.value;
+            saveSession();
+            window.__capturaFocus = { key: r.id, start: inp.selectionStart, end: inp.selectionEnd };
+            inp.style.height = "auto";
+            inp.style.height = Math.max(52, Math.min(inp.scrollHeight + 2, 200)) + "px";
+        });
+        inp.addEventListener("change", () => patchRow(r.id, { text: inp.value.trim() || "Nueva tarea" }));
+        // Delay: al remontar Dataview hay blur→remount; si borramos el foco ya, no se puede restaurar.
+        inp.addEventListener("blur", () => {
+            clearTimeout(window.__capturaBlurTimer);
+            window.__capturaBlurTimer = setTimeout(() => {
+                if (window.__capturaFocus?.key === r.id && document.activeElement !== inp) {
+                    delete window.__capturaFocus;
+                }
+                schedulePersist();
+            }, 280);
+        });
+        requestAnimationFrame(() => {
+            inp.style.height = "auto";
+            inp.style.height = Math.max(52, Math.min(inp.scrollHeight + 2, 200)) + "px";
         });
 
-        const tdTask = tr.createEl("td");
-        tdTask.style.padding = "4px 6px";
-        const inp = tdTask.createEl("input");
-        inp.type = "text";
-        inp.value = r.text;
-        inp.placeholder = "Qué surgió…";
-        inp.style.width = "100%";
-        inp.style.padding = "5px 6px";
-        for (const ev of ["pointerdown", "mousedown", "click"]) {
-            inp.addEventListener(ev, (e) => e.stopPropagation());
-        }
-        inp.addEventListener("change", () => patchRow(r.key, { text: inp.value.trim() || "Nueva tarea" }));
-
-        const tdProy = tr.createEl("td");
-        tdProy.style.textAlign = "center";
-        optionSelect(tdProy, r.proyecto, DEFAULT_PROJECTS, (v) => patchRow(r.key, { proyecto: v }), true);
-
-        const tdCuando = tr.createEl("td");
-        tdCuando.style.textAlign = "center";
-        optionSelect(tdCuando, r.cuando, CUANDOS, (v) => patchRow(r.key, { cuando: v }));
-
-        const tdOrigen = tr.createEl("td");
-        tdOrigen.style.textAlign = "center";
-        optionSelect(tdOrigen, r.origen, ORIGENES, (v) => patchRow(r.key, { origen: v }));
+        const controls = main.createEl("div");
+        controls.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center";
+        const addLabeled = (label, build) => {
+            const box = controls.createEl("div");
+            box.style.cssText = "display:flex;align-items:center;gap:4px";
+            const lab = box.createEl("span", { text: label });
+            lab.style.cssText = "font-size:.75em;opacity:.65";
+            build(box);
+        };
+        addLabeled("Proy", (box) => optionSelect(box, r.proyecto, DEFAULT_PROJECTS, (v) => patchRow(r.id, { proyecto: v }), true));
+        addLabeled("Estim", (box) => {
+            const estimInp = box.createEl("input");
+            estimInp.type = "number";
+            estimInp.min = "0";
+            estimInp.step = "5";
+            estimInp.placeholder = "min";
+            estimInp.value = r.estim_min === "" || r.estim_min == null || Number.isNaN(r.estim_min) ? "" : String(r.estim_min);
+            estimInp.style.cssText = "width:64px;height:28px;padding:2px 4px;border-radius:6px;border:1px solid var(--background-modifier-border);background:var(--background-primary);color:var(--text-normal)";
+            stopEditorSteal(estimInp);
+            estimInp.addEventListener("change", () => {
+                const v = estimInp.value.trim();
+                patchRow(r.id, { estim_min: v === "" ? "" : Number(v) });
+            });
+        });
+        addLabeled("Cuando", (box) => optionSelect(box, r.cuando || "7d", CUANDOS, (v) => patchRow(r.id, { cuando: v })));
+        addLabeled("Origen", (box) => optionSelect(box, r.origen || "yo", ORIGENES, (v) => patchRow(r.id, { origen: v })));
     });
-}
 
+    const foc = window.__capturaFocus;
+    if (foc?.key) {
+        const el = list.querySelector(`textarea[data-captura-key="${foc.key}"]`);
+        if (el) {
+            requestAnimationFrame(() => {
+                try { el.focus({ preventScroll: true }); } catch (_) { el.focus(); }
+                try {
+                    const len = el.value.length;
+                    el.setSelectionRange(Math.min(foc.start ?? len, len), Math.min(foc.end ?? len, len));
+                } catch (_) {}
+                restoreCapturaScroll();
+            });
+            return;
+        }
+    } else if (window.__capturaStickFocusOnce) {
+        const stuck = list.querySelector('[data-captura-stick="1"]');
+        if (stuck) {
+            window.__capturaStickFocusOnce = false;
+            requestAnimationFrame(() => {
+                stuck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                window.__capturaScrollTop = scroll.scrollTop;
+                const ta = stuck.querySelector("textarea");
+                if (ta) { ta.focus(); ta.select(); }
+            });
+            return;
+        }
+    }
+    restoreCapturaScroll();
+}
 async function loadFromFile() {
     const lines = await readPath(INBOX_PATH);
-    if (!lines) {
-        dv.paragraph("_Falta Inbox global._");
-        return false;
-    }
+    if (!lines) { dv.paragraph("_Falta Inbox global._"); return false; }
     localRows = parseInboxRows(lines);
     saveSession();
     paint();
     return true;
 }
-
 const bar = wrap.createEl("div");
-bar.style.display = "flex";
-bar.style.gap = "8px";
-bar.style.alignItems = "center";
-bar.style.flexWrap = "wrap";
-bar.style.marginTop = "10px";
-const openBtn = bar.createEl("button", { text: "Abrir Inbox" });
-openBtn.addEventListener("click", (e) => {
+bar.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px";
+bar.createEl("button", { text: "Abrir Inbox" }).addEventListener("click", (e) => {
     e.stopPropagation();
     app.workspace.openLinkText(INBOX_PATH, dv.current().file.path, false);
 });
-const btnAdd = bar.createEl("button", { text: "+ Tarea" });
-btnAdd.addEventListener("click", (e) => {
+bar.createEl("button", { text: "+ Tarea" }).addEventListener("click", (e) => {
     e.stopPropagation();
-    localRows.unshift({
-        key: uid(),
-        text: "Nueva tarea",
-        proyecto: "Qnow",
-        cuando: "7d",
-        origen: "yo",
-        e: 3,
-        t: 3,
-        i: 3,
-        done: false,
+    const id = newId();
+    localRows.push({
+        key: id, id, parent: "", text: "Nueva tarea", proyecto: "Qnow web",
+        estado: "inbox", cuando: "7d", origen: "yo", scheduled: "", prio_dia: "",
+        estim_min: "", e: 3, t: 3, i: 3, done: false,
     });
+    window.__capturaStickId = id;
+    window.__capturaStickFocusOnce = true;
     saveSession();
     paint();
     schedulePersist();
 });
-const btnReload = bar.createEl("button", { text: "Recargar" });
-btnReload.title = "Leer de nuevo desde Inbox (descarta sesión en memoria)";
-btnReload.addEventListener("click", (e) => {
+bar.createEl("button", { text: "Recargar" }).addEventListener("click", (e) => {
     e.stopPropagation();
     delete window[CACHE_KEY];
-    loadFromFile().then(() => new Notice("Captura recargada desde Inbox"));
+    window.__capturaStickId = null;
+    loadFromFile().then(() => new Notice("Captura recargada"));
 });
-const hint = bar.createEl("span", { text: "Proyecto · cuando · origen" });
-hint.style.opacity = "0.65";
-hint.style.fontSize = "0.85em";
+const hint = bar.createEl("span", { text: "🗑×2 confirma borrado · sin diálogo (no roba foco) · + Tarea abajo" });
+hint.style.cssText = "opacity:.65;font-size:.85em";
 
 (async () => {
-    const af = app.vault.getAbstractFileByPath(INBOX_PATH);
-    if (!af) {
+    if (!app.vault.getAbstractFileByPath(INBOX_PATH)) {
         dv.paragraph("_Falta [[01_Planificacion/02_Semanal/Inbox|Inbox global]]._");
         return;
     }
-    // Sesión en memoria: no pisar con índice Dataview viejo al re-render
     const cached = window[CACHE_KEY];
-    if (cached && Array.isArray(cached.rows)) {
+    if (cached?.rows) {
         localRows = cached.rows.map((r) => ({ ...r }));
+        const lines = await readPath(INBOX_PATH);
+        if (lines) {
+            const doneIds = hechaIdsFrom(lines);
+            localRows = localRows.filter((r) => r.id && !doneIds.has(r.id));
+            saveSession();
+        }
         paint();
         return;
     }
     await loadFromFile();
-})().catch((e) => {
-    console.error(e);
-    dv.paragraph("_Error cargando Inbox en Captura._");
-});
+})().catch((e) => { console.error(e); dv.paragraph("_Error Captura._"); });
 ```
 
 ## Cierre del Día

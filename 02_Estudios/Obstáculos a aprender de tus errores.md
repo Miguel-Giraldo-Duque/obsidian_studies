@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-06-29
+prioridad: standby
 ---
 Preguntas y respuestas sobre [[Obstaculos a aprender tus errores]]: los sesgos que el cerebro activa para proteger la auto-eficacia y que bloquean el aprendizaje real.
 

@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-10-22
+prioridad: standby
 ---
 
 # Vendedor de calle — roadmap al 1/11

@@ -25,14 +25,14 @@ Leé frontmatter y cuerpo. Los campos Meta Bind viven en frontmatter:
 
 También aceptá inline legacy (`hito1::`, etc.) si el frontmatter está vacío.
 
-## Paso 1.5 — Captura / Inbox
+## Paso 1.5 — Captura / Inbox (por id)
 
-La Captura del día escribe en `01_Planificacion/02_Semanal/Inbox.md` (por proyecto). Antes de hitos:
+La Captura escribe en `01_Planificacion/02_Semanal/Inbox.md` con `[id:: …]` y `estado:: inbox`. Antes de hitos:
 
-1. Abrí o listá pendientes abiertos del Inbox (secciones ≠ `Hecho`).
-2. Si hay tareas nuevas sin proyecto claro / o “Nueva tarea” sin renombrar → pedí clasificarlas en la UI de Captura.
-3. Complejas (varios pasos en una línea) → recordá romper en next actions (GTD).
-4. No hace falta “volcar” de noche: ya están en el Inbox que usa Priorizar.
+1. Listá abiertas del Inbox (≠ `## Hecho`). Las nuevas deberían tener `id` y proyecto.
+2. Si hay “Nueva tarea” sin renombrar o sin proyecto → pedí clasificar en Captura.
+3. Complejas → subtareas con `[parent:: idDelPadre]` (GTD next actions).
+4. Organizar E·T·I + `scheduled` es en Priorizar semanal (filtro «por organizar»). El diario chequea por `id`, no por texto.
 
 ## Paso 2 — Validar hitos
 

@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-07-25
+prioridad: standby
 ---
 Preguntas y respuestas sobre [[02_Estudios/Crecimiento deuda vs productividad]]: dos formas de crecer económicamente y las reglas para hacerlo de forma sana.
 

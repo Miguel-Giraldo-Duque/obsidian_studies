@@ -1,14 +1,26 @@
 ---
-title: "Salir a socializar 10min"
+title: "Socializar 40min"
 description: |-
-  - Aplicar las quest de hoy
-  - Mentalizarme y ser feliz.
-startTime: "16:00"
-endTime: "16:30"
+  Cierre del día de tareas (después de las 17:00).
+  - Aplicar quests / misión salida
+  - Amigos, familia, perfil, vida social
+  - Mentalizarme y ser feliz
+startTime: "17:00"
+endTime: "17:40"
 timezone: "America/Buenos_Aires"
 isTask: false
 type: "recurring"
 startRecur: "2026-11-11"
-skipDates: ["2026-11-11"]
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25"]
 fcrDaily: true
+proyecto: "Vida social"
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25", "2026-11-29"]
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25", "2026-11-29", "2026-12-01"]
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25", "2026-11-29", "2026-12-01", "2026-12-06"]
 ---
+
+
+
+# Socializar 40 min (17:00–17:40)
+
+Cierre: ya no más bloques de mucha lógica. Cupo `Vida social`.

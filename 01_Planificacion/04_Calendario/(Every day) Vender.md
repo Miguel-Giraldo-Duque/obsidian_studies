@@ -1,11 +1,18 @@
 ---
-title: "Vender "
-startTime: "16:30"
-endTime: "19:00"
+title: Emprendimiento
+description: "Agentes: intercalá días build vs sell. ~2H después del slot Lina/Zora."
+startTime: "14:30"
+endTime: "16:30"
 timezone: "America/Buenos_Aires"
 isTask: false
 type: "recurring"
 startRecur: "2026-11-11"
-skipDates: ["2026-11-11"]
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25"]
 fcrDaily: true
+proyecto: "Emprendimiento"
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-25", "2026-12-06"]
 ---
+
+# Emprendimiento (14:30–16:30)
+
+Cupo Inbox `Emprendimiento`. Lun/Mié/Vie → build · Mar/Jue → sell (ajustá a tu semana).

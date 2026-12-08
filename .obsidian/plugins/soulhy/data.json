@@ -1,29 +1,29 @@
 {
-  "level": 18,
-  "xp": 1684,
-  "hp": 280,
-  "maxHp": 280,
-  "gold": 11173,
-  "totalGoldEarned": 6473,
-  "totalHabitsCompleted": 794,
+  "level": 20,
+  "xp": 1283,
+  "hp": 300,
+  "maxHp": 300,
+  "gold": 22054,
+  "totalGoldEarned": 7354,
+  "totalHabitsCompleted": 930,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Sun Nov 15 2026",
+  "lastPlayedDate": "Mon Dec 07 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
       "name": "Psychological Well-being",
-      "score": 85,
-      "level": 18,
-      "xp": 328,
+      "score": 87,
+      "level": 19,
+      "xp": 301,
       "icon": "🧠",
       "color": "#9b59b6"
     },
     {
       "id": "health",
       "name": "Health",
-      "score": 75,
-      "level": 10,
-      "xp": 489,
+      "score": 77,
+      "level": 11,
+      "xp": 183,
       "icon": "💪",
       "color": "#e74c3c"
     },
@@ -41,7 +41,7 @@
       "name": "Education",
       "score": 64,
       "level": 9,
-      "xp": 217,
+      "xp": 437,
       "icon": "📚",
       "color": "#f39c12"
     },
@@ -68,7 +68,7 @@
       "name": "Community Vitality",
       "score": 62,
       "level": 8,
-      "xp": 202,
+      "xp": 386,
       "icon": "🤝",
       "color": "#2ecc71"
     },
@@ -86,7 +86,7 @@
       "name": "Living Standards",
       "score": 39,
       "level": 8,
-      "xp": 36,
+      "xp": 342,
       "icon": "💰",
       "color": "#16a085"
     }
@@ -102,10 +102,10 @@
         "skill_1782596299032_o0ambkloe"
       ],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 12,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_0_5401ak",
       "linkedBossIds": [
         "1783917794860",
@@ -124,10 +124,10 @@
         "skill_1782600801284_anttohfwh"
       ],
       "skillXp": 10,
-      "completed": false,
-      "streak": 4,
+      "completed": true,
+      "streak": 3,
       "bestStreak": 20,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_1_aitecv",
       "linkedBossIds": [
         "1786983444165"
@@ -144,10 +144,10 @@
         "skill_1782596299032_o0ambkloe"
       ],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 20,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_2_p1xxd7",
       "linkedBossIds": [
         "1783917794860",
@@ -166,10 +166,10 @@
         "skill_1782600801284_710kzzmwo"
       ],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 12,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_3_jhrj2u",
       "linkedBossIds": [
         "1783917794860",
@@ -188,10 +188,10 @@
         "skill_1782600801284_g84pfxiy7"
       ],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 12,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_6_ipm0v7",
       "linkedBossIds": [
         "1786983444165"
@@ -208,10 +208,10 @@
         "skill_1782600801285_jj0fzwy4u"
       ],
       "skillXp": 10,
-      "completed": false,
-      "streak": 1,
+      "completed": true,
+      "streak": 0,
       "bestStreak": 2,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_7_kwxew2",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -227,9 +227,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 0,
       "bestStreak": 7,
-      "lastCompletedDate": "Sat Nov 14 2026",
+      "lastCompletedDate": "Sun Dec 06 2026",
       "id": "habit_1785588794845_8_10weyf",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -253,10 +253,10 @@
         "1786983444165"
       ],
       "bossDamage": 10,
-      "completed": false,
-      "streak": 1,
+      "completed": true,
+      "streak": 0,
       "bestStreak": 7,
-      "lastCompletedDate": "Sat Nov 14 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_12_4mynu4"
     },
     {
@@ -269,10 +269,10 @@
         "skill_1782600801285_xfjqocoem"
       ],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 9,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785588794845_13_gk42or",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -285,10 +285,10 @@
       "difficulty": "medium",
       "linkedSkillIds": [],
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 0,
       "bestStreak": 7,
-      "lastCompletedDate": "Fri Nov 13 2026",
+      "lastCompletedDate": "Mon Dec 07 2026",
       "id": "habit_1785611046950_carrera_2555",
       "linkedBossIds": [
         "1783917794860",
@@ -312,9 +312,9 @@
       ],
       "bossDamage": 10,
       "completed": false,
-      "streak": 1,
+      "streak": 0,
       "bestStreak": 6,
-      "lastCompletedDate": "Sat Nov 14 2026"
+      "lastCompletedDate": "Tue Dec 01 2026"
     },
     {
       "id": "habit_1788447862647_0iemkakb7",
@@ -329,10 +329,10 @@
       "linkedBossIds": [],
       "bossDamage": 10,
       "skillXp": 10,
-      "completed": false,
+      "completed": true,
       "streak": 3,
       "bestStreak": 11,
-      "lastCompletedDate": "Fri Nov 13 2026"
+      "lastCompletedDate": "Mon Dec 07 2026"
     },
     {
       "id": "habit_1789466781987_b6skiv10p",
@@ -347,10 +347,10 @@
       "linkedBossIds": [],
       "bossDamage": 10,
       "skillXp": 10,
-      "completed": false,
-      "streak": 0,
+      "completed": true,
+      "streak": 2,
       "bestStreak": 6,
-      "lastCompletedDate": "Fri Nov 13 2026"
+      "lastCompletedDate": "Mon Dec 07 2026"
     }
   ],
   "badHabits": [],
@@ -10011,7 +10011,7 @@
   },
   "aiQuestsGenerated": 0,
   "currentPhase": "dissonance",
-  "psychicEntropy": 100,
+  "psychicEntropy": 45,
   "lastWisdomDate": "Thu Oct 22 2026",
   "dailyWisdom": {
     "text": "When you are in the Dissonance phase, search for excitement and enthusiasm and pursue that without shame.",
@@ -10019,16 +10019,16 @@
   },
   "activityLog": [
     {
-      "id": "1794705172852",
-      "timestamp": "2026-11-15T01:12:52.852Z",
+      "id": "1796690074668",
+      "timestamp": "2026-12-08T00:34:34.668Z",
       "category": "habit_complete",
-      "description": "20min estudio",
+      "description": "Organización interna y externa",
       "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 3,
+        "xp": 12,
+        "gold": 6,
+        "streak": 2,
         "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
+          "skill_1789466781986_tq6uk8vvp"
         ],
         "linkedBossIds": [],
         "bossDamage": 10,
@@ -10037,18 +10037,8 @@
       }
     },
     {
-      "id": "1794705171893",
-      "timestamp": "2026-11-15T01:12:51.893Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 463
-      }
-    },
-    {
-      "id": "1794705171892",
-      "timestamp": "2026-11-15T01:12:51.892Z",
+      "id": "1796690071261",
+      "timestamp": "2026-12-08T00:34:31.261Z",
       "category": "habit_complete",
       "description": "Escribir exitos del dia",
       "details": {
@@ -10072,72 +10062,14 @@
       }
     },
     {
-      "id": "1794705171173",
-      "timestamp": "2026-11-15T01:12:51.173Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 473
-      }
-    },
-    {
-      "id": "1794705171159",
-      "timestamp": "2026-11-15T01:12:51.159Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 485
-      }
-    },
-    {
-      "id": "1794705171159",
-      "timestamp": "2026-11-15T01:12:51.159Z",
-      "category": "habit_complete",
-      "description": "Protocolo TPN (PVT + sueño)",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794599715414",
-      "timestamp": "2026-11-13T19:55:15.414Z",
-      "category": "habit_complete",
-      "description": "Organización interna y externa",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1789466781986_tq6uk8vvp"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794599711398",
-      "timestamp": "2026-11-13T19:55:11.398Z",
+      "id": "1796689400492",
+      "timestamp": "2026-12-08T00:23:20.492Z",
       "category": "habit_complete",
       "description": "Salir a socializar 10min",
       "details": {
-        "xp": 22,
-        "gold": 11,
-        "streak": 1,
+        "xp": 20,
+        "gold": 10,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801285_jj0fzwy4u"
         ],
@@ -10148,18 +10080,8 @@
       }
     },
     {
-      "id": "1794599706384",
-      "timestamp": "2026-11-13T19:55:06.384Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 497
-      }
-    },
-    {
-      "id": "1794599706384",
-      "timestamp": "2026-11-13T19:55:06.384Z",
+      "id": "1796689392876",
+      "timestamp": "2026-12-08T00:23:12.876Z",
       "category": "habit_complete",
       "description": "15min carrera (apply/connect)",
       "details": {
@@ -10177,8 +10099,8 @@
       }
     },
     {
-      "id": "1794567872795",
-      "timestamp": "2026-11-13T11:04:32.795Z",
+      "id": "1796689390892",
+      "timestamp": "2026-12-08T00:23:10.892Z",
       "category": "habit_complete",
       "description": "15min Perply",
       "details": {
@@ -10195,18 +10117,8 @@
       }
     },
     {
-      "id": "1794566456472",
-      "timestamp": "2026-11-13T10:40:56.472Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 507
-      }
-    },
-    {
-      "id": "1794566456472",
-      "timestamp": "2026-11-13T10:40:56.472Z",
+      "id": "1796689069052",
+      "timestamp": "2026-12-08T00:17:49.052Z",
       "category": "habit_complete",
       "description": "Imaginar mi funeral",
       "details": {
@@ -10223,28 +10135,8 @@
       }
     },
     {
-      "id": "1794566447320",
-      "timestamp": "2026-11-13T10:40:47.320Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 519
-      }
-    },
-    {
-      "id": "1794566447296",
-      "timestamp": "2026-11-13T10:40:47.296Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 531
-      }
-    },
-    {
-      "id": "1794566447296",
-      "timestamp": "2026-11-13T10:40:47.296Z",
+      "id": "1796689065669",
+      "timestamp": "2026-12-08T00:17:45.669Z",
       "category": "habit_complete",
       "description": "Meditación Metta",
       "details": {
@@ -10265,28 +10157,8 @@
       }
     },
     {
-      "id": "1794566164404",
-      "timestamp": "2026-11-13T10:36:04.404Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 543
-      }
-    },
-    {
-      "id": "1794566164385",
-      "timestamp": "2026-11-13T10:36:04.385Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 555
-      }
-    },
-    {
-      "id": "1794566164385",
-      "timestamp": "2026-11-13T10:36:04.385Z",
+      "id": "1796688802445",
+      "timestamp": "2026-12-08T00:13:22.445Z",
       "category": "habit_complete",
       "description": "Lectura de mis principios",
       "details": {
@@ -10305,28 +10177,8 @@
       }
     },
     {
-      "id": "1794565738686",
-      "timestamp": "2026-11-13T10:28:58.686Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 567
-      }
-    },
-    {
-      "id": "1794565738667",
-      "timestamp": "2026-11-13T10:28:58.667Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 579
-      }
-    },
-    {
-      "id": "1794565738666",
-      "timestamp": "2026-11-13T10:28:58.666Z",
+      "id": "1796688799141",
+      "timestamp": "2026-12-08T00:13:19.141Z",
       "category": "habit_complete",
       "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
       "details": {
@@ -10347,28 +10199,8 @@
       }
     },
     {
-      "id": "1794565443759",
-      "timestamp": "2026-11-13T10:24:03.759Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 591
-      }
-    },
-    {
-      "id": "1794565443741",
-      "timestamp": "2026-11-13T10:24:03.741Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 603
-      }
-    },
-    {
-      "id": "1794565443740",
-      "timestamp": "2026-11-13T10:24:03.740Z",
+      "id": "1796688392420",
+      "timestamp": "2026-12-08T00:06:32.420Z",
       "category": "habit_complete",
       "description": "10min meditación FOM y OM",
       "details": {
@@ -10389,24 +10221,14 @@
       }
     },
     {
-      "id": "1794565441259",
-      "timestamp": "2026-11-13T10:24:01.259Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 615
-      }
-    },
-    {
-      "id": "1794565441247",
-      "timestamp": "2026-11-13T10:24:01.247Z",
+      "id": "1796688391036",
+      "timestamp": "2026-12-08T00:06:31.036Z",
       "category": "habit_complete",
       "description": "30min ejercicio",
       "details": {
-        "xp": 14,
+        "xp": 13,
         "gold": 7,
-        "streak": 4,
+        "streak": 3,
         "linkedSkillIds": [
           "skill_1782600801284_anttohfwh"
         ],
@@ -10419,8 +10241,26 @@
       }
     },
     {
-      "id": "1794513615280",
-      "timestamp": "2026-11-12T20:00:15.280Z",
+      "id": "1796600335671",
+      "timestamp": "2026-12-06T23:38:55.671Z",
+      "category": "habit_complete",
+      "description": "Organización interna y externa",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1789466781986_tq6uk8vvp"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796599825180",
+      "timestamp": "2026-12-06T23:30:25.180Z",
       "category": "habit_complete",
       "description": "15min Perply",
       "details": {
@@ -10437,8 +10277,391 @@
       }
     },
     {
-      "id": "1794513400185",
-      "timestamp": "2026-11-12T19:56:40.185Z",
+      "id": "1796599587524",
+      "timestamp": "2026-12-06T23:26:27.524Z",
+      "category": "habit_complete",
+      "description": "Imaginar mi funeral",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796599580526",
+      "timestamp": "2026-12-06T23:26:20.526Z",
+      "category": "habit_complete",
+      "description": "Meditación Metta",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796599293726",
+      "timestamp": "2026-12-06T23:21:33.726Z",
+      "category": "habit_complete",
+      "description": "Lectura de mis principios",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782600801284_g84pfxiy7"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796599289483",
+      "timestamp": "2026-12-06T23:21:29.483Z",
+      "category": "habit_complete",
+      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796599146077",
+      "timestamp": "2026-12-06T23:19:06.077Z",
+      "category": "habit_complete",
+      "description": "30min ejercicio",
+      "details": {
+        "xp": 12,
+        "gold": 6,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782600801284_anttohfwh"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796599137248",
+      "timestamp": "2026-12-06T23:18:57.248Z",
+      "category": "habit_complete",
+      "description": "10min meditación FOM y OM",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 2,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796561381898",
+      "timestamp": "2026-12-06T12:49:41.898Z",
+      "category": "habit_complete",
+      "description": "Organización interna y externa",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1789466781986_tq6uk8vvp"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796561371631",
+      "timestamp": "2026-12-06T12:49:31.631Z",
+      "category": "habit_complete",
+      "description": "15min carrera (apply/connect)",
+      "details": {
+        "xp": 21,
+        "gold": 7,
+        "streak": 4,
+        "linkedSkillIds": [],
+        "linkedBossIds": [
+          "1783917794860",
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796561367423",
+      "timestamp": "2026-12-06T12:49:27.423Z",
+      "category": "habit_complete",
+      "description": "Salir a socializar 10min",
+      "details": {
+        "xp": 22,
+        "gold": 11,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801285_jj0fzwy4u"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796561366385",
+      "timestamp": "2026-12-06T12:49:26.385Z",
+      "category": "habit_complete",
+      "description": "20min estudio",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782598763683_06ikkboio"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796500818849",
+      "timestamp": "2026-12-05T20:00:18.849Z",
+      "category": "habit_complete",
+      "description": "15min Perply",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801285_xfjqocoem"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796500546360",
+      "timestamp": "2026-12-05T19:55:46.360Z",
+      "category": "habit_complete",
+      "description": "Meditación Metta",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796500544839",
+      "timestamp": "2026-12-05T19:55:44.839Z",
+      "category": "habit_complete",
+      "description": "Imaginar mi funeral",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796500175856",
+      "timestamp": "2026-12-05T19:49:35.856Z",
+      "category": "habit_complete",
+      "description": "Lectura de mis principios",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801284_g84pfxiy7"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796500174611",
+      "timestamp": "2026-12-05T19:49:34.611Z",
+      "category": "habit_complete",
+      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796499452744",
+      "timestamp": "2026-12-05T19:37:32.744Z",
+      "category": "habit_complete",
+      "description": "10min meditación FOM y OM",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796499451379",
+      "timestamp": "2026-12-05T19:37:31.379Z",
+      "category": "habit_complete",
+      "description": "30min ejercicio",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801284_anttohfwh"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796434730068",
+      "timestamp": "2026-12-05T01:38:50.068Z",
+      "category": "habit_complete",
+      "description": "Escribir exitos del dia",
+      "details": {
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
+        "linkedSkillIds": [
+          "skill_1782600801285_byeggsb1h",
+          "skill_1782600801284_e4lh9515p",
+          "skill_1782600801284_710kzzmwo",
+          "skill_1782598763683_06ikkboio"
+        ],
+        "linkedBossIds": [
+          "1783927787622",
+          "1783917794860",
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796433004916",
+      "timestamp": "2026-12-05T01:10:04.916Z",
+      "category": "habit_complete",
+      "description": "15min carrera (apply/connect)",
+      "details": {
+        "xp": 20,
+        "gold": 7,
+        "streak": 3,
+        "linkedSkillIds": [],
+        "linkedBossIds": [
+          "1783917794860",
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796433001717",
+      "timestamp": "2026-12-05T01:10:01.717Z",
       "category": "habit_complete",
       "description": "Salir a socializar 10min",
       "details": {
@@ -10455,238 +10678,14 @@
       }
     },
     {
-      "id": "1794509283641",
-      "timestamp": "2026-11-12T18:48:03.641Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 625
-      }
-    },
-    {
-      "id": "1794509283640",
-      "timestamp": "2026-11-12T18:48:03.640Z",
-      "category": "habit_complete",
-      "description": "Imaginar mi funeral",
-      "details": {
-        "xp": 14,
-        "gold": 7,
-        "streak": 2,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794509280582",
-      "timestamp": "2026-11-12T18:48:00.582Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 637
-      }
-    },
-    {
-      "id": "1794509280568",
-      "timestamp": "2026-11-12T18:48:00.568Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 649
-      }
-    },
-    {
-      "id": "1794509280568",
-      "timestamp": "2026-11-12T18:48:00.568Z",
-      "category": "habit_complete",
-      "description": "Meditación Metta",
-      "details": {
-        "xp": 14,
-        "gold": 7,
-        "streak": 2,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794509000680",
-      "timestamp": "2026-11-12T18:43:20.680Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 661
-      }
-    },
-    {
-      "id": "1794509000666",
-      "timestamp": "2026-11-12T18:43:20.666Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 673
-      }
-    },
-    {
-      "id": "1794509000664",
-      "timestamp": "2026-11-12T18:43:20.664Z",
-      "category": "habit_complete",
-      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
-      "details": {
-        "xp": 14,
-        "gold": 7,
-        "streak": 2,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794508998542",
-      "timestamp": "2026-11-12T18:43:18.542Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 685
-      }
-    },
-    {
-      "id": "1794508998529",
-      "timestamp": "2026-11-12T18:43:18.529Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 697
-      }
-    },
-    {
-      "id": "1794508998528",
-      "timestamp": "2026-11-12T18:43:18.528Z",
-      "category": "habit_complete",
-      "description": "Lectura de mis principios",
-      "details": {
-        "xp": 14,
-        "gold": 7,
-        "streak": 2,
-        "linkedSkillIds": [
-          "skill_1782600801284_g84pfxiy7"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794508535816",
-      "timestamp": "2026-11-12T18:35:35.816Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 709
-      }
-    },
-    {
-      "id": "1794508535803",
-      "timestamp": "2026-11-12T18:35:35.803Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 721
-      }
-    },
-    {
-      "id": "1794508535803",
-      "timestamp": "2026-11-12T18:35:35.803Z",
-      "category": "habit_complete",
-      "description": "10min meditación FOM y OM",
-      "details": {
-        "xp": 14,
-        "gold": 7,
-        "streak": 2,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794506606051",
-      "timestamp": "2026-11-12T18:03:26.051Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 733
-      }
-    },
-    {
-      "id": "1794506606051",
-      "timestamp": "2026-11-12T18:03:26.051Z",
-      "category": "habit_complete",
-      "description": "30min ejercicio",
-      "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 3,
-        "linkedSkillIds": [
-          "skill_1782600801284_anttohfwh"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794504322186",
-      "timestamp": "2026-11-12T17:25:22.186Z",
+      "id": "1796433000703",
+      "timestamp": "2026-12-05T01:10:00.703Z",
       "category": "habit_complete",
       "description": "20min estudio",
       "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 2,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782598763683_06ikkboio"
         ],
@@ -10697,14 +10696,14 @@
       }
     },
     {
-      "id": "1794418954899",
-      "timestamp": "2026-11-11T17:42:34.899Z",
+      "id": "1796428797731",
+      "timestamp": "2026-12-04T23:59:57.731Z",
       "category": "habit_complete",
       "description": "Organización interna y externa",
       "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1789466781986_tq6uk8vvp"
         ],
@@ -10715,32 +10714,14 @@
       }
     },
     {
-      "id": "1794418949452",
-      "timestamp": "2026-11-11T17:42:29.452Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794398983753",
-      "timestamp": "2026-11-11T12:09:43.753Z",
+      "id": "1796424504360",
+      "timestamp": "2026-12-04T22:48:24.360Z",
       "category": "habit_complete",
       "description": "15min Perply",
       "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801285_xfjqocoem"
         ],
@@ -10751,34 +10732,32 @@
       }
     },
     {
-      "id": "1794398326093",
-      "timestamp": "2026-11-11T11:58:46.093Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
+      "id": "1796424007000",
+      "timestamp": "2026-12-04T22:40:07.000Z",
+      "category": "habit_complete",
+      "description": "Imaginar mi funeral",
       "details": {
-        "damage": 12,
-        "remaining": 743
+        "xp": 12,
+        "gold": 6,
+        "streak": 0,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
       }
     },
     {
-      "id": "1794398326080",
-      "timestamp": "2026-11-11T11:58:46.080Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 755
-      }
-    },
-    {
-      "id": "1794398326079",
-      "timestamp": "2026-11-11T11:58:46.079Z",
+      "id": "1796424004632",
+      "timestamp": "2026-12-04T22:40:04.632Z",
       "category": "habit_complete",
       "description": "Meditación Metta",
       "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
+        "xp": 12,
+        "gold": 6,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782596299032_o0ambkloe"
         ],
@@ -10793,62 +10772,14 @@
       }
     },
     {
-      "id": "1794398320000",
-      "timestamp": "2026-11-11T11:58:40.000Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 767
-      }
-    },
-    {
-      "id": "1794398320000",
-      "timestamp": "2026-11-11T11:58:40.000Z",
-      "category": "habit_complete",
-      "description": "Imaginar mi funeral",
-      "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794398002199",
-      "timestamp": "2026-11-11T11:53:22.199Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 779
-      }
-    },
-    {
-      "id": "1794398002184",
-      "timestamp": "2026-11-11T11:53:22.184Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 791
-      }
-    },
-    {
-      "id": "1794398002184",
-      "timestamp": "2026-11-11T11:53:22.184Z",
+      "id": "1796423752712",
+      "timestamp": "2026-12-04T22:35:52.712Z",
       "category": "habit_complete",
       "description": "Lectura de mis principios",
       "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
+        "xp": 12,
+        "gold": 6,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801284_g84pfxiy7"
         ],
@@ -10861,34 +10792,14 @@
       }
     },
     {
-      "id": "1794397810190",
-      "timestamp": "2026-11-11T11:50:10.190Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 803
-      }
-    },
-    {
-      "id": "1794397810178",
-      "timestamp": "2026-11-11T11:50:10.178Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 815
-      }
-    },
-    {
-      "id": "1794397810177",
-      "timestamp": "2026-11-11T11:50:10.177Z",
+      "id": "1796423751640",
+      "timestamp": "2026-12-04T22:35:51.640Z",
       "category": "habit_complete",
       "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
       "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
+        "xp": 12,
+        "gold": 6,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801284_710kzzmwo"
         ],
@@ -10903,34 +10814,14 @@
       }
     },
     {
-      "id": "1794397134154",
-      "timestamp": "2026-11-11T11:38:54.154Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 827
-      }
-    },
-    {
-      "id": "1794397134142",
-      "timestamp": "2026-11-11T11:38:54.142Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 839
-      }
-    },
-    {
-      "id": "1794397134141",
-      "timestamp": "2026-11-11T11:38:54.141Z",
+      "id": "1796423483217",
+      "timestamp": "2026-12-04T22:31:23.217Z",
       "category": "habit_complete",
       "description": "10min meditación FOM y OM",
       "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
+        "xp": 12,
+        "gold": 6,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782596299032_o0ambkloe"
         ],
@@ -10945,24 +10836,14 @@
       }
     },
     {
-      "id": "1794397132464",
-      "timestamp": "2026-11-11T11:38:52.464Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 851
-      }
-    },
-    {
-      "id": "1794397132463",
-      "timestamp": "2026-11-11T11:38:52.463Z",
+      "id": "1796423481609",
+      "timestamp": "2026-12-04T22:31:21.609Z",
       "category": "habit_complete",
       "description": "30min ejercicio",
       "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 2,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801284_anttohfwh"
         ],
@@ -10975,104 +10856,27 @@
       }
     },
     {
-      "id": "1794374600651",
-      "timestamp": "2026-11-11T05:23:20.651Z",
+      "id": "1796301169502",
+      "timestamp": "2026-12-03T12:32:49.502Z",
       "category": "habit_complete",
-      "description": "Organización interna y externa",
+      "description": "15min carrera (apply/connect)",
       "details": {
-        "xp": 11,
+        "xp": 18,
         "gold": 6,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1789466781986_tq6uk8vvp"
+        "streak": 2,
+        "linkedSkillIds": [],
+        "linkedBossIds": [
+          "1783917794860",
+          "1786983444165"
         ],
-        "linkedBossIds": [],
         "bossDamage": 10,
         "vowXpMult": 1,
         "vowDmgMult": 1
       }
     },
     {
-      "id": "1794374598740",
-      "timestamp": "2026-11-11T05:23:18.740Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 861
-      }
-    },
-    {
-      "id": "1794374598739",
-      "timestamp": "2026-11-11T05:23:18.739Z",
-      "category": "habit_complete",
-      "description": "Imaginar mi funeral",
-      "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794374596398",
-      "timestamp": "2026-11-11T05:23:16.398Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 873
-      }
-    },
-    {
-      "id": "1794374596381",
-      "timestamp": "2026-11-11T05:23:16.381Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 885
-      }
-    },
-    {
-      "id": "1794374596380",
-      "timestamp": "2026-11-11T05:23:16.380Z",
-      "category": "habit_complete",
-      "description": "Protocolo TPN (PVT + sueño)",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794374595292",
-      "timestamp": "2026-11-11T05:23:15.292Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 897
-      }
-    },
-    {
-      "id": "1794374595292",
-      "timestamp": "2026-11-11T05:23:15.292Z",
+      "id": "1796237077210",
+      "timestamp": "2026-12-02T18:44:37.210Z",
       "category": "habit_complete",
       "description": "15min carrera (apply/connect)",
       "details": {
@@ -11090,8 +10894,26 @@
       }
     },
     {
-      "id": "1794374594461",
-      "timestamp": "2026-11-11T05:23:14.461Z",
+      "id": "1796211084003",
+      "timestamp": "2026-12-02T11:31:24.003Z",
+      "category": "habit_complete",
+      "description": "Organización interna y externa",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1789466781986_tq6uk8vvp"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796208201820",
+      "timestamp": "2026-12-02T10:43:21.820Z",
       "category": "habit_complete",
       "description": "15min Perply",
       "details": {
@@ -11108,81 +10930,26 @@
       }
     },
     {
-      "id": "1794374593335",
-      "timestamp": "2026-11-11T05:23:13.335Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 907
-      }
-    },
-    {
-      "id": "1794374593333",
-      "timestamp": "2026-11-11T05:23:13.333Z",
+      "id": "1796207646865",
+      "timestamp": "2026-12-02T10:34:06.865Z",
       "category": "habit_complete",
-      "description": "Escribir exitos del dia",
+      "description": "Imaginar mi funeral",
       "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
         "linkedSkillIds": [
-          "skill_1782600801285_byeggsb1h",
-          "skill_1782600801284_e4lh9515p",
-          "skill_1782600801284_710kzzmwo",
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [
-          "1783927787622",
-          "1783917794860",
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794374591247",
-      "timestamp": "2026-11-11T05:23:11.247Z",
-      "category": "habit_complete",
-      "description": "Salir a conocer una persona a las 3pm en plaza irlanda",
-      "details": {
-        "xp": 20,
-        "gold": 10,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801285_jj0fzwy4u"
+          "skill_1782600801284_710kzzmwo"
         ],
         "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
       }
     },
     {
-      "id": "1794374590597",
-      "timestamp": "2026-11-11T05:23:10.597Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 917
-      }
-    },
-    {
-      "id": "1794374590577",
-      "timestamp": "2026-11-11T05:23:10.577Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 929
-      }
-    },
-    {
-      "id": "1794374590575",
-      "timestamp": "2026-11-11T05:23:10.575Z",
+      "id": "1796207145824",
+      "timestamp": "2026-12-02T10:25:45.824Z",
       "category": "habit_complete",
       "description": "Lectura de mis principios",
       "details": {
@@ -11201,28 +10968,8 @@
       }
     },
     {
-      "id": "1794374587317",
-      "timestamp": "2026-11-11T05:23:07.317Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 941
-      }
-    },
-    {
-      "id": "1794374587300",
-      "timestamp": "2026-11-11T05:23:07.300Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 953
-      }
-    },
-    {
-      "id": "1794374587299",
-      "timestamp": "2026-11-11T05:23:07.299Z",
+      "id": "1796206888490",
+      "timestamp": "2026-12-02T10:21:28.490Z",
       "category": "habit_complete",
       "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
       "details": {
@@ -11243,70 +10990,8 @@
       }
     },
     {
-      "id": "1794374585685",
-      "timestamp": "2026-11-11T05:23:05.685Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 965
-      }
-    },
-    {
-      "id": "1794374585651",
-      "timestamp": "2026-11-11T05:23:05.651Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 977
-      }
-    },
-    {
-      "id": "1794374585650",
-      "timestamp": "2026-11-11T05:23:05.650Z",
-      "category": "habit_complete",
-      "description": "10min meditación FOM y OM",
-      "details": {
-        "xp": 13,
-        "gold": 7,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794374584366",
-      "timestamp": "2026-11-11T05:23:04.366Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 989
-      }
-    },
-    {
-      "id": "1794374584316",
-      "timestamp": "2026-11-11T05:23:04.316Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1001
-      }
-    },
-    {
-      "id": "1794374584316",
-      "timestamp": "2026-11-11T05:23:04.316Z",
+      "id": "1796206870218",
+      "timestamp": "2026-12-02T10:21:10.218Z",
       "category": "habit_complete",
       "description": "Meditación Metta",
       "details": {
@@ -11327,36 +11012,30 @@
       }
     },
     {
-      "id": "1794357869529",
-      "timestamp": "2026-11-11T00:44:29.529Z",
+      "id": "1796206464260",
+      "timestamp": "2026-12-02T10:14:24.260Z",
       "category": "habit_complete",
-      "description": "20min estudio",
+      "description": "10min meditación FOM y OM",
       "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
+        "xp": 13,
+        "gold": 7,
+        "streak": 1,
         "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
+          "skill_1782596299032_o0ambkloe"
         ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
       }
     },
     {
-      "id": "1794357865537",
-      "timestamp": "2026-11-11T00:44:25.537Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1013
-      }
-    },
-    {
-      "id": "1794357865537",
-      "timestamp": "2026-11-11T00:44:25.537Z",
+      "id": "1796206463397",
+      "timestamp": "2026-12-02T10:14:23.397Z",
       "category": "habit_complete",
       "description": "30min ejercicio",
       "details": {
@@ -11375,36 +11054,28 @@
       }
     },
     {
-      "id": "1794256397177",
-      "timestamp": "2026-11-09T20:33:17.177Z",
+      "id": "1796179184158",
+      "timestamp": "2026-12-02T02:39:44.158Z",
       "category": "habit_complete",
-      "description": "15min Perply",
+      "description": "Protocolo TPN (PVT + sueño)",
       "details": {
-        "xp": 10,
-        "gold": 5,
+        "xp": 12,
+        "gold": 6,
         "streak": 0,
         "linkedSkillIds": [
-          "skill_1782600801285_xfjqocoem"
+          "skill_1782596299032_o0ambkloe"
         ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
       }
     },
     {
-      "id": "1794245396322",
-      "timestamp": "2026-11-09T17:29:56.322Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1023
-      }
-    },
-    {
-      "id": "1794245396322",
-      "timestamp": "2026-11-09T17:29:56.322Z",
+      "id": "1796179180125",
+      "timestamp": "2026-12-02T02:39:40.125Z",
       "category": "habit_complete",
       "description": "15min carrera (apply/connect)",
       "details": {
@@ -11422,16 +11093,16 @@
       }
     },
     {
-      "id": "1794243218940",
-      "timestamp": "2026-11-09T16:53:38.940Z",
+      "id": "1796179175816",
+      "timestamp": "2026-12-02T02:39:35.816Z",
       "category": "habit_complete",
-      "description": "Organización interna y externa",
+      "description": "20min estudio",
       "details": {
         "xp": 10,
         "gold": 5,
         "streak": 0,
         "linkedSkillIds": [
-          "skill_1789466781986_tq6uk8vvp"
+          "skill_1782598763683_06ikkboio"
         ],
         "linkedBossIds": [],
         "bossDamage": 10,
@@ -11440,263 +11111,10 @@
       }
     },
     {
-      "id": "1794239915175",
-      "timestamp": "2026-11-09T15:58:35.175Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1033
-      }
-    },
-    {
-      "id": "1794239915162",
-      "timestamp": "2026-11-09T15:58:35.162Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1045
-      }
-    },
-    {
-      "id": "1794239915161",
-      "timestamp": "2026-11-09T15:58:35.161Z",
+      "id": "1796154983305",
+      "timestamp": "2026-12-01T19:56:23.305Z",
       "category": "habit_complete",
-      "description": "Meditación Metta",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794239911682",
-      "timestamp": "2026-11-09T15:58:31.682Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1057
-      }
-    },
-    {
-      "id": "1794239911681",
-      "timestamp": "2026-11-09T15:58:31.681Z",
-      "category": "habit_complete",
-      "description": "Imaginar mi funeral",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794239644426",
-      "timestamp": "2026-11-09T15:54:04.426Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1069
-      }
-    },
-    {
-      "id": "1794239644412",
-      "timestamp": "2026-11-09T15:54:04.412Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1081
-      }
-    },
-    {
-      "id": "1794239644410",
-      "timestamp": "2026-11-09T15:54:04.410Z",
-      "category": "habit_complete",
-      "description": "Lectura de mis principios",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_g84pfxiy7"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794239630374",
-      "timestamp": "2026-11-09T15:53:50.374Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1093
-      }
-    },
-    {
-      "id": "1794239630363",
-      "timestamp": "2026-11-09T15:53:50.363Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1105
-      }
-    },
-    {
-      "id": "1794239630362",
-      "timestamp": "2026-11-09T15:53:50.362Z",
-      "category": "habit_complete",
-      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794239426656",
-      "timestamp": "2026-11-09T15:50:26.656Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1117
-      }
-    },
-    {
-      "id": "1794239426645",
-      "timestamp": "2026-11-09T15:50:26.645Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1129
-      }
-    },
-    {
-      "id": "1794239426644",
-      "timestamp": "2026-11-09T15:50:26.644Z",
-      "category": "habit_complete",
-      "description": "10min meditación FOM y OM",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794239425885",
-      "timestamp": "2026-11-09T15:50:25.885Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1141
-      }
-    },
-    {
-      "id": "1794239425877",
-      "timestamp": "2026-11-09T15:50:25.877Z",
-      "category": "habit_complete",
-      "description": "30min ejercicio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_anttohfwh"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794109324735",
-      "timestamp": "2026-11-08T03:42:04.735Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1151
-      }
-    },
-    {
-      "id": "1794109324735",
-      "timestamp": "2026-11-08T03:42:04.735Z",
-      "category": "habit_complete",
-      "description": "15min carrera (apply/connect)",
-      "details": {
-        "xp": 15,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [],
-        "linkedBossIds": [
-          "1783917794860",
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794109320204",
-      "timestamp": "2026-11-08T03:42:00.204Z",
-      "category": "habit_complete",
-      "description": "Salir a conocer una persona a las 3pm en plaza irlanda",
+      "description": "Salir a socializar 10min",
       "details": {
         "xp": 20,
         "gold": 10,
@@ -11711,67 +11129,14 @@
       }
     },
     {
-      "id": "1794109317964",
-      "timestamp": "2026-11-08T03:41:57.964Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1161
-      }
-    },
-    {
-      "id": "1794109317964",
-      "timestamp": "2026-11-08T03:41:57.964Z",
-      "category": "habit_complete",
-      "description": "Escribir exitos del dia",
-      "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782600801285_byeggsb1h",
-          "skill_1782600801284_e4lh9515p",
-          "skill_1782600801284_710kzzmwo",
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [
-          "1783927787622",
-          "1783917794860",
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794086688879",
-      "timestamp": "2026-11-07T21:24:48.879Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794070575968",
-      "timestamp": "2026-11-07T16:56:15.968Z",
+      "id": "1796148825676",
+      "timestamp": "2026-12-01T18:13:45.676Z",
       "category": "habit_complete",
       "description": "Organización interna y externa",
       "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1789466781986_tq6uk8vvp"
         ],
@@ -11782,14 +11147,14 @@
       }
     },
     {
-      "id": "1794066059318",
-      "timestamp": "2026-11-07T15:40:59.318Z",
+      "id": "1796147063050",
+      "timestamp": "2026-12-01T17:44:23.050Z",
       "category": "habit_complete",
       "description": "15min Perply",
       "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
         "linkedSkillIds": [
           "skill_1782600801285_xfjqocoem"
         ],
@@ -11800,18 +11165,8 @@
       }
     },
     {
-      "id": "1794065666965",
-      "timestamp": "2026-11-07T15:34:26.965Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1171
-      }
-    },
-    {
-      "id": "1794065666965",
-      "timestamp": "2026-11-07T15:34:26.965Z",
+      "id": "1796146871963",
+      "timestamp": "2026-12-01T17:41:11.963Z",
       "category": "habit_complete",
       "description": "Imaginar mi funeral",
       "details": {
@@ -11828,70 +11183,8 @@
       }
     },
     {
-      "id": "1794065664777",
-      "timestamp": "2026-11-07T15:34:24.777Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1183
-      }
-    },
-    {
-      "id": "1794065664765",
-      "timestamp": "2026-11-07T15:34:24.765Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1195
-      }
-    },
-    {
-      "id": "1794065664765",
-      "timestamp": "2026-11-07T15:34:24.765Z",
-      "category": "habit_complete",
-      "description": "Meditación Metta",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1794065175274",
-      "timestamp": "2026-11-07T15:26:15.274Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1207
-      }
-    },
-    {
-      "id": "1794065175262",
-      "timestamp": "2026-11-07T15:26:15.262Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1219
-      }
-    },
-    {
-      "id": "1794065175262",
-      "timestamp": "2026-11-07T15:26:15.262Z",
+      "id": "1796146866091",
+      "timestamp": "2026-12-01T17:41:06.091Z",
       "category": "habit_complete",
       "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
       "details": {
@@ -11912,28 +11205,8 @@
       }
     },
     {
-      "id": "1794065167141",
-      "timestamp": "2026-11-07T15:26:07.141Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1231
-      }
-    },
-    {
-      "id": "1794065167126",
-      "timestamp": "2026-11-07T15:26:07.126Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1243
-      }
-    },
-    {
-      "id": "1794065167125",
-      "timestamp": "2026-11-07T15:26:07.125Z",
+      "id": "1796146860080",
+      "timestamp": "2026-12-01T17:41:00.080Z",
       "category": "habit_complete",
       "description": "Lectura de mis principios",
       "details": {
@@ -11952,58 +11225,8 @@
       }
     },
     {
-      "id": "1794064974343",
-      "timestamp": "2026-11-07T15:22:54.343Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1255
-      }
-    },
-    {
-      "id": "1794064974342",
-      "timestamp": "2026-11-07T15:22:54.342Z",
-      "category": "habit_complete",
-      "description": "30min ejercicio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_anttohfwh"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794064972025",
-      "timestamp": "2026-11-07T15:22:52.025Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1265
-      }
-    },
-    {
-      "id": "1794064972008",
-      "timestamp": "2026-11-07T15:22:52.008Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1277
-      }
-    },
-    {
-      "id": "1794064972007",
-      "timestamp": "2026-11-07T15:22:52.007Z",
+      "id": "1796146722251",
+      "timestamp": "2026-12-01T17:38:42.251Z",
       "category": "habit_complete",
       "description": "10min meditación FOM y OM",
       "details": {
@@ -12024,33 +11247,18 @@
       }
     },
     {
-      "id": "1794008127426",
-      "timestamp": "2026-11-06T23:35:27.426Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1289
-      }
-    },
-    {
-      "id": "1794008127424",
-      "timestamp": "2026-11-06T23:35:27.424Z",
+      "id": "1796146720851",
+      "timestamp": "2026-12-01T17:38:40.851Z",
       "category": "habit_complete",
-      "description": "Escribir exitos del dia",
+      "description": "30min ejercicio",
       "details": {
         "xp": 10,
         "gold": 5,
         "streak": 0,
         "linkedSkillIds": [
-          "skill_1782600801285_byeggsb1h",
-          "skill_1782600801284_e4lh9515p",
-          "skill_1782600801284_710kzzmwo",
-          "skill_1782598763683_06ikkboio"
+          "skill_1782600801284_anttohfwh"
         ],
         "linkedBossIds": [
-          "1783927787622",
-          "1783917794860",
           "1786983444165"
         ],
         "bossDamage": 10,
@@ -12059,146 +11267,8 @@
       }
     },
     {
-      "id": "1794008120122",
-      "timestamp": "2026-11-06T23:35:20.122Z",
-      "category": "habit_complete",
-      "description": "15min Perply",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801285_xfjqocoem"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794001836890",
-      "timestamp": "2026-11-06T21:50:36.890Z",
-      "category": "habit_complete",
-      "description": "Organización interna y externa",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1789466781986_tq6uk8vvp"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1794001833085",
-      "timestamp": "2026-11-06T21:50:33.085Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1793817566671",
-      "timestamp": "2026-11-04T18:39:26.671Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 11,
-        "gold": 6,
-        "streak": 1,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1793801909772",
-      "timestamp": "2026-11-04T14:18:29.772Z",
-      "category": "habit_complete",
-      "description": "15min Perply",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801285_xfjqocoem"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1793801672293",
-      "timestamp": "2026-11-04T14:14:32.293Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1299
-      }
-    },
-    {
-      "id": "1793801672293",
-      "timestamp": "2026-11-04T14:14:32.293Z",
-      "category": "habit_complete",
-      "description": "Imaginar mi funeral",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1793801669160",
-      "timestamp": "2026-11-04T14:14:29.160Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1311
-      }
-    },
-    {
-      "id": "1793801669149",
-      "timestamp": "2026-11-04T14:14:29.149Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1323
-      }
-    },
-    {
-      "id": "1793801669149",
-      "timestamp": "2026-11-04T14:14:29.149Z",
+      "id": "1796146720259",
+      "timestamp": "2026-12-01T17:38:40.259Z",
       "category": "habit_complete",
       "description": "Meditación Metta",
       "details": {
@@ -12216,196 +11286,6 @@
         "bossDamage": 12,
         "vowXpMult": 1.2,
         "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1793801171932",
-      "timestamp": "2026-11-04T14:06:11.932Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1335
-      }
-    },
-    {
-      "id": "1793801171920",
-      "timestamp": "2026-11-04T14:06:11.920Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1347
-      }
-    },
-    {
-      "id": "1793801171919",
-      "timestamp": "2026-11-04T14:06:11.919Z",
-      "category": "habit_complete",
-      "description": "Lectura de mis principios",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_g84pfxiy7"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1793801170715",
-      "timestamp": "2026-11-04T14:06:10.715Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1359
-      }
-    },
-    {
-      "id": "1793801170703",
-      "timestamp": "2026-11-04T14:06:10.703Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1371
-      }
-    },
-    {
-      "id": "1793801170703",
-      "timestamp": "2026-11-04T14:06:10.703Z",
-      "category": "habit_complete",
-      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_710kzzmwo"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1793800435437",
-      "timestamp": "2026-11-04T13:53:55.437Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1383
-      }
-    },
-    {
-      "id": "1793800435426",
-      "timestamp": "2026-11-04T13:53:55.426Z",
-      "category": "boss_damage",
-      "description": "Dealt 12 damage to Guiltmal",
-      "details": {
-        "damage": 12,
-        "remaining": 1395
-      }
-    },
-    {
-      "id": "1793800435426",
-      "timestamp": "2026-11-04T13:53:55.426Z",
-      "category": "habit_complete",
-      "description": "10min meditación FOM y OM",
-      "details": {
-        "xp": 12,
-        "gold": 6,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782596299032_o0ambkloe"
-        ],
-        "linkedBossIds": [
-          "1783917794860",
-          "1783927787622",
-          "1786983444165"
-        ],
-        "bossDamage": 12,
-        "vowXpMult": 1.2,
-        "vowDmgMult": 1.2
-      }
-    },
-    {
-      "id": "1793800434383",
-      "timestamp": "2026-11-04T13:53:54.383Z",
-      "category": "boss_damage",
-      "description": "Dealt 10 damage to Guiltmal",
-      "details": {
-        "damage": 10,
-        "remaining": 1407
-      }
-    },
-    {
-      "id": "1793800434382",
-      "timestamp": "2026-11-04T13:53:54.382Z",
-      "category": "habit_complete",
-      "description": "30min ejercicio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782600801284_anttohfwh"
-        ],
-        "linkedBossIds": [
-          "1786983444165"
-        ],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1793756778317",
-      "timestamp": "2026-11-04T01:46:18.317Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
-      }
-    },
-    {
-      "id": "1793571473486",
-      "timestamp": "2026-11-01T22:17:53.486Z",
-      "category": "habit_complete",
-      "description": "20min estudio",
-      "details": {
-        "xp": 10,
-        "gold": 5,
-        "streak": 0,
-        "linkedSkillIds": [
-          "skill_1782598763683_06ikkboio"
-        ],
-        "linkedBossIds": [],
-        "bossDamage": 10,
-        "vowXpMult": 1,
-        "vowDmgMult": 1
       }
     }
   ],
@@ -13490,6 +12370,109 @@
         }
       ],
       "rawEventsArchived": 337
+    },
+    "2026-11": {
+      "month": "2026-11",
+      "archivedAt": "2026-12-01T16:24:34.985Z",
+      "habitSummaries": [
+        {
+          "name": "Salir a socializar 10min",
+          "completions": 7,
+          "bossDamageByBossId": {}
+        },
+        {
+          "name": "Organización interna y externa",
+          "completions": 10,
+          "bossDamageByBossId": {}
+        },
+        {
+          "name": "15min Perply",
+          "completions": 13,
+          "bossDamageByBossId": {}
+        },
+        {
+          "name": "Imaginar mi funeral",
+          "completions": 13,
+          "bossDamageByBossId": {}
+        },
+        {
+          "name": "Lectura de mis principios",
+          "completions": 14,
+          "bossDamageByBossId": {
+            "1786983444165": 168
+          }
+        },
+        {
+          "name": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
+          "completions": 14,
+          "bossDamageByBossId": {
+            "1783917794860": 168,
+            "1783927787622": 168,
+            "1786983444165": 168
+          }
+        },
+        {
+          "name": "10min meditación FOM y OM",
+          "completions": 14,
+          "bossDamageByBossId": {
+            "1783917794860": 168,
+            "1783927787622": 168,
+            "1786983444165": 168
+          }
+        },
+        {
+          "name": "Meditación Metta",
+          "completions": 13,
+          "bossDamageByBossId": {
+            "1783917794860": 156,
+            "1783927787622": 156,
+            "1786983444165": 156
+          }
+        },
+        {
+          "name": "30min ejercicio",
+          "completions": 15,
+          "bossDamageByBossId": {
+            "1786983444165": 150
+          }
+        },
+        {
+          "name": "15min carrera (apply/connect)",
+          "completions": 10,
+          "bossDamageByBossId": {
+            "1783917794860": 100,
+            "1786983444165": 100
+          }
+        },
+        {
+          "name": "20min estudio",
+          "completions": 15,
+          "bossDamageByBossId": {}
+        },
+        {
+          "name": "Protocolo TPN (PVT + sueño)",
+          "completions": 5,
+          "bossDamageByBossId": {
+            "1786983444165": 60
+          }
+        },
+        {
+          "name": "Escribir exitos del dia",
+          "completions": 6,
+          "bossDamageByBossId": {
+            "1783927787622": 60,
+            "1783917794860": 60,
+            "1786983444165": 60
+          }
+        },
+        {
+          "name": "Salir a conocer una persona a las 3pm en plaza irlanda",
+          "completions": 2,
+          "bossDamageByBossId": {}
+        }
+      ],
+      "questSummaries": [],
+      "rawEventsArchived": 277
     }
   },
   "dismissedNativeHabits": [
@@ -13558,7 +12541,7 @@
       ]
     }
   ],
-  "lastPenaltyCheck": "2026-11-09T14:34:34.322Z",
+  "lastPenaltyCheck": "2026-12-03T11:15:20.193Z",
   "penaltyEnabled": true,
   "bossFights": [
     {
@@ -13649,15 +12632,16 @@
       "imagePath": "RpgImages/bosses/Icon12.png",
       "tier": "soberano",
       "maxHp": 10000,
-      "currentHp": 463,
+      "currentHp": 0,
       "domain": "psychologicalWellbeing",
-      "defeated": false,
+      "defeated": true,
       "createdAt": "2026-08-17T16:17:24.165Z",
       "tomeId": "tome-of-light",
-      "flowerId": null
+      "flowerId": null,
+      "defeatedAt": "2026-11-21T13:48:41.220Z"
     }
   ],
-  "totalBossesDefeated": 5,
+  "totalBossesDefeated": 6,
   "tomes": [
     {
       "id": "blood-tome",
@@ -13929,9 +12913,308 @@
       "flatPath": "RpgImages/Loot/Tomes/Flats/TomeOfLight_Flat_16x16.png",
       "description": "Liberar la culpa de su carga negativa: no borrar el pasado, quitarle el veneno que encadena. Mirar la nube sección por sección, miedo por miedo, con luz cálida. Reconocer ese dolor como martillo para construir identidad significa dejar ir el pasado para conectar con el presente con sanacción y amor",
       "bossId": "1786983444165",
-      "unlocked": false,
-      "unlockedAt": null,
-      "damageReport": null
+      "unlocked": true,
+      "unlockedAt": "2026-11-21T13:48:41.221Z",
+      "damageReport": {
+        "questTotal": 1255,
+        "habitTotal": 4460,
+        "quests": [
+          {
+            "name": "Reto 10 [Dirección + cumplido bonita]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.13 [Veinte Minutos de Sonido]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 11 [2-3 chicas, cumplido bonita]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 9 [Direcciones + contacto visual]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 8 [5 direcciones]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.12 [Quince Auditivos]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 8 [S2 · trataka 2 min]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 7 [10 saludos, 5 mujeres]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.11 [Diez Minutos de Oído]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 6 [10 cumplidos específicos]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 5 [10 saludos en zonas densas]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 4 [10 saludos, 3 mujeres]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.10 [Cinco Minutos Auditivos]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 6 [S1 · sin trataka (baseline)]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 3 [5 saludos con tonalidad]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.9 [Vendaje de 3 Minutos]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 2 [5 saludos, lugares distintos]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1 [5 saludos en passing]",
+            "damage": 25
+          },
+          {
+            "name": "TPN día 5 [S1 · sin trataka (baseline)]",
+            "damage": 10
+          },
+          {
+            "name": "Q2.2 UFC - Misma firma cero degradacion",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 4 [S1 · sin trataka (baseline)]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 3 [S1 · sin trataka (baseline)]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 1.8 [Media Hora de Hardware]",
+            "damage": 10
+          },
+          {
+            "name": "Q2.1 UFC - Cadena minima limpia",
+            "damage": 10
+          },
+          {
+            "name": "Reto 1.12",
+            "damage": 10
+          },
+          {
+            "name": "Reto 1.9",
+            "damage": 20
+          },
+          {
+            "name": "Q1.15 Aperturas - Shine automatico",
+            "damage": 10
+          },
+          {
+            "name": "Reto 1.14",
+            "damage": 10
+          },
+          {
+            "name": "Q1.14 Aperturas - Sin espejo, sin juicio",
+            "damage": 10
+          },
+          {
+            "name": "Q1.13 Aperturas - Frase de apertura",
+            "damage": 10
+          },
+          {
+            "name": "Reto 1.7 [Pared de 20 — Gate Ochenta]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 31 [S5 · trataka 8 min]",
+            "damage": 24
+          },
+          {
+            "name": "Reto 26 [Conversación + nombre]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 1.19 [TSN: Noto el Pensamiento]",
+            "damage": 12
+          },
+          {
+            "name": "Reto 25 [Conversación extendida 2 min]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 24 [Charla 1-2 min + observación]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 1.18 [Cuarenta Microfocos — Gate Dinámico]",
+            "damage": 12
+          },
+          {
+            "name": "TPN día 25 [S4 · trataka 6 min]",
+            "damage": 18
+          },
+          {
+            "name": "TPN día 19 [S3 · trataka 4 min]",
+            "damage": 15
+          },
+          {
+            "name": "Reto 23 [Conversación 1 minuto]",
+            "damage": 30
+          },
+          {
+            "name": "Reto 22 [Intención + pregunta, 30s]",
+            "damage": 30
+          },
+          {
+            "name": "Reto 1.17 [Veinte Microfocos]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 21 [False time: hito 3 semanas]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 20 [False time: genuino y específico]",
+            "damage": 25
+          },
+          {
+            "name": "TPN día 17 [S3 · trataka 4 min]",
+            "damage": 15
+          },
+          {
+            "name": "Reto 19 [False time: cumplido directo]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.16 [Diez Microfocos]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 16 [S3 · trataka 4 min]",
+            "damage": 15
+          },
+          {
+            "name": "Reto 18 [False time: 5 mujeres, atractiva]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 17 [False time: cumplidos variados]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 16 [False time: intención romántica]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.15 [Cinco Microfocos]",
+            "damage": 10
+          },
+          {
+            "name": "TPN día 12 [S2 · trataka 2 min]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 15 [False time: 5 cumplidos y me voy]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 14 [Salto de identidad]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.14 [Sonido Sostenido — Gate]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 12 [3 mujeres, estilo o bonita]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 13 [Sin presión + diario vs S1]",
+            "damage": 25
+          },
+          {
+            "name": "TPN día 11 [S2 · trataka 2 min]",
+            "damage": 10
+          },
+          {
+            "name": "Reto 29 [Ensayo general: estructura completa]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 30 [Celebración final]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 1 [Ensayo general]",
+            "damage": 25
+          },
+          {
+            "name": "Reto 1.20 [Cable a Tierra]",
+            "damage": 12
+          },
+          {
+            "name": "Reto 28 [Posible cierre: café o IG]",
+            "damage": 36
+          },
+          {
+            "name": "Reto 27 [Observaciones específicas 2-3 min]",
+            "damage": 36
+          }
+        ],
+        "habits": [
+          {
+            "name": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
+            "damage": 720
+          },
+          {
+            "name": "10min meditación FOM y OM",
+            "damage": 764
+          },
+          {
+            "name": "30min ejercicio",
+            "damage": 690
+          },
+          {
+            "name": "15min carrera (apply/connect)",
+            "damage": 400
+          },
+          {
+            "name": "Protocolo TPN (PVT + sueño)",
+            "damage": 214
+          },
+          {
+            "name": "Escribir exitos del dia",
+            "damage": 290
+          },
+          {
+            "name": "Meditación Metta",
+            "damage": 684
+          },
+          {
+            "name": "Lectura de mis principios",
+            "damage": 698
+          }
+        ]
+      }
     },
     {
       "id": "tome-of-nature",
@@ -14806,6 +14089,16 @@
           "id": "grain_1794707346189_hxkgphdwn",
           "date": "2026-11-14",
           "experience": "Aunque venia desmotivado recupere mi esperanza, la recordé, tenia este lead que estaba  punto de aplazar para mañana, la esposa de Edward, sin embargo incluso aun cansado y un poco reacio fui,  mande ese mensaje, incluso teniendo dudas de mi nuevo servicio de los agentes lo mande, y no solo como \"estoy empezando...\" lo mande como \"tengo un emprendimiento\".\n\nMe siento orgulloso por que incluso pudiendo ir por lo seguro de hacer sitios web me di permiso de contar lo que estoy construyendo, me di permiso de lanzarme a la incertidumbre y eso mas que nada me pone contento como alguien audaz"
+        },
+        {
+          "id": "grain_1794810238147_a3klt37pd",
+          "date": "2026-11-15",
+          "experience": "A veces pienso que mi ambición es muy grande, quizas mas que mia cción hoy evidencie que solo es un pensamiento, mientras estaba en el nuevo recorrido de Warnes de autos conocí personajes geniales, me anime a pedir las cosas que me imaginaba con ese auto, e incluso con los que intimido pedir subirme igual le hable a los dueños, cuándo me devolvía a casa se em ocurrió la idea de vender a los del evento empecé a imagina excusas, pero sin embargo me anime regrese y ahi estaba, sentía una fuerza diferente en mi interior mas que meido era un espíritu para ir hacia adelante, un calor en mi pecho y estomago,  incluso cuando un poco mas nervioso note una nueva voz mas enriquecedora, que me hablaba de la gratitud como un valor precioso para crecer, de la autocia y lo natural de la sensación. Del orgullo que me da saberme con astucia"
+        },
+        {
+          "id": "grain_1795048625901_qutcgxrfs",
+          "date": "2026-11-18",
+          "experience": "Ayer estaba algo desanimado, sin embargo me levante hoy primera hora del día comentarle a mi padre mi estrategia para convertirme forward engineer como actualize mi LinkedIn mi portafolio, todo para acércame a ese lugar, antes del 25 a buscar ese trabajo, me levante y le dije pa quiero ver este curso  me ayuda?, y listo"
         }
       ]
     },
@@ -14909,6 +14202,46 @@
       "damageBonus": 0.2,
       "completedAt": null,
       "grains": []
+    },
+    {
+      "id": "vow_1796434063380_h31joazld",
+      "title": "Palabra",
+      "inscription": "Soy una persona de palabra",
+      "imagePath": "RpgImages/vows/Palabra.jpg",
+      "cols": 5,
+      "rows": 10,
+      "schools": [
+        "Autoridad",
+        "Calidez"
+      ],
+      "domains": [
+        "communityVitality"
+      ],
+      "xpBonus": 0.2,
+      "damageBonus": 0.2,
+      "completedAt": null,
+      "grains": [
+        {
+          "id": "grain_1796434534730_no1v08jgi",
+          "date": "2026-12-04",
+          "experience": "Hoy cumplí mi promesa de avisarle a mi tío de si iba o no al evento, me hace sentir contento que si puedo cumplir pequeños compromisos"
+        },
+        {
+          "id": "grain_1796434626611_pbg3kyrqk",
+          "date": "2026-12-04",
+          "experience": "Cumplí mi palabra al buscar un colegio que me inscribiera en los próximos dos minutos que mi tío me dijo, que me comprometí."
+        },
+        {
+          "id": "grain_1796434696706_ns0yomes8",
+          "date": "2026-12-04",
+          "experience": "Me cumplí la palabra al volver a casa organizarme y estudiar, incluso conociendo mi adicción de ver videos cuando me siento cansado."
+        },
+        {
+          "id": "grain_1796690057221_1gvhrlo66",
+          "date": "2026-12-07",
+          "experience": "Hoy le cumplí mi palabra a Vicky al llevarle el regalo incluso cuando tenia ser demasiado intenso, cuando podia haber cancelado igual fui y le deje mi impacto, y vi sonreír su carita"
+        }
+      ]
     }
   ],
   "activeDungeon": null,
@@ -15517,13 +14850,13 @@
         "name": "Meditación",
         "category": "mind",
         "level": 7,
-        "xp": 391,
+        "xp": 681,
         "xpToNextLevel": 1139,
         "description": "Hechizo de canalización activa el (presente)\n\n- Mecánica: Mientras canalizas el Presente, cargas un multiplicador de energía. Al terminar la canalización, el siguiente hechizo lanzado de la escuela de Calidez (conexión, escucha) o Poder (acción, autoridad) se ejecuta con máxima potencia.\n\n- Foco laser y monitoreo abierto permite maxima persepción sin generar reacciones por estimulo.\n\n- Disipa (ansiedad bruma del futuro, sindrome del impostor) permite el estado [Armonia] \nque convierte cualquier hechizo bloqueante de vision en nubes inocentes.",
         "discoveredFrom": "manual",
         "discoveredDate": "2026-06-27T21:38:19.032Z",
-        "lastPracticed": "2026-11-15T01:12:51.159Z",
-        "totalPracticeCount": 209,
+        "lastPracticed": "2026-12-08T00:17:45.669Z",
+        "totalPracticeCount": 238,
         "kind": "spell",
         "spellSchool": "Presencia",
         "effects": [
@@ -15546,13 +14879,13 @@
         "name": "Learning",
         "category": "mind",
         "level": 5,
-        "xp": 8,
+        "xp": 138,
         "xpToNextLevel": 506,
         "description": "Hechizo de adquisición de conocimiento y avance intelectual.",
         "discoveredFrom": "habit-checklist",
         "discoveredDate": "2026-06-27T22:19:23.683Z",
-        "lastPracticed": "2026-11-15T01:12:52.852Z",
-        "totalPracticeCount": 82,
+        "lastPracticed": "2026-12-08T00:34:31.263Z",
+        "totalPracticeCount": 95,
         "kind": "spell",
         "spellSchool": "Aprendizaje",
         "effects": [
@@ -15574,7 +14907,7 @@
         "kind": "spell",
         "spellSchool": "Vitalidad",
         "level": 5,
-        "xp": 148,
+        "xp": 288,
         "xpToNextLevel": 506,
         "description": "Hechizo corporal que fortalece energía, resistencia y presencia física.",
         "effects": [
@@ -15590,8 +14923,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-11-13T10:24:01.247Z",
-        "totalPracticeCount": 96
+        "lastPracticed": "2026-12-08T00:06:31.037Z",
+        "totalPracticeCount": 110
       },
       {
         "id": "skill_1782600801284_710kzzmwo",
@@ -15600,7 +14933,7 @@
         "kind": "spell",
         "spellSchool": "Disipación",
         "level": 7,
-        "xp": 421,
+        "xp": 711,
         "xpToNextLevel": 1139,
         "description": "Hechizo de disipación para ansiedad o apego al resultado.",
         "effects": [
@@ -15620,8 +14953,8 @@
         "spellPowerBonus": 10,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-11-15T01:12:51.892Z",
-        "totalPracticeCount": 187
+        "lastPracticed": "2026-12-08T00:34:31.263Z",
+        "totalPracticeCount": 216
       },
       {
         "id": "skill_1782600801284_e4lh9515p",
@@ -15629,9 +14962,9 @@
         "category": "spirit",
         "kind": "spell",
         "spellSchool": "Influencia",
-        "level": 3,
-        "xp": 220,
-        "xpToNextLevel": 225,
+        "level": 4,
+        "xp": 35,
+        "xpToNextLevel": 337,
         "description": "Hechizo social de presencia, calidez e impacto interpersonal.",
         "effects": [
           "Mejora lectura social.",
@@ -15647,8 +14980,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-11-15T01:12:51.892Z",
-        "totalPracticeCount": 47
+        "lastPracticed": "2026-12-08T00:34:31.263Z",
+        "totalPracticeCount": 51
       },
       {
         "id": "skill_1782600801284_311afiafz",
@@ -15684,7 +15017,7 @@
         "kind": "spell",
         "spellSchool": "Congruencia",
         "level": 5,
-        "xp": 48,
+        "xp": 178,
         "xpToNextLevel": 506,
         "description": "Hechizo de energía que activa el estado Congruencia.",
         "effects": [
@@ -15703,8 +15036,8 @@
         "spellPowerBonus": 10,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-11-13T10:36:04.385Z",
-        "totalPracticeCount": 86
+        "lastPracticed": "2026-12-08T00:13:22.445Z",
+        "totalPracticeCount": 99
       },
       {
         "id": "skill_1782600801285_jj0fzwy4u",
@@ -15713,7 +15046,7 @@
         "kind": "spell",
         "spellSchool": "Vínculo",
         "level": 3,
-        "xp": 0,
+        "xp": 90,
         "xpToNextLevel": 225,
         "description": "Hechizo de apertura social y contacto con nuevas personas.",
         "effects": [
@@ -15729,8 +15062,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-11-13T19:55:11.399Z",
-        "totalPracticeCount": 25
+        "lastPracticed": "2026-12-08T00:23:20.492Z",
+        "totalPracticeCount": 34
       },
       {
         "id": "skill_1782600801285_xfjqocoem",
@@ -15739,7 +15072,7 @@
         "kind": "spell",
         "spellSchool": "Lenguaje",
         "level": 4,
-        "xp": 185,
+        "xp": 295,
         "xpToNextLevel": 337,
         "description": "Hechizo de expansión lingüística y comprensión verbal.",
         "effects": [
@@ -15755,8 +15088,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-11-13T11:04:32.795Z",
-        "totalPracticeCount": 66
+        "lastPracticed": "2026-12-08T00:23:10.892Z",
+        "totalPracticeCount": 77
       },
       {
         "id": "skill_1782600801285_36i7nyml0",
@@ -15792,7 +15125,7 @@
         "kind": "spell",
         "spellSchool": "Calidez",
         "level": 4,
-        "xp": 55,
+        "xp": 95,
         "xpToNextLevel": 337,
         "description": "Hechizo de benevolencia expresada y conexión interpersonal.",
         "effects": [
@@ -15809,8 +15142,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-11-15T01:12:51.892Z",
-        "totalPracticeCount": 53
+        "lastPracticed": "2026-12-08T00:34:31.262Z",
+        "totalPracticeCount": 57
       },
       {
         "id": "skill_1782600801285_ukc3ihaso",
@@ -15845,7 +15178,7 @@
         "kind": "spell",
         "spellSchool": "Orden",
         "level": 3,
-        "xp": 20,
+        "xp": 120,
         "xpToNextLevel": 225,
         "description": "Hechizo de orden interno y externo: planear, limpiar y conquistar el espacio.",
         "effects": [
@@ -15862,13 +15195,13 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-09-15T10:06:21.986Z",
-        "lastPracticed": "2026-11-13T19:55:15.414Z",
-        "totalPracticeCount": 27
+        "lastPracticed": "2026-12-08T00:34:34.668Z",
+        "totalPracticeCount": 37
       }
     ],
     "autoDiscovery": true,
     "skillPointsPerLevel": 1,
-    "availableSkillPoints": 9,
+    "availableSkillPoints": 11,
     "totalSkillsDiscovered": 13
   },
   "habitSkillSync": {
@@ -16523,6 +15856,86 @@
           "quest_ventas_d14"
         ],
         "2026-11-15": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-16": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-17": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-18": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-19": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-20": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-21": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-22": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-23": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-26": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-27": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-28": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-29": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-11-30": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-01": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-02": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-03": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-04": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-05": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-06": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-07": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]

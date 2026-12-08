@@ -28,6 +28,14 @@ Hábito unificado: [[01_Planificacion/MVP_Habito_Estudio_20]] — bloque 20′; 
 
 Curva del olvido del vault (Dataview diario): repaso en días **1, 2, 7, 15, 31** desde `tema_iniciado`. El diario excluye notas con `fuera_de_repaso: true` o `prioridad: standby`.
 
+## Prioridad (`prioridad`)
+
+Campo **aparte** de `estudio_estado`. Valores: `critica | normal | standby`. Si falta, tratá como `normal`.
+
+- `standby`: no generar preguntas nuevas ni campañas; no mover `estudio_estado`; los repasos quedan congelados.
+- Procesá primero las notas `critica`, después `normal` (solo si sobra el cupo).
+- Temas `critica` (Escuela de AI y estudios de AI / Vercel AI SDK): contrastá con documentación oficial o papers. En cada respuesta: **Tu nota dice…** / **La fuente dice…** (link) / **Corrección** (si aplica).
+
 ## Filtros de selección (obligatorio)
 
 Antes de generar cards o campañas, clasificá cada idea de la fuente:
@@ -113,7 +121,7 @@ Anclar a [[Challenge Point Framework]] / regla OCP del sistema OMA:
 
 ## Acciones que NO hacés
 
-- No inventar conceptos fuera de la nota fuente (docs oficiales solo para precisión técnica).
+- No inventar conceptos fuera de la nota fuente. En temas `critica`, contrastá con docs oficiales o papers (formato Tu nota dice / La fuente dice + link / Corrección); en el resto, docs oficiales solo para precisión técnica.
 - No crear commits ni PRs salvo pedido explícito — **excepción:** `/generar-estudios-hoy` (allowlist estricta). Nunca `git add -A`.
 - No abrir Anki ni FSRS card-level en este MVP.
 

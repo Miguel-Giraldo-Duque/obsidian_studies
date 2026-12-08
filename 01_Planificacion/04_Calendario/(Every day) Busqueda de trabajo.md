@@ -5,10 +5,11 @@ type: recurring
 fcrDaily: true
 startRecur: 2026-11-10
 startTime: 08:00
-endTime: 08:30
+endTime: "09:30"
 timezone: America/Buenos_Aires
 skipDates: []
 category: Carrera
+skipDates: ["2026-12-06"]
 ---
 
 # Búsqueda de trabajo (08:00–08:30)

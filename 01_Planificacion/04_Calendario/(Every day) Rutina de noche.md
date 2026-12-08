@@ -7,7 +7,10 @@ startRecur: 2026-11-10
 startTime: 22:00
 endTime: 23:00
 timezone: America/Buenos_Aires
-skipDates: []
+skipDates:
+  - "2026-11-21"
+  - "2026-11-22"
+  - "2026-11-23"
 category: Rutina
 ---
 
@@ -19,7 +22,7 @@ Wind-down espejo de la matutina. Chrome bloqueado desde las 22:00.
 
 - [ ] Organizar cuarto / una cosa concreta de casa
 - [ ] Dejar ropa lista (venta / día siguiente) → mañana solo hacer la cama
-- [ ] Mirar Inbox global (ya entra desde Captura) · opcional sembrar mañana (máx 3 con `^^^`)
+- [ ] Priorizar: cola «por organizar» → E·T·I + día (`scheduled`) · misiones del diario leen por id
 - [ ] Escribir exitos del dia
 - [ ] 5 agradecimientos 
 - [ ] Funeral 
@@ -30,5 +33,5 @@ Wind-down espejo de la matutina. Chrome bloqueado desde las 22:00.
 ## Notas
 
 - Este bloque es accionable en la ventana post-22h, no scroll.
-- Captura del día ya registra en [[01_Planificacion/02_Semanal/Inbox|Inbox global]]. De noche solo revisás / sembrás mañana.
+- Captura escribe en [[01_Planificacion/02_Semanal/Inbox|Inbox]] con `id` + `estado:: inbox`. Organizar = Priorizar semanal (no sync de checklists).
 - Inesperado aceptado hoy vive en el **1:30H — Respaldo** del diario, no en este wind-down.

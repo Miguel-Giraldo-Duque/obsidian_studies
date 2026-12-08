@@ -3,6 +3,7 @@ tags:
   - estudio
   - research
 tema_iniciado: 2026-08-08
+prioridad: standby
 tipo: reporte-investigacion
 ---
 

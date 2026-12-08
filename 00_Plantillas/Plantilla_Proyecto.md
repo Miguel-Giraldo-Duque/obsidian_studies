@@ -42,7 +42,7 @@ _Pendiente — fecha:_
 
 ## Inbox
 → [[01_Planificacion/02_Semanal/Inbox#Emprendimiento|Inbox · Emprendimiento]]
-_Cambiá el ancla (`#Qnow`, `#Ventas`, `#Lina`, …) a la sección del proyecto. Fuente de verdad: Inbox global — no dupliques tareas acá._
+_Cambiá el ancla (`#Qnow%20web`, `#Qnow%20marketing`, `#Vida%20social`, `#Pasaporte`, …). Fuente de verdad: Inbox por `id` — no dupliques tareas acá._
 
 ## Bitácora
 

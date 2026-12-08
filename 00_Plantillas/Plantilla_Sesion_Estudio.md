@@ -2,6 +2,7 @@
 tags:
   - sesion-estudio
 estudio_estado: raw
+prioridad: normal
 fecha_raw: <% tp.date.now("YYYY-MM-DD") %>
 fecha_cornell: ""
 fuente: ""
@@ -11,6 +12,11 @@ fuente: ""
 **Estado**
 ```meta-bind
 INPUT[inlineSelect(option(raw), option(cornell), option(cards)):estudio_estado]
+```
+
+**Prioridad**
+```meta-bind
+INPUT[inlineSelect(option(critica), option(normal), option(standby)):prioridad]
 ```
 
 **Fecha Cornell** (al pasar a `cornell`)

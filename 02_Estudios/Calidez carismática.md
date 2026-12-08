@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-06-07
+prioridad: standby
 ---
 
 

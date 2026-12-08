@@ -2,6 +2,7 @@
 tags:
   - estudio
 tema_iniciado: 2026-07-25
+prioridad: standby
 ---
 Preguntas y respuestas para fijar los conceptos de [[02_Estudios/Banco central]]: su función, el ciclo económico y el crédito como herramienta.
 

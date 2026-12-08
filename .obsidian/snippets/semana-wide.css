@@ -1,0 +1,22 @@
+/* Notas semanales: usar todo el ancho del panel (ignora “Readable line length”) */
+.semana-wide {
+  --file-line-width: 100%;
+}
+
+.markdown-preview-view.semana-wide .markdown-preview-sizer,
+.markdown-reading-view.semana-wide .markdown-preview-sizer {
+  max-width: var(--file-line-width) !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 12px;
+}
+
+.markdown-source-view.mod-cm6.semana-wide .cm-sizer {
+  max-width: var(--file-line-width) !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+.markdown-source-view.mod-cm6.semana-wide .cm-content {
+  max-width: var(--file-line-width) !important;
+}
