@@ -10,10 +10,9 @@ startRecur: "2026-11-17"
 daysOfWeek:
   - T
   - R
-skipDates: []
+skipDates: ["2026-12-08"]
 proyecto: "Zora"
 ---
-
 # Zora · 30 min (14:00–14:30) · Mar / Jue
 
 Post-estudio. Cupo Inbox `Zora`. Lun/Mié/Vie toca Lina en este mismo slot.

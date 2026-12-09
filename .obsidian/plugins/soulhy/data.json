@@ -1,20 +1,20 @@
 {
   "level": 20,
-  "xp": 1283,
+  "xp": 1469,
   "hp": 300,
   "maxHp": 300,
-  "gold": 22054,
-  "totalGoldEarned": 7354,
-  "totalHabitsCompleted": 930,
+  "gold": 22143,
+  "totalGoldEarned": 7443,
+  "totalHabitsCompleted": 942,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Tue Dec 08 2026",
+  "lastPlayedDate": "Wed Dec 09 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
       "name": "Psychological Well-being",
       "score": 87,
       "level": 19,
-      "xp": 301,
+      "xp": 386,
       "icon": "🧠",
       "color": "#9b59b6"
     },
@@ -23,7 +23,7 @@
       "name": "Health",
       "score": 77,
       "level": 11,
-      "xp": 183,
+      "xp": 208,
       "icon": "💪",
       "color": "#e74c3c"
     },
@@ -39,9 +39,9 @@
     {
       "id": "education",
       "name": "Education",
-      "score": 64,
-      "level": 9,
-      "xp": 437,
+      "score": 66,
+      "level": 10,
+      "xp": 10,
       "icon": "📚",
       "color": "#f39c12"
     },
@@ -66,9 +66,9 @@
     {
       "id": "communityVitality",
       "name": "Community Vitality",
-      "score": 62,
-      "level": 8,
-      "xp": 386,
+      "score": 64,
+      "level": 9,
+      "xp": 0,
       "icon": "🤝",
       "color": "#2ecc71"
     },
@@ -86,7 +86,7 @@
       "name": "Living Standards",
       "score": 39,
       "level": 8,
-      "xp": 342,
+      "xp": 372,
       "icon": "💰",
       "color": "#16a085"
     }
@@ -103,9 +103,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 12,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_0_5401ak",
       "linkedBossIds": [
         "1783917794860",
@@ -125,9 +125,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 20,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_1_aitecv",
       "linkedBossIds": [
         "1786983444165"
@@ -145,9 +145,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 20,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_2_p1xxd7",
       "linkedBossIds": [
         "1783917794860",
@@ -167,9 +167,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 12,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_3_jhrj2u",
       "linkedBossIds": [
         "1783917794860",
@@ -189,9 +189,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 12,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_6_ipm0v7",
       "linkedBossIds": [
         "1786983444165"
@@ -209,9 +209,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 1,
+      "streak": 2,
       "bestStreak": 2,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_7_kwxew2",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -227,9 +227,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 0,
+      "streak": 1,
       "bestStreak": 7,
-      "lastCompletedDate": "Sun Dec 06 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_8_10weyf",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -254,9 +254,9 @@
       ],
       "bossDamage": 10,
       "completed": false,
-      "streak": 1,
+      "streak": 2,
       "bestStreak": 7,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_12_4mynu4"
     },
     {
@@ -270,9 +270,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 9,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785588794845_13_gk42or",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -286,9 +286,9 @@
       "linkedSkillIds": [],
       "skillXp": 10,
       "completed": false,
-      "streak": 1,
+      "streak": 2,
       "bestStreak": 7,
-      "lastCompletedDate": "Mon Dec 07 2026",
+      "lastCompletedDate": "Tue Dec 08 2026",
       "id": "habit_1785611046950_carrera_2555",
       "linkedBossIds": [
         "1783917794860",
@@ -330,9 +330,9 @@
       "bossDamage": 10,
       "skillXp": 10,
       "completed": false,
-      "streak": 4,
+      "streak": 5,
       "bestStreak": 11,
-      "lastCompletedDate": "Mon Dec 07 2026"
+      "lastCompletedDate": "Tue Dec 08 2026"
     },
     {
       "id": "habit_1789466781987_b6skiv10p",
@@ -348,9 +348,9 @@
       "bossDamage": 10,
       "skillXp": 10,
       "completed": false,
-      "streak": 3,
+      "streak": 4,
       "bestStreak": 6,
-      "lastCompletedDate": "Mon Dec 07 2026"
+      "lastCompletedDate": "Tue Dec 08 2026"
     }
   ],
   "badHabits": [],
@@ -10019,6 +10019,246 @@
   },
   "activityLog": [
     {
+      "id": "1796782050604",
+      "timestamp": "2026-12-09T02:07:30.604Z",
+      "category": "habit_complete",
+      "description": "20min estudio",
+      "details": {
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
+        "linkedSkillIds": [
+          "skill_1782598763683_06ikkboio"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796779473716",
+      "timestamp": "2026-12-09T01:24:33.716Z",
+      "category": "habit_complete",
+      "description": "15min Perply",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782600801285_xfjqocoem"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796779267550",
+      "timestamp": "2026-12-09T01:21:07.550Z",
+      "category": "habit_complete",
+      "description": "Organización interna y externa",
+      "details": {
+        "xp": 13,
+        "gold": 7,
+        "streak": 3,
+        "linkedSkillIds": [
+          "skill_1789466781986_tq6uk8vvp"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796779264751",
+      "timestamp": "2026-12-09T01:21:04.751Z",
+      "category": "habit_complete",
+      "description": "Escribir exitos del dia",
+      "details": {
+        "xp": 11,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801285_byeggsb1h",
+          "skill_1782600801284_e4lh9515p",
+          "skill_1782600801284_710kzzmwo",
+          "skill_1782598763683_06ikkboio"
+        ],
+        "linkedBossIds": [
+          "1783927787622",
+          "1783917794860",
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796778629744",
+      "timestamp": "2026-12-09T01:10:29.744Z",
+      "category": "habit_complete",
+      "description": "Imaginar mi funeral",
+      "details": {
+        "xp": 17,
+        "gold": 8,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796778625271",
+      "timestamp": "2026-12-09T01:10:25.271Z",
+      "category": "habit_complete",
+      "description": "Meditación Metta",
+      "details": {
+        "xp": 17,
+        "gold": 8,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796778301865",
+      "timestamp": "2026-12-09T01:05:01.865Z",
+      "category": "habit_complete",
+      "description": "15min carrera (apply/connect)",
+      "details": {
+        "xp": 17,
+        "gold": 6,
+        "streak": 1,
+        "linkedSkillIds": [],
+        "linkedBossIds": [
+          "1783917794860",
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796778297737",
+      "timestamp": "2026-12-09T01:04:57.737Z",
+      "category": "habit_complete",
+      "description": "Salir a socializar 10min",
+      "details": {
+        "xp": 22,
+        "gold": 11,
+        "streak": 1,
+        "linkedSkillIds": [
+          "skill_1782600801285_jj0fzwy4u"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
+      "id": "1796778294541",
+      "timestamp": "2026-12-09T01:04:54.541Z",
+      "category": "habit_complete",
+      "description": "Lectura de mis principios",
+      "details": {
+        "xp": 17,
+        "gold": 8,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782600801284_g84pfxiy7"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796778293761",
+      "timestamp": "2026-12-09T01:04:53.761Z",
+      "category": "habit_complete",
+      "description": "Escribir 5 agradecimientos propios y vision en tercera persona viendome",
+      "details": {
+        "xp": 17,
+        "gold": 8,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782600801284_710kzzmwo"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796777963339",
+      "timestamp": "2026-12-09T00:59:23.339Z",
+      "category": "habit_complete",
+      "description": "10min meditación FOM y OM",
+      "details": {
+        "xp": 17,
+        "gold": 8,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782596299032_o0ambkloe"
+        ],
+        "linkedBossIds": [
+          "1783917794860",
+          "1783927787622",
+          "1786983444165"
+        ],
+        "bossDamage": 12,
+        "vowXpMult": 1.2,
+        "vowDmgMult": 1.2
+      }
+    },
+    {
+      "id": "1796777960257",
+      "timestamp": "2026-12-09T00:59:20.257Z",
+      "category": "habit_complete",
+      "description": "30min ejercicio",
+      "details": {
+        "xp": 14,
+        "gold": 7,
+        "streak": 4,
+        "linkedSkillIds": [
+          "skill_1782600801284_anttohfwh"
+        ],
+        "linkedBossIds": [
+          "1786983444165"
+        ],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
       "id": "1796690074668",
       "timestamp": "2026-12-08T00:34:34.668Z",
       "category": "habit_complete",
@@ -14240,6 +14480,11 @@
           "id": "grain_1796690057221_1gvhrlo66",
           "date": "2026-12-07",
           "experience": "Hoy le cumplí mi palabra a Vicky al llevarle el regalo incluso cuando tenia ser demasiado intenso, cuando podia haber cancelado igual fui y le deje mi impacto, y vi sonreír su carita"
+        },
+        {
+          "id": "grain_1796779257480_665w2yp6x",
+          "date": "2026-12-08",
+          "experience": "Hoy cumpli mi palabra al escribirle a mi tio incluso estando asustado, hoy cumpli mi plabra al slair e inclsuo sentirme dudoso"
         }
       ]
     }
@@ -14850,13 +15095,13 @@
         "name": "Meditación",
         "category": "mind",
         "level": 7,
-        "xp": 681,
+        "xp": 701,
         "xpToNextLevel": 1139,
         "description": "Hechizo de canalización activa el (presente)\n\n- Mecánica: Mientras canalizas el Presente, cargas un multiplicador de energía. Al terminar la canalización, el siguiente hechizo lanzado de la escuela de Calidez (conexión, escucha) o Poder (acción, autoridad) se ejecuta con máxima potencia.\n\n- Foco laser y monitoreo abierto permite maxima persepción sin generar reacciones por estimulo.\n\n- Disipa (ansiedad bruma del futuro, sindrome del impostor) permite el estado [Armonia] \nque convierte cualquier hechizo bloqueante de vision en nubes inocentes.",
         "discoveredFrom": "manual",
         "discoveredDate": "2026-06-27T21:38:19.032Z",
-        "lastPracticed": "2026-12-08T00:17:45.669Z",
-        "totalPracticeCount": 238,
+        "lastPracticed": "2026-12-09T01:10:25.271Z",
+        "totalPracticeCount": 240,
         "kind": "spell",
         "spellSchool": "Presencia",
         "effects": [
@@ -14879,13 +15124,13 @@
         "name": "Learning",
         "category": "mind",
         "level": 5,
-        "xp": 138,
+        "xp": 158,
         "xpToNextLevel": 506,
         "description": "Hechizo de adquisición de conocimiento y avance intelectual.",
         "discoveredFrom": "habit-checklist",
         "discoveredDate": "2026-06-27T22:19:23.683Z",
-        "lastPracticed": "2026-12-08T00:34:31.263Z",
-        "totalPracticeCount": 95,
+        "lastPracticed": "2026-12-09T02:07:30.604Z",
+        "totalPracticeCount": 97,
         "kind": "spell",
         "spellSchool": "Aprendizaje",
         "effects": [
@@ -14907,7 +15152,7 @@
         "kind": "spell",
         "spellSchool": "Vitalidad",
         "level": 5,
-        "xp": 288,
+        "xp": 298,
         "xpToNextLevel": 506,
         "description": "Hechizo corporal que fortalece energía, resistencia y presencia física.",
         "effects": [
@@ -14923,8 +15168,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-12-08T00:06:31.037Z",
-        "totalPracticeCount": 110
+        "lastPracticed": "2026-12-09T00:59:20.258Z",
+        "totalPracticeCount": 111
       },
       {
         "id": "skill_1782600801284_710kzzmwo",
@@ -14933,7 +15178,7 @@
         "kind": "spell",
         "spellSchool": "Disipación",
         "level": 7,
-        "xp": 711,
+        "xp": 741,
         "xpToNextLevel": 1139,
         "description": "Hechizo de disipación para ansiedad o apego al resultado.",
         "effects": [
@@ -14953,8 +15198,8 @@
         "spellPowerBonus": 10,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-12-08T00:34:31.263Z",
-        "totalPracticeCount": 216
+        "lastPracticed": "2026-12-09T01:21:04.753Z",
+        "totalPracticeCount": 219
       },
       {
         "id": "skill_1782600801284_e4lh9515p",
@@ -14963,7 +15208,7 @@
         "kind": "spell",
         "spellSchool": "Influencia",
         "level": 4,
-        "xp": 35,
+        "xp": 45,
         "xpToNextLevel": 337,
         "description": "Hechizo social de presencia, calidez e impacto interpersonal.",
         "effects": [
@@ -14980,8 +15225,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-12-08T00:34:31.263Z",
-        "totalPracticeCount": 51
+        "lastPracticed": "2026-12-09T01:21:04.753Z",
+        "totalPracticeCount": 52
       },
       {
         "id": "skill_1782600801284_311afiafz",
@@ -15017,7 +15262,7 @@
         "kind": "spell",
         "spellSchool": "Congruencia",
         "level": 5,
-        "xp": 178,
+        "xp": 188,
         "xpToNextLevel": 506,
         "description": "Hechizo de energía que activa el estado Congruencia.",
         "effects": [
@@ -15036,8 +15281,8 @@
         "spellPowerBonus": 10,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.284Z",
-        "lastPracticed": "2026-12-08T00:13:22.445Z",
-        "totalPracticeCount": 99
+        "lastPracticed": "2026-12-09T01:04:54.541Z",
+        "totalPracticeCount": 100
       },
       {
         "id": "skill_1782600801285_jj0fzwy4u",
@@ -15046,7 +15291,7 @@
         "kind": "spell",
         "spellSchool": "Vínculo",
         "level": 3,
-        "xp": 90,
+        "xp": 100,
         "xpToNextLevel": 225,
         "description": "Hechizo de apertura social y contacto con nuevas personas.",
         "effects": [
@@ -15062,8 +15307,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-12-08T00:23:20.492Z",
-        "totalPracticeCount": 34
+        "lastPracticed": "2026-12-09T01:04:57.737Z",
+        "totalPracticeCount": 35
       },
       {
         "id": "skill_1782600801285_xfjqocoem",
@@ -15072,7 +15317,7 @@
         "kind": "spell",
         "spellSchool": "Lenguaje",
         "level": 4,
-        "xp": 295,
+        "xp": 305,
         "xpToNextLevel": 337,
         "description": "Hechizo de expansión lingüística y comprensión verbal.",
         "effects": [
@@ -15088,8 +15333,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-12-08T00:23:10.892Z",
-        "totalPracticeCount": 77
+        "lastPracticed": "2026-12-09T01:24:33.717Z",
+        "totalPracticeCount": 78
       },
       {
         "id": "skill_1782600801285_36i7nyml0",
@@ -15125,7 +15370,7 @@
         "kind": "spell",
         "spellSchool": "Calidez",
         "level": 4,
-        "xp": 95,
+        "xp": 105,
         "xpToNextLevel": 337,
         "description": "Hechizo de benevolencia expresada y conexión interpersonal.",
         "effects": [
@@ -15142,8 +15387,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-06-27T22:53:21.285Z",
-        "lastPracticed": "2026-12-08T00:34:31.262Z",
-        "totalPracticeCount": 57
+        "lastPracticed": "2026-12-09T01:21:04.752Z",
+        "totalPracticeCount": 58
       },
       {
         "id": "skill_1782600801285_ukc3ihaso",
@@ -15178,7 +15423,7 @@
         "kind": "spell",
         "spellSchool": "Orden",
         "level": 3,
-        "xp": 120,
+        "xp": 130,
         "xpToNextLevel": 225,
         "description": "Hechizo de orden interno y externo: planear, limpiar y conquistar el espacio.",
         "effects": [
@@ -15195,8 +15440,8 @@
         "spellPowerBonus": 5,
         "discoveredFrom": "native-habit",
         "discoveredDate": "2026-09-15T10:06:21.986Z",
-        "lastPracticed": "2026-12-08T00:34:34.668Z",
-        "totalPracticeCount": 37
+        "lastPracticed": "2026-12-09T01:21:07.550Z",
+        "totalPracticeCount": 38
       }
     ],
     "autoDiscovery": true,
@@ -15940,6 +16185,10 @@
           "quest_ventas_d03"
         ],
         "2026-12-08": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-09": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]

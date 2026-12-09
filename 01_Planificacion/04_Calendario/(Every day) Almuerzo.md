@@ -7,14 +7,10 @@ timezone: "America/Buenos_Aires"
 isTask: false
 type: "recurring"
 startRecur: "2026-11-11"
-skipDates:
-  - "2026-11-21"
-  - "2026-11-22"
-  - "2026-11-23"
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-12-08"]
 fcrDaily: true
 category: Rutina
 ---
-
 # Almuerzo (12:10–12:50)
 
 Cierre de la mañana de lógica (Qnow). Siguiente: bloque de estudio.
