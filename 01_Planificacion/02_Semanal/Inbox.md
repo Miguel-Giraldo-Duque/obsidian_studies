@@ -16,7 +16,6 @@ tags:
 - [ ] Agregar al los flujos el uso de ungraph y MCP para alimentar la base de conocimiento de los papers, los agentes lo usen en su proceso [id:: t_mwmxenfly8pd] [parent:: t_mwktg4jfvd81] [estado:: activa] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-20] [estim_min:: 20] [e:: 1] [t:: 2] [i:: 4]
 - [ ] Configurar comandos para crear post en telegram con el bot y mensaje automático al grupo con lo prs de los post [id:: t_mwmxfutkwgpq] [parent:: t_mwktg4jfvd81] [estado:: activa] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-20] [estim_min:: 20] [e:: 3] [t:: 2] [i:: 4]
 - [ ] Usar repo de marketing y trasladar posteos par mandar pull requests [id:: t_mwmxf4xtbaz7] [parent:: t_mwktg4jfvd81] [estado:: activa] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-20] [estim_min:: 10] [e:: 1] [t:: 3] [i:: 2]
-- [ ] Implementar sistema de cover letter template para la AI [id:: t_mwm16mg2c28g] [estado:: activa] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-21] [estim_min:: 20] [e:: 3] [t:: 3] [i:: 3]
 - [ ] App para llevar fina [id:: t_mwku9yp41wby] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Crear medicción de estrategias cover letters. [id:: t_mx36zg9b9fzt] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Char comnundiad de AI a la que fui invitado [id:: t_mx7js0jgrks3] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
@@ -35,7 +34,6 @@ tags:
 - [ ] Escribir reviews a perfiles muchachos. [id:: t_mwl1xlfprj0x] [estado:: activa] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-19] [estim_min:: 5] [e:: 2] [t:: 2] [i:: 2]
 ## Estudio
 - [ ] Curso AI FDE Udemy (prioridad S1-S3) https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect/ [id:: t_fde_curso] [estado:: activa] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 5] [i:: 5]
-- [ ] Entregable 2: 15 conversaciones del asistente de reservas en Langfuse (aciertos y costo) [id:: t_fde22e] [parent:: t_fde_curso] [estado:: activa] [origen:: yo] [cuando:: hoy] [scheduled:: 2026-11-22] [estim_min:: 75] [e:: 3] [t:: 5] [i:: 5]
 - [ ] Clases FDE lunes: Repaso evaluacion (08:45-09:00); LangGraph parte 1 (Durable Execution, Fundamentals, Reducers/Checkpoints/Threads); Security Risks y Lethal Trifecta; LangGraph parte 2 (HITL interrupt(), Own Nodes, Pause for Approval/Crash/Resume); LLM as a judge; Lifecycle, ADLC y Systems Architecture [id:: t_fde23c] [parent:: t_fde_curso] [estado:: activa] [origen:: yo] [cuando:: hoy] [scheduled:: 2026-11-23] [estim_min:: 173] [e:: 3] [t:: 5] [i:: 5]
 ## Rappi
 ## Hecho
@@ -89,3 +87,5 @@ tags:
 - [x] Plan guia turistico hasta el Domingo a la Abuela [id:: t_mwp3pzply1ij] [estado:: hecha] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-25] [estim_min:: 40] [proy:: Vida social] [done:: 2026-12-04T20:39] [e:: 3] [t:: 2] [i:: 5]
 - [x] Decisión: pasaporte circular sí/no [id:: t_open006] [estado:: hecha] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-19] [estim_min:: 5] [proy:: Pasaporte] [done:: 2026-12-06T09:59] [e:: 1] [t:: 1] [i:: 1]
 - [x] Script web hook con cursor para activar flujo de generación de posteos [id:: t_mwmxcd898m8o] [parent:: t_mwktg4jfvd81] [estado:: hecha] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-22] [estim_min:: 30] [proy:: Qnow web] [done:: 2026-12-06T09:59] [e:: 2] [t:: 4] [i:: 3]
+- [x] Entregable 2: 15 conversaciones del asistente de reservas en Langfuse (aciertos y costo) [id:: t_fde22e] [parent:: t_fde_curso] [estado:: hecha] [origen:: yo] [cuando:: hoy] [scheduled:: 2026-11-22] [estim_min:: 75] [proy:: Estudio] [done:: 2026-12-09T14:29] [e:: 3] [t:: 5] [i:: 5]
+- [x] Implementar sistema de cover letter template para la AI [id:: t_mwm16mg2c28g] [estado:: hecha] [origen:: yo] [cuando:: 7d] [scheduled:: 2026-11-21] [estim_min:: 20] [proy:: Qnow web] [done:: 2026-12-09T14:29] [e:: 3] [t:: 3] [i:: 3]

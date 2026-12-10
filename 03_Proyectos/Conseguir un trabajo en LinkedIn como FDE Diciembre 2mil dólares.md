@@ -13,7 +13,9 @@ escuela: []
 ## Resultado (R)
 Tener un trabajo como Forward Deploy AI Engineer ganar 2mil dólares al mes. 
 
-Me gsutaria que fuera en Google, Open AI, Globant, Accenture
+Me gsutaria que fuera en Google, Open AI, Globant, Accenture sanfransisco 
+
+
 
 _Pendiente — fecha:_
 
