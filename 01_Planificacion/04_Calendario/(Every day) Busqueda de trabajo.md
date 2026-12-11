@@ -10,7 +10,7 @@ timezone: America/Buenos_Aires
 skipDates: []
 category: Carrera
 skipDates: ["2026-12-06"]
-skipDates: ["2026-12-06", "2026-12-08"]
+skipDates: ["2026-12-06", "2026-12-08", "2026-12-10"]
 ---
 
 

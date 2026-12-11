@@ -10,7 +10,7 @@ startRecur: "2026-11-17"
 daysOfWeek:
   - T
   - R
-skipDates: ["2026-12-08"]
+skipDates: ["2026-12-08", "2026-12-10"]
 proyecto: "Zora"
 ---
 # Zora · 30 min (14:00–14:30) · Mar / Jue

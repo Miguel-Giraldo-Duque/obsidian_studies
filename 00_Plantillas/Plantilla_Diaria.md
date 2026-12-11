@@ -1214,15 +1214,25 @@ action:
 
 ```dataviewjs
 const p = dv.current();
+/** Newlines rompen dv.table; aplanar para preview. */
+function cell(v, max = 220) {
+    let s = v == null ? "" : String(v);
+    s = s.replace(/\r\n/g, "\n").replace(/\n+/g, " · ").replace(/\s+/g, " ").trim();
+    if (!s) return "—";
+    return s.length > max ? s.slice(0, max - 1) + "…" : s;
+}
 const aars = [];
 for (let n = 1; n <= 5; n++) {
     const evento = p[`evento${n}`];
     if (!evento || String(evento).trim() === "") continue;
-    const intent = p[`intent${n}`] != null && String(p[`intent${n}`]).trim() !== "" ? String(p[`intent${n}`]) : "—";
-    const hechos = p[`hechos${n}`] != null && String(p[`hechos${n}`]).trim() !== "" ? String(p[`hechos${n}`]) : "—";
-    const inm = p[`accion_inm${n}`] != null && String(p[`accion_inm${n}`]).trim() !== "" ? String(p[`accion_inm${n}`]) : "—";
-    const sis = p[`accion_sis${n}`] != null && String(p[`accion_sis${n}`]).trim() !== "" ? String(p[`accion_sis${n}`]) : "—";
-    aars.push([`E${n}`, String(evento), intent, hechos, inm, sis]);
+    aars.push([
+        `E${n}`,
+        cell(evento, 80),
+        cell(p[`intent${n}`]),
+        cell(p[`hechos${n}`]),
+        cell(p[`accion_inm${n}`]),
+        cell(p[`accion_sis${n}`]),
+    ]);
 }
 if (aars.length === 0) {
     dv.paragraph("_Sin After Review aún. Abrí el editor con el botón de arriba._");
@@ -1233,14 +1243,15 @@ if (aars.length === 0) {
 
 const filas = [];
 for (let n = 1; n <= 5; n++) {
-    const logre = (p[`logre${n}`] != null && String(p[`logre${n}`]).trim() !== "")
-        ? String(p[`logre${n}`])
-        : (p[`hito${n}`] != null ? String(p[`hito${n}`]) : "");
-    if (!logre || logre.trim() === "") continue;
-    const influi = (p[`influi${n}`] != null && String(p[`influi${n}`]).trim() !== "")
-        ? String(p[`influi${n}`])
-        : (p[`bien${n}`] != null && String(p[`bien${n}`]).trim() !== "" ? String(p[`bien${n}`]) : "—");
-    filas.push([`Hito ${n}`, logre, influi]);
+    const logreRaw = (p[`logre${n}`] != null && String(p[`logre${n}`]).trim() !== "")
+        ? p[`logre${n}`]
+        : p[`hito${n}`];
+    const logre = cell(logreRaw, 280);
+    if (logre === "—") continue;
+    const influiRaw = (p[`influi${n}`] != null && String(p[`influi${n}`]).trim() !== "")
+        ? p[`influi${n}`]
+        : p[`bien${n}`];
+    filas.push([`Hito ${n}`, logre, cell(influiRaw, 280)]);
 }
 if (filas.length === 0) {
     dv.paragraph("_Sin hitos aún._");

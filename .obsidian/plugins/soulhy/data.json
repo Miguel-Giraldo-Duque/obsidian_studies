@@ -7,7 +7,7 @@
   "totalGoldEarned": 7449,
   "totalHabitsCompleted": 943,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Thu Dec 10 2026",
+  "lastPlayedDate": "Fri Dec 11 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
@@ -286,7 +286,7 @@
       "linkedSkillIds": [],
       "skillXp": 10,
       "completed": false,
-      "streak": 3,
+      "streak": 0,
       "bestStreak": 7,
       "lastCompletedDate": "Wed Dec 09 2026",
       "id": "habit_1785611046950_carrera_2555",
@@ -16212,6 +16212,10 @@
           "quest_ventas_d03"
         ],
         "2026-12-10": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-11": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]
