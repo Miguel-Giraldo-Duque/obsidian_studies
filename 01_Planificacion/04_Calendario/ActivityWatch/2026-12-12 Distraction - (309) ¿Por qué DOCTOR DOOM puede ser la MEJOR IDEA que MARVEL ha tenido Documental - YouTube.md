@@ -4,7 +4,7 @@ category: "Distraction"
 date: "2026-12-12"
 endDate:
 startTime: "02:04"
-endTime: "02:26"
+endTime: "02:35"
 display: "auto"
 timezone: "America/Buenos_Aires"
 ---
