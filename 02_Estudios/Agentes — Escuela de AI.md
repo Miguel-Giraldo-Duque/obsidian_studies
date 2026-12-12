@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 0
-ultimo_repaso: ""
-proximo_repaso: 2026-11-26
+etapa_repaso: 1
+ultimo_repaso: 2026-12-11
+proximo_repaso: 2026-12-12
 fuente: "[[Escuelas/Escuela de AI/Agentes/Agentes|Agentes]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Agentes|Agentes]] (Escuela de AI, prioridad critica). Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF Agents Course · What is an Agent?](https://huggingface.co/learn/agents-course/unit1/what-are-agents), [HF · What are LLMs?](https://huggingface.co/learn/agents-course/unit1/what-are-llms) y [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (consultadas 2026-11-25). Hermanas: [[Tools — Agentes]], [[Think Act Observe ReAct — Agentes]], [[Contexto — Agentes]].
@@ -35,3 +35,12 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Agentes|Agentes]] (Escuela de AI, 
 - **6. ¿Por qué cambiar unas pocas palabras del prompt cambia tanto la respuesta?**
     - **Respuesta:** Por la atención del transformer: no todas las palabras pesan lo mismo para predecir el siguiente token. El prompt condiciona qué tokens son probables, así que las palabras elegidas guían la predicción. Por eso importa redactar bien (y el fine-tuning especializa el modelo en tareas concretas).
     - **Puntos clave:** atención = peso distinto por token · el prompt condiciona la predicción · fine-tuning especializa
+
+## Repaso
+
+- **Fecha:** 2026-12-11 (America/Buenos_Aires), ~21:15, primer repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 0 (prevista 2026-11-26, 15 días de atraso). 2/2 correctas por reconocimiento. Avanza a etapa 1, próximo 2026-12-12.
+- **Orden 3, pregunta 2 (chatbot puro vs agente con tool para stock de hoy):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Orden 4, pregunta 4 (encoder, decoder, seq2seq y cuál usa GPT/Llama):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota.

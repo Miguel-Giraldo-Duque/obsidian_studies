@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 0
-ultimo_repaso: ""
-proximo_repaso: 2026-11-26
+etapa_repaso: 1
+ultimo_repaso: 2026-12-11
+proximo_repaso: 2026-12-12
 fuente: "[[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]] (mensajes, system prompt y chat templates). Escuela de AI, prioridad critica. Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · Messages and Special Tokens](https://huggingface.co/learn/agents-course/unit1/messages-and-special-tokens) (consultada 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[LLMs — Escuela de AI]].
@@ -31,3 +31,12 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]] (mensajes, sys
 - **5. Escenario: un agente tuyo tiene una conversación muy larga. ¿Qué pasa con el contexto y qué tendrías que cuidar?**
     - **Respuesta:** Como todo el historial se reenvía en cada turno, crece el costo en tokens y en algún momento se pasa la ventana de contexto: lo más viejo se pierde o hay que resumirlo/compactarlo. Hay que decidir qué entra al prompt (historial, docs, resultados de tools) para no degradar la respuesta (ver [[Harness — Escuela de AI]]).
     - **Puntos clave:** historial se reenvía · costo crece · límite de ventana · resumir/compactar · elegir qué entra
+
+## Repaso
+
+- **Fecha:** 2026-12-11 (America/Buenos_Aires), ~21:15, primer repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 0 (prevista 2026-11-26, 15 días de atraso). 2/2 correctas por reconocimiento. Avanza a etapa 1, próximo 2026-12-12.
+- **Orden 5, pregunta 1 (lista JSON de mensajes → chat template → un solo texto con tokens especiales, sin memoria):** resultado correcto (opción C) · ayuda ninguna · autocorreccion false.
+- **Orden 6, pregunta 3 (base vs instruct y cuál usar para un agente conversacional):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota.
