@@ -21,6 +21,7 @@ tags:
 - [ ] Char comnundiad de AI a la que fui invitado [id:: t_mx7js0jgrks3] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Añadir expereicias customer facing a BTZ [id:: t_mxacswikco8m] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Actualizer descripción. [id:: t_mxact7etkbeq] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
+- [ ] Escribir recomendación a Juan. [id:: t_mxiw2ujwfuly] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 ## Qnow marketing
 - [ ] Entandarizar creacción de videos para Qnow [id:: t_mwpakyxd1h3n] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 ## Emprendimiento
