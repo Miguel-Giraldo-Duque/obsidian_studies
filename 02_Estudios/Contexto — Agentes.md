@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 1
-ultimo_repaso: 2026-12-11
-proximo_repaso: 2026-12-12
+etapa_repaso: 2
+ultimo_repaso: 2026-12-12
+proximo_repaso: 2026-12-17
 fuente: "[[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]] (mensajes, system prompt y chat templates). Escuela de AI, prioridad critica. Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · Messages and Special Tokens](https://huggingface.co/learn/agents-course/unit1/messages-and-special-tokens) (consultada 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[LLMs — Escuela de AI]].
@@ -40,3 +40,11 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Contexto|Contexto]] (mensajes, sys
 - **Orden 6, pregunta 3 (base vs instruct y cuál usar para un agente conversacional):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
 - **Transferencia:** no hubo.
 - **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota.
+
+## Repaso
+
+- **Fecha:** 2026-12-12 (America/Buenos_Aires), ~22:12, repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 1 (prevista 2026-12-12, al día). 1/1 correcta por reconocimiento. Avanza a etapa 2, próximo 2026-12-17.
+- **Orden 5, pregunta 5 (conversación muy larga, ventana de contexto, costo y compactación):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes (p. ej. pregunta 2).
