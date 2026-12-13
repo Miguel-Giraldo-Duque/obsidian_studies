@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-22
-etapa_repaso: 2
-ultimo_repaso: 2026-12-07
-proximo_repaso: 2026-12-12
+etapa_repaso: 3
+ultimo_repaso: 2026-12-12
+proximo_repaso: 2026-12-20
 fuente: "[[Escuelas/Escuela de AI/Embeddings]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Embeddings|Embeddings]] (Escuela de AI, prioridad critica). Generada el 2026-11-22 tras el cambio a práctica/evaluación sin Cornell. Contraste con [Gemini API · Embeddings](https://ai.google.dev/gemini-api/docs/embeddings) (consultada 2026-11-22).
@@ -78,3 +78,13 @@ Práctica de [[Escuelas/Escuela de AI/Embeddings|Embeddings]] (Escuela de AI, pr
 - **Transferencia:** no hubo.
 - **Pendiente:** preguntas 1 y 4 siguen sin evaluarse en respuesta libre (hoy salieron por reconocimiento).
 - **Pregunta para mañana:** sin releer, explicá qué hace cada paso de rey − hombre + mujer y por qué terminás cerca de reina.
+
+## Repaso
+
+- **Fecha:** 2026-12-12 (America/Buenos_Aires), ~22:12, repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre.
+- **Día de curva:** etapa 2 (prevista 2026-12-12, al día). 2/3 correctas por reconocimiento en el primer intento. Avanza a etapa 3, próximo 2026-12-20.
+- **Orden 1, pregunta 4a (rey − hombre, qué componente se resta y qué queda):** resultado incorrecto (eligió opción A, «persona») · ayuda respuesta · autocorreccion true. Tras la corrección reexplicó sin mirar: al restar «hombre» a «rey» queda realeza, y al sumar «mujer» queda cerca de «reina». Nota: 4º fallo consecutivo en P4a (22/11, 25/11, 07/12 y 12/12); avisado al Maestro para replantearla.
+- **Orden 2, pregunta 4b (+ mujer, qué agrega y por qué cae cerca de reina):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Orden 3, pregunta 1 (qué es un embedding en una frase):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar P1 y P4 en respuesta libre (sin opciones).
