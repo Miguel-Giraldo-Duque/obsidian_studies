@@ -1,7 +1,7 @@
 ---
 tags:
   - estudio
-prioridad: normal
+prioridad: critica
 tema_iniciado: 2026-11-25
 etapa_repaso: 0
 ultimo_repaso: ""
