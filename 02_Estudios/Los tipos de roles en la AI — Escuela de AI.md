@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 0
-ultimo_repaso: ""
-proximo_repaso: 2026-11-26
+etapa_repaso: 1
+ultimo_repaso: 2026-12-13
+proximo_repaso: 2026-12-14
 fuente: "[[Escuelas/Escuela de AI/Los tipos de roles en la AI|Los tipos de roles en la AI]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Los tipos de roles en la AI|Los tipos de roles en la AI]] (Escuela de AI, prioridad normal). Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Fuente corta (solo raw), por eso son 3 preguntas. Hermanas: [[Harness — Escuela de AI]], [[Errores de arquitectura — Escuela de AI]], [[Ventas humanas — Práctica]].
@@ -23,3 +23,11 @@ Práctica de [[Escuelas/Escuela de AI/Los tipos de roles en la AI|Los tipos de r
 - **3. Escenario: te contrata una cafetería para un asistente con AI. ¿Qué harías como FDE en la primera semana y qué le pasarías al engineer/architect?**
     - **Respuesta:** Como FDE: escuchar al dueño y a sus usuarios, definir el problema y una métrica, y armar un piloto que se pruebe con ellos (ver [[Errores de arquitectura — Escuela de AI]]). Al engineer: contexto, prompt, tools y costos. Al architect: RAG si hay documentos, evaluación y observabilidad.
     - **Puntos clave:** escuchar + definir problema y métrica · piloto real · repartir por rol
+
+## Repaso
+
+- **Fecha:** 2026-12-13 (America/Buenos_Aires), ~13:30, primer repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 0 (prevista 2026-11-26, 17 días de atraso). 1/1 correcta por reconocimiento. Avanza a etapa 1, próximo 2026-12-14.
+- **Orden 4, pregunta 1 (los 3 roles en la AI: AI engineer, AI architect y Forward Deployed Engineer):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota.
