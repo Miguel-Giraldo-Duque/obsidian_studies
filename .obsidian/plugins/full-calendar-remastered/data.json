@@ -116,7 +116,7 @@
   "activityWatch": {
     "enabled": true,
     "apiUrl": "http://127.0.0.1:5600",
-    "lastSyncTime": 1797167459844,
+    "lastSyncTime": 1797257056276,
     "autoSyncEnabled": true,
     "autoSyncIntervalMins": 10,
     "targetCalendarId": "local-activitywatch",
@@ -209,12 +209,12 @@
   },
   "milestones": {
     "counters": {
-      "updated.total": 107,
-      "updated.local": 107,
+      "updated.total": 110,
+      "updated.local": 110,
       "meta.firstActionAt": 1794364191368,
-      "meta.lastActionAt": 1797113512572,
+      "meta.lastActionAt": 1797210134707,
       "day.action.2026-11-10": 1,
-      "meta.nightOwlOps": 3,
+      "meta.nightOwlOps": 4,
       "created.total": 30,
       "created.local": 30,
       "day.action.2026-11-11": 12,
@@ -224,7 +224,7 @@
       "day.action.2026-11-12": 2,
       "day.created.2026-11-12": 1,
       "day.action.2026-11-15": 1,
-      "meta.weekendWarriorOps": 30,
+      "meta.weekendWarriorOps": 33,
       "day.action.2026-11-16": 1,
       "deleted.total": 4,
       "deleted.local": 4,
@@ -257,7 +257,8 @@
       "day.action.2026-12-10": 12,
       "day.action.2026-12-11": 4,
       "day.created.2026-12-11": 2,
-      "day.action.2026-12-12": 1
+      "day.action.2026-12-12": 1,
+      "day.action.2026-12-13": 3
     },
     "unlockedAt": {},
     "shown": {}
