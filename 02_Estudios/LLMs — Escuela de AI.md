@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 0
-ultimo_repaso: ""
-proximo_repaso: 2026-11-26
+etapa_repaso: 1
+ultimo_repaso: 2026-12-13
+proximo_repaso: 2026-12-14
 fuente: "[[Escuelas/Escuela de AI/LLMS|LLMS]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/LLMS|LLMS]] (Escuela de AI, prioridad normal). Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · What are LLMs?](https://huggingface.co/learn/agents-course/unit1/what-are-llms), [Anthropic · Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching) y [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (consultadas 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[Contexto — Agentes]].
@@ -35,3 +35,12 @@ Práctica de [[Escuelas/Escuela de AI/LLMS|LLMS]] (Escuela de AI, prioridad norm
 - **6. Te piden optimizar costos de un producto con LLM que todavía no tiene usuarios. ¿Qué respondés?**
     - **Respuesta:** Primero resolver el problema de negocio y validar con feedback real; recién después optimizar tokens y costos. Optimizar temprano es malo porque todavía no sabés qué importa. Coincide con Anthropic: empezar por la solución más simple y sumar complejidad solo si hace falta.
     - **Puntos clave:** primero resolver y validar · después optimizar · optimización prematura = mala
+
+## Repaso
+
+- **Fecha:** 2026-12-13 (America/Buenos_Aires), ~13:30, primer repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 0 (prevista 2026-11-26, 17 días de atraso). 2/2 correctas por reconocimiento. Avanza a etapa 1, próximo 2026-12-14.
+- **Orden 1, pregunta 1 (LLM autorregresivo y «calculadora de probabilidades»):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+- **Orden 6, pregunta 4 (tokens, ventana de contexto, caché y default de 5 min en Anthropic):** resultado correcto (opción B) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota.

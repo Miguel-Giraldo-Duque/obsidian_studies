@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 0
-ultimo_repaso: ""
-proximo_repaso: 2026-11-26
+etapa_repaso: 1
+ultimo_repaso: 2026-12-13
+proximo_repaso: 2026-12-14
 fuente: "[[Escuelas/Escuela de AI/Harness|Harness]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Harness|Harness]] (Escuela de AI, prioridad normal). Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) y [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (consultadas 2026-11-25). Hermanas: [[Tools — Agentes]], [[Errores de arquitectura — Escuela de AI]].
@@ -31,3 +31,11 @@ Práctica de [[Escuelas/Escuela de AI/Harness|Harness]] (Escuela de AI, priorida
 - **5. ¿Cuándo vale la pena un agente y cuándo es mejor un flujo fijo?**
     - **Respuesta:** Tu nota: el agente rinde cuando el siguiente paso depende de algo que descubre o tiene que elegir entre opciones según lo que devuelven las tools. Si los pasos son predecibles, el agente gasta más llamadas y evaluaciones sin mejor resultado. Anthropic: workflows (caminos predefinidos en código) para tareas bien definidas; agentes cuando hace falta flexibilidad y decisión del modelo.
     - **Puntos clave:** paso depende de lo descubierto → agente · predecible → workflow · costo
+
+## Repaso
+
+- **Fecha:** 2026-12-13 (America/Buenos_Aires), ~13:30, primer repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Primer intento sin ayuda.
+- **Día de curva:** etapa 0 (prevista 2026-11-26, 17 días de atraso). 1/1 correcta por reconocimiento. Avanza a etapa 1, próximo 2026-12-14.
+- **Orden 2, pregunta 1 (qué es un harness y qué pasa cuando el agente pide una tool):** resultado correcto (opción A) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar en respuesta libre (sin opciones) y practicar las preguntas restantes de la nota (p. ej. pregunta 5: agente vs flujo fijo).
