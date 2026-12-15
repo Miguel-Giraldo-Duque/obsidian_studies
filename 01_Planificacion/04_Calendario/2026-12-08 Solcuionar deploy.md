@@ -1,8 +1,7 @@
 ---
 description: "Comer ~40 min. A la 13:00 arranca estudio."
-recurringEventId: "(Every day) Almuerzo.md"
-title: "Almuerzo"
-category: "Rutina"
+recurringEventId: "(Every day) Solcuionar deploy.md"
+title: "Solcuionar deploy "
 timezone: "America/Buenos_Aires"
 startTime: "13:10"
 endTime: "13:50"

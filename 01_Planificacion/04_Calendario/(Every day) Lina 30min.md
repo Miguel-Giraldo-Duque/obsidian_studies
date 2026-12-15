@@ -11,7 +11,7 @@ daysOfWeek:
   - M
   - W
   - F
-skipDates: ["2026-11-23", "2026-11-25"]
+skipDates: ["2026-11-23", "2026-11-25", "2026-12-14"]
 proyecto: "Lina"
 ---
 # Lina · 30 min (14:00–14:30) · Lun / Mié / Vie
