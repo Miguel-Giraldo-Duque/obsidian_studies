@@ -7,13 +7,9 @@ startRecur: 2026-11-10
 startTime: 22:00
 endTime: 23:00
 timezone: America/Buenos_Aires
-skipDates:
-  - "2026-11-21"
-  - "2026-11-22"
-  - "2026-11-23"
+skipDates: ["2026-11-21", "2026-11-22", "2026-11-23", "2026-12-16"]
 category: Rutina
 ---
-
 # Rutina de noche (22:00–23:00)
 
 Wind-down espejo de la matutina. Chrome bloqueado desde las 22:00.
