@@ -83,7 +83,7 @@
       "email": "miguel@qnow.tech",
       "refreshToken": null,
       "accessToken": null,
-      "expiryDate": 1797502185827,
+      "expiryDate": 1797550940539,
       "grantedScopes": "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.events email"
     }
   ],
@@ -138,7 +138,18 @@
     "backlogQuery": ""
   },
   "milestones": {
-    "counters": {},
+    "counters": {
+      "created.total": 1,
+      "created.local": 1,
+      "meta.firstActionAt": 1797501138631,
+      "meta.lastActionAt": 1797501588171,
+      "day.action.2026-12-17": 12,
+      "day.created.2026-12-17": 1,
+      "meta.earlyBirdOps": 12,
+      "tz.America/Buenos_Aires": 1,
+      "updated.total": 11,
+      "updated.local": 11
+    },
     "unlockedAt": {},
     "shown": {}
   },
