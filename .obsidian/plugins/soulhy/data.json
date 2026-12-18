@@ -7,7 +7,7 @@
   "totalGoldEarned": 7541,
   "totalHabitsCompleted": 958,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Thu Dec 17 2026",
+  "lastPlayedDate": "Fri Dec 18 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
@@ -13102,7 +13102,7 @@
       ]
     }
   ],
-  "lastPenaltyCheck": "2026-12-10T12:55:05.202Z",
+  "lastPenaltyCheck": "2026-12-18T14:02:24.130Z",
   "penaltyEnabled": true,
   "bossFights": [
     {
@@ -16538,6 +16538,10 @@
           "quest_ventas_d03"
         ],
         "2026-12-17": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-18": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]
