@@ -1,10 +1,10 @@
 ---
 tags:
   - sesion-estudio
-estudio_estado: raw
-prioridad: normal
+estudio_estado: cards
+prioridad: critica
 fecha_raw: 2026-12-17
-fecha_cornell: ""
+fecha_cornell: 2026-12-17
 fuente: ""
 ---
 # Sesión estudio — Untitled
