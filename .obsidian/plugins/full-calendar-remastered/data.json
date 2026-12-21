@@ -83,7 +83,7 @@
       "email": "miguel@qnow.tech",
       "refreshToken": null,
       "accessToken": null,
-      "expiryDate": 1797622876395,
+      "expiryDate": 1797856863989,
       "grantedScopes": "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.events email"
     }
   ],
