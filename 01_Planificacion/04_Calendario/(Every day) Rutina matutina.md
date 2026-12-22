@@ -9,7 +9,9 @@ endTime: 08:00
 timezone: America/Buenos_Aires
 skipDates: ["2026-12-06"]
 category: Rutina
-skipDates: ["2026-12-06", "2026-12-08", "2026-12-10", "2026-12-17"]
+skipDates: ["2026-12-06", "2026-12-08", "2026-12-10", "2026-12-17", "2026-12-22"]
+startTime: "06:00"
+endTime: "07:00"
 ---
 
 # Rutina matutina (07:00–08:00)

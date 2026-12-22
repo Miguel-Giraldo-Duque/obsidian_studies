@@ -1,0 +1,12 @@
+---
+title: "Estudiar bloque 2"
+startTime: "18:00"
+endTime: "19:30"
+timezone: "America/Buenos_Aires"
+isTask: false
+type: "recurring"
+notify: {"value":3}
+startRecur: "2026-12-22"
+skipDates: ["2026-12-22"]
+fcrDaily: true
+---

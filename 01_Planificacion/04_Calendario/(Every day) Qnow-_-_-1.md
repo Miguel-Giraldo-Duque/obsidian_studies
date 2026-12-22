@@ -1,0 +1,11 @@
+---
+title: "Qnow"
+startTime: "14:30"
+endTime: "15:30"
+type: "recurring"
+startRecur: "2026-12-22"
+isTask: false
+skipDates: []
+fcrDaily: true
+timezone: "America/Buenos_Aires"
+---

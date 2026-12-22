@@ -1,0 +1,14 @@
+---
+title: "Deka"
+description: "- Objetivo progresar en la creación del producto modular e integrable que cualquier cliente puede llevar a cabo"
+notify: {"value":5}
+startTime: "07:00"
+endTime: "09:00"
+type: "recurring"
+startRecur: "2026-12-22"
+endRecur: "2027-01-31"
+isTask: false
+skipDates: []
+fcrDaily: true
+timezone: "America/Buenos_Aires"
+---
