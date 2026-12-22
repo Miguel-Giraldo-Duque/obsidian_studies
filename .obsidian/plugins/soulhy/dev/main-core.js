@@ -4911,55 +4911,6 @@ class LifeRPGSettingTab extends PluginSettingTab {
                     new Notice('🪙 Added 50 gold!');
                 }));
 
-        // Toggl + WinClock — campana AM por bloques
-        containerEl.createEl('h3', { text: '🔔 Campana AM (WinClock + Toggl)' });
-
-        new Setting(containerEl)
-            .setName('Habit cycle chain')
-            .setDesc('Al completar todos los hábitos de un bloque AM: para el ciclo WinClock, arranca el siguiente y cambia Toggl en paralelo.')
-            .addToggle(toggle => toggle
-                .setValue(this.plugin.settings.habitTimerChainEnabled !== false)
-                .onChange(async (value) => {
-                    this.plugin.settings.habitTimerChainEnabled = value;
-                    await this.plugin.saveSettings();
-                }));
-
-        new Setting(containerEl)
-            .setName('Toggl API token')
-            .setDesc('Profile → Profile settings → API token. Se guarda solo en data.json local.')
-            .addText(text => text
-                .setPlaceholder('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
-                .setValue(this.plugin.settings.togglApiToken || '')
-                .onChange(async (value) => {
-                    this.plugin.settings.togglApiToken = value.trim();
-                    await this.plugin.saveSettings();
-                }));
-
-        new Setting(containerEl)
-            .setName('Toggl workspace ID')
-            .setDesc('Workspace id (wid). Default 5221214.')
-            .addText(text => text
-                .setPlaceholder(DEFAULT_TOGGL_WORKSPACE_ID)
-                .setValue(String(this.plugin.settings.togglWorkspaceId || DEFAULT_TOGGL_WORKSPACE_ID))
-                .onChange(async (value) => {
-                    this.plugin.settings.togglWorkspaceId = value.trim() || DEFAULT_TOGGL_WORKSPACE_ID;
-                    await this.plugin.saveSettings();
-                }));
-
-        new Setting(containerEl)
-            .setName('Test Toggl auth')
-            .setDesc('GET /api/v9/me — verifica token + workspace.')
-            .addButton(btn => btn
-                .setButtonText('Ping Toggl')
-                .onClick(async () => {
-                    try {
-                        const me = await this.plugin.togglRequest('GET', '/api/v9/me');
-                        new Notice(`Toggl OK: ${me?.fullname || me?.email || 'authed'}`);
-                    } catch (e) {
-                        new Notice(`Toggl fail: ${e.message}`);
-                    }
-                }));
-
         // Danger Zone
         containerEl.createEl('h3', { text: '⚠️ Danger Zone' });
 
@@ -6038,7 +5989,6 @@ module.exports = class LifeRPG extends Plugin {
                 contributions,
                 vowService
             });
-            await this.chainAmAfterHabit(habit);
         }
     }
 
@@ -6122,102 +6072,6 @@ module.exports = class LifeRPG extends Plugin {
             `/api/v9/workspaces/${workspaceId}/time_entries`,
             payload
         );
-    }
-
-    async winClockRequest(method, path) {
-        const response = await requestUrl({
-            url: `${WIN_CLOCK_API_BASE}${path}`,
-            method,
-            headers: { 'Content-Type': 'application/json' }
-        });
-        if (response.status >= 400) {
-            const detail = (response.text || '').slice(0, 180);
-            throw new Error(
-                `WinClock ${method} ${path} → ${response.status}${detail ? `: ${detail}` : ''}`
-            );
-        }
-        return response.json;
-    }
-
-    async advanceWinClockCycle(nextCycleId) {
-        try {
-            await this.winClockRequest('POST', '/api/runtime/stop');
-        } catch (e) {
-            // No active runtime is fine
-        }
-        await this.winClockRequest('POST', `/api/cycles/${encodeURIComponent(nextCycleId)}/start`);
-        try {
-            await this.winClockRequest('POST', '/api/desktop/show');
-        } catch (e) {
-            // Window show is best-effort
-        }
-    }
-
-    async chainAmAfterHabit(habit) {
-        if (!this.settings.habitTimerChainEnabled) return;
-
-        const chain = Array.isArray(DEFAULT_HABIT_CYCLE_CHAIN) ? DEFAULT_HABIT_CYCLE_CHAIN : [];
-        const block = chain.find(step =>
-            Array.isArray(step.habitNames) && step.habitNames.includes(habit.name)
-        );
-        if (!block) return;
-
-        const habits = this.settings.habits || [];
-        const allDone = block.habitNames.every(name => {
-            const h = habits.find(x => x.name === name);
-            return h?.completed === true;
-        });
-        if (!allDone) return;
-
-        const nextLabel = block.nextCycleId || 'siguiente';
-        let winClockOk = false;
-        try {
-            await this.advanceWinClockCycle(block.nextCycleId);
-            winClockOk = true;
-            new Notice(`⏱️ WinClock → ${nextLabel}`);
-        } catch (e) {
-            console.error('WinClock chain failed', e);
-            new Notice(`WinClock no respondió — abrí la app (${e.message})`);
-        }
-
-        if (!this.settings.togglApiToken) {
-            if (winClockOk) return;
-            return;
-        }
-
-        const workspaceId = this.settings.togglWorkspaceId || DEFAULT_TOGGL_WORKSPACE_ID;
-        const nextToggl = block.nextToggl || {};
-        try {
-            await this.stopCurrentTogglTimer(workspaceId);
-
-            let projectId = nextToggl.projectId || null;
-            if (!projectId && nextToggl.projectName) {
-                projectId = await this.resolveTogglProjectId(nextToggl.projectName, workspaceId);
-            }
-            if (!projectId && nextToggl.projectName) {
-                new Notice(`Toggl: no encontré proyecto "${nextToggl.projectName}"`);
-                return;
-            }
-
-            await this.startTogglTimer({
-                workspaceId,
-                projectId,
-                description: nextToggl.description || ''
-            });
-
-            const label = nextToggl.description
-                ? `${nextToggl.projectName || 'Toggl'} / ${nextToggl.description}`
-                : (nextToggl.projectName || nextToggl.description || 'siguiente');
-            new Notice(`🔔 Toggl → ${label}`);
-        } catch (e) {
-            console.error('Toggl chain failed', e);
-            new Notice(`Toggl campana falló: ${e.message}`);
-        }
-    }
-
-    /** @deprecated Replaced by chainAmAfterHabit (block-based WinClock + Toggl). */
-    async chainTogglAfterHabit(habit) {
-        await this.chainAmAfterHabit(habit);
     }
 
     async removeHabit(index) {

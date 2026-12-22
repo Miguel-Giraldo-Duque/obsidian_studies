@@ -7,6 +7,6 @@ isTask: false
 type: "recurring"
 notify: {"value":3}
 startRecur: "2026-12-22"
-skipDates: ["2026-12-22"]
+skipDates: ["2026-12-22", "2026-12-23"]
 fcrDaily: true
 ---

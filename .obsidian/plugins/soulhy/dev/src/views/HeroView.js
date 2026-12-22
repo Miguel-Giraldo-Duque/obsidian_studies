@@ -46,7 +46,9 @@ class HeroView extends ItemView {
     getDisplayText() { return "Hero Sheet"; }
     getIcon() { return "swords"; }
 
-    async onOpen() { this.render(); }
+    async onOpen() {
+        this.render();
+    }
     async onClose() {}
 
     render() {
@@ -2440,6 +2442,15 @@ class HeroView extends ItemView {
         }
 
         s.habits.forEach((habit, index) => {
+            this.renderHabitRow(habitsList, habit, index, skillService, vowService);
+        });
+
+        const addBtn = container.createEl("button", { text: "+ Add Habit", cls: "rpg-full-width-btn" });
+        addBtn.onclick = () => new NewHabitModal(this.app, this.plugin, () => this.render()).open();
+    }
+
+    renderHabitRow(habitsList, habit, index, skillService, vowService, options) {
+            const s = this.plugin.settings;
             const row = habitsList.createDiv({ cls: `rpg-list-item ${habit.completed ? 'completed' : ''}` });
 
             const cb = row.createEl("input", { type: "checkbox" });
@@ -2522,10 +2533,6 @@ class HeroView extends ItemView {
             delBtn.onclick = () => {
                 new ConfirmDeleteHabitModal(this.app, this.plugin, index, () => this.render()).open();
             };
-        });
-
-        const addBtn = container.createEl("button", { text: "+ Add Habit", cls: "rpg-full-width-btn" });
-        addBtn.onclick = () => new NewHabitModal(this.app, this.plugin, () => this.render()).open();
     }
 
     matchesQuestFilter(quest) {
