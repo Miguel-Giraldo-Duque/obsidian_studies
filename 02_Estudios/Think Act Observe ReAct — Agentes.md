@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 2
-ultimo_repaso: 2026-12-11
-proximo_repaso: 2026-12-16
+etapa_repaso: 3
+ultimo_repaso: 2026-12-22
+proximo_repaso: 2026-12-30
 fuente: "[[Escuelas/Escuela de AI/Agentes/Think Act Observe ReAct|Think Act Observe ReAct]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Think Act Observe ReAct|Think Act Observe ReAct]] (Escuela de AI, prioridad critica). Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · Thought-Action-Observation](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure), [HF · Thoughts](https://huggingface.co/learn/agents-course/unit1/thoughts), [HF · Actions](https://huggingface.co/learn/agents-course/unit1/actions), [HF · Observations](https://huggingface.co/learn/agents-course/unit1/observations) y el paper [ReAct (Yao et al., 2022)](https://arxiv.org/abs/2210.03629) (consultadas 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[Tools — Agentes]].
@@ -54,3 +54,11 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Think Act Observe ReAct|Think Act 
 - **Orden 2, pregunta 5 (stop and parse, quién ejecuta la acción y qué pasa con la observación):** resultado correcto (opción C) · ayuda ninguna · autocorreccion false.
 - **Transferencia:** no hubo.
 - **Pendiente:** evaluar estas preguntas en respuesta libre (sin opciones) y practicar pregunta 4 (JSON agent, code agent y function-calling).
+
+## Repaso
+
+- **Fecha:** 2026-12-22 (America/Buenos_Aires), repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Miguel eligió la opción C (primer intento sin ayuda).
+- **Día de curva:** etapa 2 (prevista 2026-12-16, 6 días de atraso). 1/1 correcta por reconocimiento (opción múltiple). Avanza a etapa 3, próximo 2026-12-30.
+- **Orden 2, pregunta 4 (JSON agent, function-calling y code agent):** resultado correcto (opción múltiple / reconocimiento; respuesta libre pendiente) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar P4 en respuesta libre.
