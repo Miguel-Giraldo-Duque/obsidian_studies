@@ -22,6 +22,7 @@ tags:
 - [ ] Actualizer descripción. [id:: t_mxact7etkbeq] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Escribir recomendación a Juan. [id:: t_mxiw2ujwfuly] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 - [ ] Verficiarme en Whatssap busnnies. [id:: t_mxm93avoxgf4] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
+- [ ] Que esta apsando con AI [id:: t_mxz0ax5zil51] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 ## Qnow marketing
 - [ ] Entandarizar creacción de videos para Qnow [id:: t_mwpakyxd1h3n] [estado:: inbox] [origen:: yo] [cuando:: 7d] [e:: 3] [t:: 3] [i:: 3]
 ## Emprendimiento
