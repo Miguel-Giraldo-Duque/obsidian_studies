@@ -7,6 +7,6 @@ endTime: "19:30"
 type: "recurring"
 startRecur: "2026-12-22"
 isTask: false
-skipDates: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"]
+skipDates: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-23"]
 fcrDaily: true
 ---
