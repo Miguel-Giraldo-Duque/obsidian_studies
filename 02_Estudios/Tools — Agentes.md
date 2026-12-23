@@ -3,9 +3,9 @@ tags:
   - estudio
 prioridad: critica
 tema_iniciado: 2026-11-25
-etapa_repaso: 3
-ultimo_repaso: 2026-12-12
-proximo_repaso: 2026-12-20
+etapa_repaso: 4
+ultimo_repaso: 2026-12-22
+proximo_repaso: 2027-01-07
 fuente: "[[Escuelas/Escuela de AI/Agentes/Tools|Tools (Agentes)]]"
 ---
 Práctica de [[Escuelas/Escuela de AI/Agentes/Tools|Tools]] del curso de agentes (Escuela de AI, prioridad critica). No es la nota de Tools del arco Vercel AI SDK, que sigue fuera de repaso. Generada el 2026-11-25 (America/Buenos_Aires) a pedido de Miguel, sin Cornell previo. Contraste con [HF · What are Tools?](https://huggingface.co/learn/agents-course/unit1/tools), [HF · Actions](https://huggingface.co/learn/agents-course/unit1/actions), [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) y [Model Context Protocol](https://modelcontextprotocol.io/introduction) (consultadas 2026-11-25). Hermanas: [[Agentes — Escuela de AI]], [[Think Act Observe ReAct — Agentes]].
@@ -58,3 +58,11 @@ Práctica de [[Escuelas/Escuela de AI/Agentes/Tools|Tools]] del curso de agentes
 - **Orden 6, pregunta 1 (qué problema resuelve darle tools a un LLM y ejemplos):** resultado correcto (respuesta libre: interactuar con APIs de bancos, bolsa, clima, noticias y el entorno para tomar decisiones basadas en el mundo real y no solo en su entrenamiento) · ayuda ninguna · autocorreccion false.
 - **Transferencia:** no hubo.
 - **Pendiente:** practicar pregunta 5 (MCP como protocolo estándar, no librería).
+
+## Repaso
+
+- **Fecha:** 2026-12-22 (America/Buenos_Aires), repaso con Aprendiz. Formato opción múltiple (A/B/C + D respuesta libre): las opciones miden reconocimiento, no recuerdo libre. Miguel eligió la opción A (primer intento sin ayuda).
+- **Día de curva:** etapa 3 (prevista 2026-12-20, 2 días de atraso). 1/1 correcta por reconocimiento (opción múltiple). Avanza a etapa 4, próximo 2027-01-07.
+- **Orden 1, pregunta 5 (MCP como protocolo abierto estándar, no librería):** resultado correcto (opción múltiple / reconocimiento; respuesta libre pendiente) · ayuda ninguna · autocorreccion false.
+- **Transferencia:** no hubo.
+- **Pendiente:** evaluar P5 en respuesta libre para evocación pura.
