@@ -6,8 +6,8 @@ notify: {"value":3}
 recurringEventId: "(Every day) Posicionamiento FDE.md"
 title: "Posicionamiento FDE"
 timezone: "America/Buenos_Aires"
-startTime: "07:00"
-endTime: "08:30"
+startTime: "15:30"
+endTime: "17:30"
 date: "2026-12-24"
 endDate:
 ---
