@@ -11,7 +11,7 @@ endTime: "18:00"
 type: "recurring"
 startRecur: "2026-12-22"
 isTask: false
-skipDates: ["2026-12-23"]
+skipDates: ["2026-12-23", "2026-12-25"]
 fcrDaily: true
 timezone: "America/Buenos_Aires"
 ---

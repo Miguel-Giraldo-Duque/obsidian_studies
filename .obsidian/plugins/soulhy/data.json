@@ -1,13 +1,13 @@
 {
   "level": 20,
-  "xp": 1686,
+  "xp": 1696,
   "hp": 300,
   "maxHp": 300,
-  "gold": 22252,
-  "totalGoldEarned": 7552,
-  "totalHabitsCompleted": 960,
+  "gold": 22257,
+  "totalGoldEarned": 7557,
+  "totalHabitsCompleted": 961,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Fri Dec 25 2026",
+  "lastPlayedDate": "Sat Dec 26 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
@@ -41,7 +41,7 @@
       "name": "Education",
       "score": 66,
       "level": 10,
-      "xp": 31,
+      "xp": 41,
       "icon": "📚",
       "color": "#f39c12"
     },
@@ -227,9 +227,9 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 0,
+      "streak": 1,
       "bestStreak": 7,
-      "lastCompletedDate": "Tue Dec 08 2026",
+      "lastCompletedDate": "Fri Dec 25 2026",
       "id": "habit_1785588794845_8_10weyf",
       "linkedBossIds": [],
       "bossDamage": 10
@@ -10019,6 +10019,24 @@
   },
   "activityLog": [
     {
+      "id": "1798239671118",
+      "timestamp": "2026-12-25T23:01:11.118Z",
+      "category": "habit_complete",
+      "description": "20min estudio",
+      "details": {
+        "xp": 10,
+        "gold": 5,
+        "streak": 0,
+        "linkedSkillIds": [
+          "skill_1782598763683_06ikkboio"
+        ],
+        "linkedBossIds": [],
+        "bossDamage": 10,
+        "vowXpMult": 1,
+        "vowDmgMult": 1
+      }
+    },
+    {
       "id": "1798020075012",
       "timestamp": "2026-12-23T10:01:15.012Z",
       "category": "habit_complete",
@@ -13144,7 +13162,7 @@
       ]
     }
   ],
-  "lastPenaltyCheck": "2026-12-18T14:02:24.130Z",
+  "lastPenaltyCheck": "2026-12-26T14:49:24.663Z",
   "penaltyEnabled": true,
   "bossFights": [
     {
@@ -15487,13 +15505,13 @@
         "name": "Learning",
         "category": "mind",
         "level": 5,
-        "xp": 158,
+        "xp": 168,
         "xpToNextLevel": 506,
         "description": "Hechizo de adquisición de conocimiento y avance intelectual.",
         "discoveredFrom": "habit-checklist",
         "discoveredDate": "2026-06-27T22:19:23.683Z",
-        "lastPracticed": "2026-12-09T02:07:30.604Z",
-        "totalPracticeCount": 97,
+        "lastPracticed": "2026-12-25T23:01:11.118Z",
+        "totalPracticeCount": 98,
         "kind": "spell",
         "spellSchool": "Aprendizaje",
         "effects": [
@@ -16604,6 +16622,10 @@
           "quest_ventas_d03"
         ],
         "2026-12-25": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-26": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]

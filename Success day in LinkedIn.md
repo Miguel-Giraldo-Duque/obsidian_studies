@@ -78,3 +78,21 @@ Cerrar con el CTA
 1. Tienes un 5 minuto en futuro donde podríamos discutir esta [valor porpuesta o soclitud que te comento]? gracias por tu tiempo
 
 
+### Re transformar el contenido que genero en LinkedIn 
+
+- X pubicar donde esta mi diela traget haciendo cmabios pequeños al mismo contenido reutlizando pero epxlciando en diferentes formatos.
+
+- NO enviar personas a otros lugares linkeidn penalzia, que los usuarios salgan de la UI , subir el contenido manual limite el alcanze
+
+- Tomar lo que geenro de yotube y otras plataformas en Linkedin.
+  
+  
+### Linkeidn premium añade un nivel de crebildiad mayor
+
+- Status
+
+- Escribir impecable el ingles, para el SEO y posición
+
+- Eviatar aprevaiabciones
+
+- Manten actualziado tu perfil, tus concomeintos, que estas haciendo , los proyectos y que imginas en el futuro
