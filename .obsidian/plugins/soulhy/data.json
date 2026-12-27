@@ -7,7 +7,7 @@
   "totalGoldEarned": 7568,
   "totalHabitsCompleted": 963,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Sat Dec 26 2026",
+  "lastPlayedDate": "Sun Dec 27 2026",
   "domains": [
     {
       "id": "psychologicalWellbeing",
@@ -124,8 +124,8 @@
         "skill_1782600801284_anttohfwh"
       ],
       "skillXp": 10,
-      "completed": true,
-      "streak": 0,
+      "completed": false,
+      "streak": 1,
       "bestStreak": 20,
       "lastCompletedDate": "Sat Dec 26 2026",
       "id": "habit_1785588794845_1_aitecv",
@@ -144,8 +144,8 @@
         "skill_1782596299032_o0ambkloe"
       ],
       "skillXp": 10,
-      "completed": true,
-      "streak": 0,
+      "completed": false,
+      "streak": 1,
       "bestStreak": 20,
       "lastCompletedDate": "Sat Dec 26 2026",
       "id": "habit_1785588794845_2_p1xxd7",
@@ -227,7 +227,7 @@
       ],
       "skillXp": 10,
       "completed": false,
-      "streak": 1,
+      "streak": 0,
       "bestStreak": 7,
       "lastCompletedDate": "Fri Dec 25 2026",
       "id": "habit_1785588794845_8_10weyf",
@@ -10011,7 +10011,7 @@
   },
   "aiQuestsGenerated": 0,
   "currentPhase": "dissonance",
-  "psychicEntropy": 90,
+  "psychicEntropy": 100,
   "lastWisdomDate": "Thu Oct 22 2026",
   "dailyWisdom": {
     "text": "When you are in the Dissonance phase, search for excitement and enthusiasm and pursue that without shame.",
@@ -16668,6 +16668,10 @@
           "quest_ventas_d03"
         ],
         "2026-12-26": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2026-12-27": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]
