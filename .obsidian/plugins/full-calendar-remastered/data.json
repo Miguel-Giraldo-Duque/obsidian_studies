@@ -75,7 +75,7 @@
       "email": "miguel@qnow.tech",
       "refreshToken": null,
       "accessToken": null,
-      "expiryDate": 1798380101071,
+      "expiryDate": 1798464788523,
       "grantedScopes": "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.events email"
     }
   ],
@@ -131,16 +131,16 @@
   },
   "milestones": {
     "counters": {
-      "created.total": 27,
-      "created.local": 27,
+      "created.total": 28,
+      "created.local": 28,
       "meta.firstActionAt": 1797501138631,
-      "meta.lastActionAt": 1798302921138,
+      "meta.lastActionAt": 1798396660479,
       "day.action.2026-12-17": 12,
       "day.created.2026-12-17": 1,
       "meta.earlyBirdOps": 12,
       "tz.America/Buenos_Aires": 1,
-      "updated.total": 126,
-      "updated.local": 125,
+      "updated.total": 133,
+      "updated.local": 132,
       "day.action.2026-12-18": 29,
       "day.created.2026-12-18": 4,
       "deleted.total": 1,
@@ -157,7 +157,9 @@
       "day.action.2026-12-25": 15,
       "day.created.2026-12-25": 1,
       "day.action.2026-12-26": 6,
-      "meta.weekendWarriorOps": 6
+      "meta.weekendWarriorOps": 14,
+      "day.action.2026-12-27": 8,
+      "day.created.2026-12-27": 1
     },
     "unlockedAt": {
       "nightOwl": 1797906572753
