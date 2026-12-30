@@ -1,0 +1,9 @@
+{
+  "id": "studies-win",
+  "name": "Studies_WIN",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Engineering Dashboard de estudio FDE: Roadmap de Quests, exámenes deterministas, curva del olvido y talleres Python embebidos con pytest.",
+  "author": "Miguel Giraldo Duke",
+  "isDesktopOnly": true
+}
