@@ -1,0 +1,162 @@
+{
+  "skillId": "fundamentos/transformer",
+  "questions": [
+    {
+      "id": "tf-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Estás implementando un mini decoder tipo Transformer en Python para entender la atención. Con `d_k = 128`, al calcular `softmax(QK^T) V` sin dividir por `sqrt(d_k)`, ¿qué observás y por qué?",
+      "options": [
+        "La complejidad temporal pasa de O(n^2) a O(n^3) por el producto matricial extra.",
+        "Los productos escalares crecen en varianza proporcional a `d_k`, empujando al `softmax` a regiones de saturación donde casi todo el peso cae en un solo token y los gradientes quedan casi nulos.",
+        "La máscara causal deja de aplicarse y el token empieza a atender posiciones futuras.",
+        "La matriz `V` deja de ser invertible y el KV-cache no puede reutilizarse en inferencia."
+      ],
+      "correctIndex": 1,
+      "explanation": "Si los componentes de q y k tienen media 0 y varianza 1, su producto escalar tiene varianza d_k. Sin el factor 1/sqrt(d_k), los logits extremos saturan el softmax y el gradiente desaparece. El escalado no cambia la complejidad ni la máscara causal. Referencia: Attention Is All You Need (arXiv:1706.03762).",
+      "source": "Vaswani et al. — Attention Is All You Need",
+      "sources": [
+        {
+          "title": "Attention Is All You Need (arXiv:1706.03762)",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "claim": "Escalar por 1/sqrt(d_k) evita que los productos escalares grandes empujen la función softmax a regiones con gradientes extremadamente pequeños."
+        }
+      ]
+    },
+    {
+      "id": "tf-q4",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tu servicio de inferencia usa KV-cache. Al generar el token `t` en la fase de decode, ¿qué se calcula exactamente para la atención causal?",
+      "options": [
+        "Se recomputan Q, K y V para los `t` tokens completos desde cero en cada paso.",
+        "Se calculan Q_t, K_t y V_t solo del token nuevo, se anexan K_t y V_t al caché, y se atiende Q_t contra todas las K/V acumuladas.",
+        "Solo se calcula Q_t y se descartan los tokens anteriores que no sean del system prompt.",
+        "Se congela Q y se actualizan únicamente los pesos del FFN con gradiente descendente."
+      ],
+      "correctIndex": 1,
+      "explanation": "El KV-cache evita recomputar las proyecciones K y V de los tokens pasados: cada paso de decode proyecta únicamente el token nuevo, anexa su K/V y lee las anteriores desde memoria. Por eso el costo por token crece con el contexto leído, no con recomputar todo el prefijo. Referencia: NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+      "sources": [
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "El KV-cache almacena keys y values de tokens previos para evitar recomputarlos en cada paso autorregresivo de decodificación."
+        }
+      ]
+    },
+    {
+      "id": "tf-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tenés que servir un modelo con contexto largo y muchas conversaciones concurrentes. ¿Cuál es el trade-off de usar Grouped-Query Attention (GQA) en lugar de Multi-Head Attention (MHA) estándar?",
+      "options": [
+        "GQA elimina la necesidad de positional encodings como RoPE, a costa de perder la máscara causal.",
+        "Varias cabezas de Query comparten menos cabezas de Key/Value: baja el tamaño del KV-cache y el tráfico de memoria en decode, con una pérdida de calidad pequeña frente a MHA.",
+        "GQA vuelve la atención lineal O(n) respecto a la longitud del contexto, pero empeora mucho la calidad.",
+        "GQA reduce el cómputo del bloque FFN, pero duplica el KV-cache frente a MHA."
+      ],
+      "correctIndex": 1,
+      "explanation": "GQA interpola entre MHA y Multi-Query Attention: agrupa cabezas de query para compartir K/V, logrando calidad cercana a MHA con un KV-cache mucho menor y velocidad cercana a MQA. No cambia la complejidad cuadrática de la atención ni reemplaza RoPE. Referencia: GQA (arXiv:2305.13245).",
+      "source": "Ainslie et al. — GQA (arXiv:2305.13245)",
+      "sources": [
+        {
+          "title": "GQA: Training Generalized Multi-Query Transformer Models (arXiv:2305.13245)",
+          "url": "https://arxiv.org/abs/2305.13245",
+          "claim": "GQA interpola entre MHA y MQA compartiendo proyecciones K/V entre grupos de cabezas Q, logrando calidad cercana a MHA con velocidad similar a MQA."
+        }
+      ]
+    },
+    {
+      "id": "tf-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Un cliente quiere extender la ventana de contexto de un modelo más allá de la longitud vista en entrenamiento. ¿Qué ventaja tiene Rotary Position Embedding (RoPE) frente a sumar positional encodings absolutos al embedding inicial, y cuál es su límite?",
+      "options": [
+        "RoPE codifica la posición relativa rotando Q y K, así que el producto escalar depende de la distancia (m − n); igual, extrapolar muy lejos de lo entrenado degrada la calidad y suele requerir técnicas de escalado de posiciones.",
+        "RoPE guarda las posiciones en disco fuera de la VRAM, por lo que el contexto puede crecer sin límite ni pérdida.",
+        "RoPE reemplaza RMSNorm/LayerNorm, lo que hace irrelevante la longitud de contexto.",
+        "RoPE elimina la dependencia de la posición, así que el orden de los tokens deja de importar."
+      ],
+      "correctIndex": 0,
+      "explanation": "RoPE aplica rotaciones dependientes de la posición sobre Q y K para que el producto interno capture la posición relativa y decaiga con la distancia. Esa propiedad ayuda, pero no garantiza calidad arbitraria fuera de la longitud entrenada: extender contexto requiere cuidado y evaluación. Referencia: RoFormer (arXiv:2104.09864).",
+      "source": "Su et al. — RoFormer (arXiv:2104.09864)",
+      "sources": [
+        {
+          "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (arXiv:2104.09864)",
+          "url": "https://arxiv.org/abs/2104.09864",
+          "claim": "RoPE incorpora posición relativa explícita en self-attention mediante matrices de rotación aplicadas a queries y keys."
+        }
+      ]
+    },
+    {
+      "id": "tf-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un cliente enterprise te pide 'un modelo open-source' para correrlo en su infraestructura. Al comparar un modelo open-weights con una API cerrada, ¿qué aclaración de criterio FDE es la más importante?",
+      "options": [
+        "Un modelo open-weights siempre sale más barato que cualquier API, incluso con tráfico casi nulo.",
+        "Open-weights publica los parámetros entrenados para inferencia o fine-tuning bajo su licencia, pero no necesariamente el dataset ni el código de preentrenamiento, y traslada al cliente el costo de hosting, GPUs y operación.",
+        "Los modelos open-weights no soportan tool calling ni salidas estructuradas en JSON.",
+        "Las APIs cerradas nunca permiten prompt caching ni fine-tuning."
+      ],
+      "correctIndex": 1,
+      "explanation": "Publicar pesos permite despliegue privado y control del runtime, pero exige revisar licencia comercial, entender qué no se publicó y comparar el TCO de GPUs dedicadas contra el pago por token según volumen. Referencia: Hugging Face — Quantization Overview.",
+      "source": "Hugging Face — Transformers & Model Optimization",
+      "sources": [
+        {
+          "title": "Hugging Face — Quantization & Deployment Overview",
+          "url": "https://huggingface.co/docs/transformers/quantization/overview",
+          "claim": "Los modelos con pesos descargables permiten inferencia local o privada con optimizaciones de memoria, pero requieren gestionar hardware y runtime."
+        }
+      ]
+    },
+    {
+      "id": "tf-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, un modelo grande cumple la calidad pero es demasiado caro y lento. Evaluás destilarlo a un modelo estudiante más chico. ¿Por qué entrenar al estudiante con 'soft targets' (probabilidades suavizadas con temperatura T > 1 del maestro) aporta más señal que usar solo etiquetas hard (one-hot)?",
+      "options": [
+        "Porque las probabilidades pequeñas de las clases incorrectas revelan la estructura de similitud que aprendió el maestro entre conceptos.",
+        "Porque la temperatura T > 1 reduce a la mitad la cantidad de capas del maestro durante la inferencia.",
+        "Porque los soft targets eliminan la función de pérdida y el estudiante aprende sin optimización.",
+        "Porque permite entrenar al estudiante sin datos de entrada, usando solo ruido."
+      ],
+      "correctIndex": 0,
+      "explanation": "Las probabilidades relativas entre clases no ganadoras contienen información de generalización que las etiquetas one-hot descartan. Así el estudiante imita el comportamiento del maestro y no solo la clase correcta, lo que permite bajar latencia y costo manteniendo calidad. Referencia: Distilling the Knowledge in a Neural Network (arXiv:1503.02531).",
+      "source": "Hinton et al. — Distilling the Knowledge in a Neural Network",
+      "sources": [
+        {
+          "title": "Distilling the Knowledge in a Neural Network (arXiv:1503.02531)",
+          "url": "https://arxiv.org/abs/1503.02531",
+          "claim": "Las distribuciones suaves producidas con temperatura elevada transfieren la estructura de similitud aprendida por el maestro al modelo estudiante."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "tf-w1",
+      "title": "Implementar Scaled Dot-Product Attention causal y verificar el efecto del escalado",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "causal_attention(Q, K, V, scale=True)",
+      "objective": "Implementá Scaled Dot-Product Attention con máscara causal en Python puro (sin NumPy) y comprobá matemáticamente que el token `i` nunca atiende a tokens futuros `j > i`.",
+      "requirements": [
+        "Recibí `Q`, `K`, `V` como listas de vectores `list[list[float]]` de forma `(seq_len, d_k)`.",
+        "Calculá el score `dot(Q[i], K[j])`. Si `scale=True`, dividí por `math.sqrt(d_k)`.",
+        "Aplicá máscara causal: para todo `j > i`, asigná `-math.inf` antes del `softmax` (estabilidad numérica restando `max_score` de la fila).",
+        "Retorná `(output, weights)` donde `output` es `(seq_len, d_v)` y `weights` es la matriz `(seq_len, seq_len)` de pesos de atención post-softmax.",
+        "Cada fila de `weights` debe sumar ~1.0 y tener `0.0` exacto en toda posición `j > i`."
+      ],
+      "example": {
+        "input": "Q = [[1.0, 0.0], [0.0, 1.0]]\nK = [[1.0, 0.0], [0.0, 1.0]]\nV = [[10.0], [20.0]]",
+        "output": "weights[0] == [1.0, 0.0]  # token 0 no ve al token 1\noutput[0] == [10.0]"
+      },
+      "description": "Implementá causal_attention(Q, K, V, scale=True) con máscara causal y softmax numéricamente estable, retornando (output, weights).",
+      "starterCode": "import math\n\ndef causal_attention(Q, K, V, scale=True):\n    \"\"\"\n    Calcula Scaled Dot-Product Attention con máscara causal.\n    Q, K: list[list[float]] de tamaño (seq_len, d_k)\n    V:    list[list[float]] de tamaño (seq_len, d_v)\n    Retorna: (output, weights)\n    \"\"\"\n    # TODO: implementar scores, máscara causal (j > i -> -inf), softmax estable y suma ponderada de V\n    raise NotImplementedError(\"Completá causal_attention\")\n",
+      "referenceSolution": "import math\n\ndef causal_attention(Q, K, V, scale=True):\n    seq_len = len(Q)\n    d_k = len(Q[0])\n    d_v = len(V[0])\n    divisor = math.sqrt(d_k) if scale else 1.0\n\n    weights = []\n    output = []\n    for i in range(seq_len):\n        scores = []\n        for j in range(seq_len):\n            if j > i:\n                scores.append(-math.inf)\n            else:\n                dot = sum(Q[i][k] * K[j][k] for k in range(d_k))\n                scores.append(dot / divisor)\n        max_s = max(s for s in scores if s != -math.inf)\n        exps = [0.0 if s == -math.inf else math.exp(s - max_s) for s in scores]\n        total = sum(exps)\n        row_w = [e / total for e in exps]\n        weights.append(row_w)\n\n        out_vec = [0.0] * d_v\n        for j in range(seq_len):\n            w = row_w[j]\n            if w != 0.0:\n                for d in range(d_v):\n                    out_vec[d] += w * V[j][d]\n        output.append(out_vec)\n\n    return output, weights\n",
+      "testCode": "import math\nimport pytest\nfrom solution import causal_attention\n\n\ndef test_mascara_causal_bloquea_tokens_futuros():\n    Q = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]\n    K = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]\n    V = [[10.0], [20.0], [30.0]]\n    out, w = causal_attention(Q, K, V, scale=True)\n    assert w[0] == [1.0, 0.0, 0.0]\n    assert w[1][2] == 0.0\n    assert math.isclose(out[0][0], 10.0, rel_tol=1e-6)\n    for row in w:\n        assert math.isclose(sum(row), 1.0, rel_tol=1e-6)\n\n\ndef test_escalado_evita_saturacion_en_d_k_grande():\n    d_k = 64\n    Q = [[1.0] * d_k, [1.0] * d_k]\n    K = [[0.5] * d_k, [1.0] * d_k]\n    V = [[0.0], [1.0]]\n    _, w_scaled = causal_attention(Q, K, V, scale=True)\n    _, w_unscaled = causal_attention(Q, K, V, scale=False)\n    assert w_unscaled[1][1] > 0.999999\n    assert 0.95 < w_scaled[1][1] < 0.99\n\n\ndef test_dimension_dv_distinta_de_dk():\n    Q = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]\n    K = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]\n    V = [[1.0, 2.0], [3.0, 4.0]]\n    out, _ = causal_attention(Q, K, V)\n    assert len(out) == 2 and len(out[0]) == 2\n    assert math.isclose(out[0][0], 1.0) and math.isclose(out[0][1], 2.0)\n"
+    }
+  ]
+}

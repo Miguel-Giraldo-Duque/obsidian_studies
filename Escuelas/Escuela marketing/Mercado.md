@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-12-27
 fecha_cornell: ""
 fuente: ""
+skill_id: marketing/mercado
 ---
 # Sesión estudio — Untitled
 

@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-11-26
 fecha_cornell: 2026-12-08
 fuente: ""
+skill_id: infra/hardware-vram
 ---
 # Sesión estudio — Sin título
 

@@ -1,0 +1,395 @@
+{
+  "version": 2,
+  "schools": [
+    {
+      "id": "fde",
+      "name": "Dominios FDE",
+      "folder": "Escuelas/Escuela de AI",
+      "defaultExpanded": true,
+      "domains": [
+        {
+          "id": "fundamentos",
+          "name": "Fundamentos LLM"
+        },
+        {
+          "id": "rag",
+          "name": "RAG"
+        },
+        {
+          "id": "agentes",
+          "name": "Agentes & Harness"
+        },
+        {
+          "id": "infra",
+          "name": "Infra & Quantization"
+        },
+        {
+          "id": "produccion",
+          "name": "Arquitectura, Costos & Evals"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Dominios Marketing",
+      "folder": "Escuelas/Escuela marketing",
+      "defaultExpanded": false,
+      "domains": [
+        {
+          "id": "marketing-mercado",
+          "name": "Mercado y oferta"
+        },
+        {
+          "id": "marketing-canales",
+          "name": "Canales & Integraciones (Meta)"
+        }
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "fundamentos",
+      "name": "Fundamentos LLM",
+      "schoolId": "fde"
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "schoolId": "fde"
+    },
+    {
+      "id": "agentes",
+      "name": "Agentes & Harness",
+      "schoolId": "fde"
+    },
+    {
+      "id": "infra",
+      "name": "Infra & Quantization",
+      "schoolId": "fde"
+    },
+    {
+      "id": "produccion",
+      "name": "Arquitectura, Costos & Evals",
+      "schoolId": "fde"
+    },
+    {
+      "id": "marketing-mercado",
+      "name": "Mercado y oferta",
+      "schoolId": "marketing"
+    },
+    {
+      "id": "marketing-canales",
+      "name": "Canales & Integraciones (Meta)",
+      "schoolId": "marketing"
+    }
+  ],
+  "skills": [
+    {
+      "id": "fundamentos/transformer",
+      "domainId": "fundamentos",
+      "schoolId": "fde",
+      "name": "Transformer & LLMs",
+      "description": "Self-attention, GQA, RoPE, KV-cache, tipos de LLMs (open-weights vs API) y distillation.",
+      "aliases": [
+        "transformer",
+        "attention",
+        "self-attention",
+        "llms",
+        "tipos de llm",
+        "tipos de lmm"
+      ],
+      "keywords": [
+        "self-attention",
+        "multi-head",
+        "kv cache",
+        "kv-cache",
+        "positional encoding",
+        "rope",
+        "softmax",
+        "gqa",
+        "open weights",
+        "pesos abiertos",
+        "llm"
+      ]
+    },
+    {
+      "id": "rag/retrieval",
+      "domainId": "rag",
+      "schoolId": "fde",
+      "name": "Retrieval & RAG",
+      "description": "Chunking, búsqueda híbrida (BM25 + densa), RRF, Contextual Retrieval y reranking.",
+      "aliases": [
+        "retrieval",
+        "rag",
+        "chunking",
+        "reranking"
+      ],
+      "keywords": [
+        "bm25",
+        "hybrid search",
+        "reranker",
+        "chunking",
+        "reciprocal rank fusion",
+        "rrf",
+        "rag",
+        "contextual retrieval"
+      ]
+    },
+    {
+      "id": "rag/embeddings",
+      "domainId": "rag",
+      "schoolId": "fde",
+      "name": "Embeddings",
+      "description": "Representaciones vectoriales, similitud coseno, HNSW/IVF y Matryoshka embeddings (en pausa).",
+      "aliases": [
+        "embeddings",
+        "vectores"
+      ],
+      "keywords": [
+        "cosine similarity",
+        "hnsw",
+        "ivf",
+        "vector database",
+        "dot product",
+        "embedding",
+        "matryoshka"
+      ]
+    },
+    {
+      "id": "agentes/harness",
+      "domainId": "agentes",
+      "schoolId": "fde",
+      "name": "Harness & Agentes de Código",
+      "description": "Bucle de agente, ejecución segura de herramientas, límites de pasos, sandboxing y agentes de código.",
+      "aliases": [
+        "harness",
+        "agent harness",
+        "agent loop",
+        "agentes de codigo",
+        "agentes"
+      ],
+      "keywords": [
+        "agent loop",
+        "tool loop",
+        "guardrails",
+        "sandboxing",
+        "max steps",
+        "compactacion",
+        "harness",
+        "claude code",
+        "agentes de codigo"
+      ]
+    },
+    {
+      "id": "agentes/react",
+      "domainId": "agentes",
+      "schoolId": "fde",
+      "name": "ReAct, Tools & MCP",
+      "description": "Patrón Reason + Act, tool calling, LangGraph StateGraph y Model Context Protocol (MCP).",
+      "aliases": [
+        "react",
+        "reason and act",
+        "think act observe",
+        "tools",
+        "mcp"
+      ],
+      "keywords": [
+        "react",
+        "thought action observation",
+        "tool calling",
+        "function calling",
+        "mcp",
+        "model context protocol",
+        "langgraph",
+        "stategraph",
+        "json-rpc"
+      ]
+    },
+    {
+      "id": "agentes/contexto",
+      "domainId": "agentes",
+      "schoolId": "fde",
+      "name": "Context Engineering",
+      "description": "Gestión de ventana de contexto, compactación, prompt caching, lost-in-the-middle y presupuesto de tokens.",
+      "aliases": [
+        "contexto",
+        "context engineering",
+        "context window"
+      ],
+      "keywords": [
+        "context window",
+        "ventana de contexto",
+        "lost in the middle",
+        "prompt caching",
+        "compaction",
+        "compactación",
+        "system prompt",
+        "contexto"
+      ]
+    },
+    {
+      "id": "infra/quantization",
+      "domainId": "infra",
+      "schoolId": "fde",
+      "name": "Quantization & Distillation",
+      "description": "FP16/BF16/INT8/INT4, AWQ, GPTQ, QLoRA (NF4), GGUF y knowledge distillation maestro-estudiante.",
+      "aliases": [
+        "quantization",
+        "cuantizacion",
+        "distillation",
+        "destilacion"
+      ],
+      "keywords": [
+        "fp16",
+        "bf16",
+        "int8",
+        "int4",
+        "nf4",
+        "awq",
+        "gptq",
+        "qlora",
+        "gguf",
+        "quantization",
+        "cuantizacion",
+        "distillation",
+        "maestro estudiante",
+        "perplexity"
+      ]
+    },
+    {
+      "id": "infra/hardware-vram",
+      "domainId": "infra",
+      "schoolId": "fde",
+      "name": "Hardware, VRAM & LLMs Locales",
+      "description": "Cálculo de VRAM (pesos + KV-cache), memory-bandwidth bound en decode, prefill vs decode y despliegue local (Ollama/vLLM).",
+      "aliases": [
+        "hardware",
+        "vram",
+        "llms locales",
+        "gpu"
+      ],
+      "keywords": [
+        "vram",
+        "memory bandwidth",
+        "ancho de banda",
+        "prefill",
+        "decode",
+        "ollama",
+        "vllm",
+        "pagedattention",
+        "gpu",
+        "llms locales"
+      ]
+    },
+    {
+      "id": "produccion/arquitectura-fde",
+      "domainId": "produccion",
+      "schoolId": "fde",
+      "name": "Arquitectura FDE, TOGAF & Costos",
+      "description": "TOGAF ADM, errores de arquitectura AI, roles (AI Engineer / Architect / FDE) y economía unitaria / costo por acción.",
+      "aliases": [
+        "togaf",
+        "togaff",
+        "arquitectura",
+        "errores de arquitectura",
+        "roles en la ai",
+        "costo por accion",
+        "calculando precios"
+      ],
+      "keywords": [
+        "togaf",
+        "adm",
+        "arquitectura",
+        "errores de arquitectura",
+        "forward deployed",
+        "fde",
+        "costo por accion",
+        "cost per action",
+        "unit economics",
+        "pricing"
+      ]
+    },
+    {
+      "id": "produccion/observabilidad-evals",
+      "domainId": "produccion",
+      "schoolId": "fde",
+      "name": "Observabilidad & Evals (Langfuse)",
+      "description": "Trazas, spans y generations en Langfuse, datasets, LLM-as-a-Judge y evaluación multi-turno de agentes.",
+      "aliases": [
+        "langfuse",
+        "observabilidad",
+        "evals",
+        "tracing"
+      ],
+      "keywords": [
+        "langfuse",
+        "trace",
+        "span",
+        "generation",
+        "llm-as-a-judge",
+        "evals",
+        "dataset",
+        "observability",
+        "pass@k"
+      ]
+    },
+    {
+      "id": "marketing/mercado",
+      "domainId": "marketing-mercado",
+      "schoolId": "marketing",
+      "name": "Mercado & Propuesta de Valor",
+      "description": "ICP, posicionamiento, TAM/SAM/SOM, oferta irresistible y validación de demanda real.",
+      "aliases": [
+        "mercado",
+        "posicionamiento",
+        "oferta",
+        "icp"
+      ],
+      "keywords": [
+        "mercado",
+        "audiencia",
+        "icp",
+        "propuesta de valor",
+        "posicionamiento",
+        "tam",
+        "sam",
+        "som",
+        "demanda",
+        "oferta"
+      ]
+    },
+    {
+      "id": "marketing/meta-whatsapp",
+      "domainId": "marketing-canales",
+      "schoolId": "marketing",
+      "name": "Meta & WhatsApp Cloud API",
+      "description": "Meta Business Portfolio, Apps, Accounts, Onboarding, WhatsApp Cloud API y Webhooks (verificación, HMAC-SHA256 e idempotencia).",
+      "aliases": [
+        "meta",
+        "whatsapp",
+        "whatsapp platform",
+        "onboarding",
+        "webhook",
+        "weebhook",
+        "webhooks meta",
+        "apps",
+        "accounts"
+      ],
+      "keywords": [
+        "meta",
+        "whatsapp",
+        "waba",
+        "webhook",
+        "weebhook",
+        "onboarding",
+        "business portfolio",
+        "meta business",
+        "cloud api",
+        "hub.verify_token",
+        "x-hub-signature-256",
+        "wamid",
+        "whatsapp manager"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "skillId": "rag/embeddings",
+  "questions": [
+    {
+      "id": "emb-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Vas a indexar embeddings en una base vectorial y los normalizás a norma L2 = 1 antes de guardarlos. ¿Qué relación podés aprovechar entre similitud coseno, producto punto y distancia euclidiana?",
+      "options": [
+        "Similitud coseno y producto punto se vuelven idénticos, y ordenar por mayor producto punto equivale a ordenar por menor distancia euclidiana.",
+        "La similitud coseno pasa a valer siempre 1.0 para cualquier par de documentos.",
+        "El producto punto se vuelve más lento que la distancia euclidiana porque requiere raíz cuadrada.",
+        "No hay relación: las tres métricas siempre producen rankings incompatibles."
+      ],
+      "correctIndex": 0,
+      "explanation": "Con ||a|| = ||b|| = 1, cos(a,b) = a·b y ||a − b||^2 = 2 − 2(a·b), así que las tres métricas inducen el mismo orden y el índice puede usar producto punto. Hay que configurar la métrica del índice de forma consistente con esa normalización. Referencia: HNSW (arXiv:1603.09320).",
+      "source": "Malkov & Yashunin — HNSW (arXiv:1603.09320)",
+      "sources": [
+        {
+          "title": "Efficient and robust approximate nearest neighbor search using HNSW graphs (arXiv:1603.09320)",
+          "url": "https://arxiv.org/abs/1603.09320",
+          "claim": "Los índices ANN como HNSW operan sobre métricas de distancia/similitud vectorial buscando eficiencia logarítmica en alta dimensión."
+        }
+      ]
+    },
+    {
+      "id": "emb-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "En producción, tu índice HNSW tiene buen recall pero la latencia por consulta sube cuando aumentás `efSearch`. ¿Qué controla ese parámetro y cuál es el trade-off?",
+      "options": [
+        "La dimensión máxima del vector de entrada; subirlo permite embeddings más grandes.",
+        "El tamaño de la lista dinámica de candidatos explorados en el grafo: mayor `efSearch` sube el recall a costa de más latencia, y se puede ajustar por consulta sin reconstruir el índice.",
+        "La cantidad de réplicas del índice; subirlo mejora disponibilidad pero no el recall.",
+        "El tokenizer usado antes de generar el embedding."
+      ],
+      "correctIndex": 1,
+      "explanation": "HNSW permite balancear recall y latencia en tiempo de consulta con `efSearch`, mientras `M` y `efConstruction` se fijan al construir el índice. Conviene elegir `efSearch` midiendo recall@k y p95 de latencia sobre consultas reales. Referencia: HNSW (arXiv:1603.09320).",
+      "source": "Malkov & Yashunin — HNSW (arXiv:1603.09320)",
+      "sources": [
+        {
+          "title": "Efficient and robust approximate nearest neighbor search using HNSW graphs (arXiv:1603.09320)",
+          "url": "https://arxiv.org/abs/1603.09320",
+          "claim": "HNSW usa grafos jerárquicos navegables donde el parámetro ef controla el tamaño de la lista dinámica de candidatos y el balance recall/latencia."
+        }
+      ]
+    },
+    {
+      "id": "emb-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tu índice de embeddings de 1536 dimensiones crece en almacenamiento y latencia. Evaluás truncar a 256 dimensiones con embeddings entrenados al estilo Matryoshka. ¿Cuál es el trade-off frente a mantener la dimensión completa?",
+      "options": [
+        "Podés truncar y renormalizar sin reentrenar, reduciendo almacenamiento y latencia con pérdida de calidad generalmente pequeña; hay que medir esa pérdida en tu corpus antes de decidir.",
+        "Truncar permite mezclar embeddings de dos modelos distintos en el mismo índice.",
+        "Truncar elimina la necesidad de chunking en documentos largos.",
+        "Truncar siempre mejora la calidad porque elimina ruido de las dimensiones finales."
+      ],
+      "correctIndex": 0,
+      "explanation": "Matryoshka Representation Learning entrena el vector para que los prefijos de menor dimensión concentren la información más importante. Eso habilita índices más livianos o búsqueda en dos etapas, pero la pérdida depende del corpus y debe validarse con recall. Referencia: Matryoshka Representation Learning (arXiv:2205.13147).",
+      "source": "Kusupati et al. — Matryoshka Representation Learning",
+      "sources": [
+        {
+          "title": "Matryoshka Representation Learning (arXiv:2205.13147)",
+          "url": "https://arxiv.org/abs/2205.13147",
+          "claim": "MRL codifica información en múltiples granularidades dentro del mismo vector, permitiendo truncar dimensiones según presupuesto de cómputo y memoria."
+        }
+      ]
+    },
+    {
+      "id": "emb-q4",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Después de un deploy, las búsquedas vectoriales devuelven resultados irrelevantes aunque la latencia es normal. Descubrís que se cambió el modelo de embeddings de las consultas sin re-indexar los documentos. ¿Qué pasó y qué rediseñás?",
+      "options": [
+        "Solo cambió la latencia; los resultados siguen siendo válidos.",
+        "Cada modelo define su propio espacio vectorial: comparar vectores de modelos distintos no tiene sentido semántico. Hay que versionar el índice junto al modelo, re-indexar y hacer el cambio con un índice paralelo antes de cortar tráfico.",
+        "El índice HNSW realinea ambos espacios en la primera consulta.",
+        "Solo falla si cambia la cantidad de dimensiones; si coincide, funciona igual."
+      ],
+      "correctIndex": 1,
+      "explanation": "Incluso con la misma dimensión, los espacios de modelos distintos no están alineados. Versionar modelo e índice juntos y migrar con doble índice evita una degradación silenciosa difícil de detectar solo mirando latencia. Referencia: Contextual Retrieval.",
+      "source": "Anthropic — Contextual Retrieval",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "claim": "El desempeño de búsqueda densa depende de codificar consultas y chunks con el mismo espacio de representación consistente."
+        }
+      ]
+    },
+    {
+      "id": "emb-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Tu retrieval empeora porque las consultas se embeben igual que los pasajes, aunque el modelo fue entrenado con roles distintos para `query` y `document`. ¿Qué criterio aplicás?",
+      "options": [
+        "Usar el modo o prefijo de `query` para consultas y el de `document` para pasajes, porque las consultas suelen ser cortas e interrogativas y los pasajes largos y declarativos; mezclar roles desalinea el espacio.",
+        "Guardar las queries en INT8 y los documentos en FP32 para compensar la diferencia.",
+        "Agregar una cabecera HTTP distinta por tipo de vector.",
+        "Ignorarlo: el prefijo solo cambia el nombre del modelo, no el vector."
+      ],
+      "correctIndex": 0,
+      "explanation": "En retrieval asimétrico una pregunta y su respuesta no son paráfrasis; los modelos entrenados con roles o prefijos de tarea mapean preguntas cerca de sus respuestas. Usar el rol incorrecto degrada el recall de forma silenciosa. Referencia: Matryoshka Representation Learning (arXiv:2205.13147).",
+      "source": "Matryoshka Representation Learning (arXiv:2205.13147)",
+      "sources": [
+        {
+          "title": "Matryoshka Representation Learning (arXiv:2205.13147)",
+          "url": "https://arxiv.org/abs/2205.13147",
+          "claim": "Las representaciones densas entrenadas para tareas de retrieval optimizan la alineación entre consultas y documentos en el espacio vectorial."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "emb-w1",
+      "title": "Evaluador de truncamiento Matryoshka (MRL) con renormalización L2",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "matryoshka_top_k(query_vec, doc_vecs, dim, top_k=2)",
+      "objective": "Implementá búsqueda vectorial truncando embeddings a `dim` dimensiones con renormalización L2 (patrón Matryoshka) y devolvé los `top_k` IDs más similares.",
+      "requirements": [
+        "Truncá `query_vec` y cada vector de `doc_vecs` (`dict[str, list[float]]`) a los primeros `dim` elementos.",
+        "Si `dim <= 0` o supera la longitud de `query_vec`, lanzá `ValueError`.",
+        "Renormalizá cada vector truncado por su norma L2 (si la norma es 0, similitud `0.0`).",
+        "Calculá el producto punto entre los vectores normalizados y retorná los `top_k` IDs ordenados de mayor a menor similitud (desempate alfabético por ID)."
+      ],
+      "example": {
+        "input": "matryoshka_top_k([0.9, 0.1, 0.5, 0.5], {'a': [0.8, 0.2, 0.0, 0.0], 'b': [0.1, 0.9, 0.5, 0.5]}, dim=2, top_k=1)",
+        "output": "['a']"
+      },
+      "description": "Implementá matryoshka_top_k(query_vec, doc_vecs, dim, top_k=2) truncando a dim dimensiones, renormalizando L2 y retornando los top_k IDs.",
+      "starterCode": "import math\n\ndef matryoshka_top_k(query_vec, doc_vecs, dim, top_k=2):\n    \"\"\"\n    Trunca embeddings a las primeras dim dimensiones, renormaliza L2 y retorna los top_k IDs.\n    \"\"\"\n    # TODO: validar dim, truncar, normalizar L2, ordenar por similitud descendente\n    raise NotImplementedError(\"Completá matryoshka_top_k\")\n",
+      "referenceSolution": "import math\n\ndef _norm(v):\n    n = math.sqrt(sum(x * x for x in v))\n    if n == 0.0:\n        return [0.0] * len(v)\n    return [x / n for x in v]\n\ndef matryoshka_top_k(query_vec, doc_vecs, dim, top_k=2):\n    if dim <= 0 or dim > len(query_vec):\n        raise ValueError(\"dim fuera de rango\")\n    qn = _norm(query_vec[:dim])\n    scored = []\n    for doc_id, vec in doc_vecs.items():\n        dn = _norm(vec[:dim])\n        sim = sum(a * b for a, b in zip(qn, dn))\n        scored.append((sim, doc_id))\n    scored.sort(key=lambda x: (-x[0], x[1]))\n    return [doc_id for _, doc_id in scored[:top_k]]\n",
+      "testCode": "import pytest\nfrom solution import matryoshka_top_k\n\n\ndef test_truncamiento_y_renormalizacion_ordenan_bien():\n    q = [0.9, 0.1, 0.0, 0.8]\n    docs = {\n        \"a\": [0.85, 0.15, 0.0, 0.0],\n        \"b\": [0.1, 0.9, 0.0, 0.9],\n        \"c\": [0.95, 0.05, 0.0, 0.0],\n    }\n    assert matryoshka_top_k(q, docs, dim=2, top_k=2) == [\"c\", \"a\"]\n\n\ndef test_dim_invalida_lanza_value_error():\n    with pytest.raises(ValueError):\n        matryoshka_top_k([1.0, 0.0], {\"a\": [1.0, 0.0]}, dim=0)\n    with pytest.raises(ValueError):\n        matryoshka_top_k([1.0, 0.0], {\"a\": [1.0, 0.0]}, dim=5)\n"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "skillId": "infra/hardware-vram",
+  "questions": [
+    {
+      "id": "hw-q3",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Un modelo de 8B en INT4 ocupa ~4.5 GB de pesos y tu GPU tiene 8 GB. Al subir el contexto y el batch, el proceso muere por falta de memoria. ¿Qué estabas dejando afuera del cálculo?",
+      "options": [
+        "El KV-cache, que crece linealmente con batch × longitud de secuencia × capas × cabezas KV × dimensión, además de activaciones y overhead del runtime.",
+        "El tokenizer, que ocupa 4 GB fijos en VRAM.",
+        "Los pesos en INT4, que se duplican automáticamente al pasar cierto contexto.",
+        "La memoria reservada por el monitor, que siempre es el 90%."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dimensionar solo los pesos es un error común. El KV-cache y las activaciones pueden superar a los pesos con contexto largo y batch alto, así que el presupuesto de VRAM debe incluirlos. Referencia: NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+      "sources": [
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "El consumo de memoria en inferencia incluye pesos, activaciones y un KV-cache que escala linealmente con batch size y longitud de secuencia."
+        }
+      ]
+    },
+    {
+      "id": "hw-q5",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Corrés un modelo local y ves que genera muy pocos tokens por segundo. El runtime informa que algunas capas quedaron fuera de la VRAM, en la RAM del sistema. ¿Qué está pasando?",
+      "options": [
+        "Nada relevante: la RAM tiene un ancho de banda similar al de la VRAM.",
+        "La generación cae fuerte porque esos pesos viajan por un bus y una memoria con mucho menos ancho de banda que la VRAM, y decode lee los pesos en cada token.",
+        "El modelo cambia de idioma cuando hay offload.",
+        "El offload elimina el KV-cache, y eso acelera la generación."
+      ],
+      "correctIndex": 1,
+      "explanation": "Decode está limitado por el ancho de banda de memoria. Si parte del modelo sale de la VRAM, cada token paga transferencias más lentas. Conviene reducir precisión, elegir un modelo más chico o bajar contexto antes de aceptar el offload. Referencia: NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+      "sources": [
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "La generación autorregresiva está limitada por el ancho de banda de memoria; salir de la VRAM introduce un cuello de botella severo."
+        }
+      ]
+    },
+    {
+      "id": "hw-q1",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Medís la latencia de un LLM y ves que procesar el prompt y generar cada token nuevo se comportan distinto. ¿Por qué prefill suele estar limitado por cómputo y decode, con batch chico, por ancho de banda de memoria?",
+      "options": [
+        "Prefill procesa los tokens del prompt en paralelo con alta intensidad aritmética; decode genera un token por paso y lee los pesos y el KV-cache desde memoria en cada paso.",
+        "Prefill corre en CPU y decode en GPU.",
+        "Decode no usa el KV-cache.",
+        "La GPU desactiva sus unidades de cómputo durante decode."
+      ],
+      "correctIndex": 0,
+      "explanation": "En decode con batch chico, leer los pesos domina el tiempo por token, así que más FLOPS no ayudan tanto como más ancho de banda. Prefill aprovecha el paralelismo sobre el prompt. Referencia: NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+      "sources": [
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "Prefill es típicamente compute-bound por procesar el prompt en paralelo, mientras decode es memory-bandwidth bound al leer pesos y KV-cache por cada token generado."
+        }
+      ]
+    },
+    {
+      "id": "hw-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Servís muchos usuarios concurrentes y la VRAM se fragmenta porque cada secuencia reserva espacio contiguo para su contexto máximo. ¿Qué trade-off introduce gestionar el KV-cache en bloques no contiguos?",
+      "options": [
+        "Reduce la fragmentación y permite compartir prefijos, subiendo la concurrencia; a cambio, el runtime debe mapear bloques y administrar esa tabla.",
+        "Cuantiza el prompt a 2 bits, con pérdida de calidad.",
+        "Mueve el KV-cache a RAM sin costo de velocidad.",
+        "Elimina el límite de contexto del modelo."
+      ],
+      "correctIndex": 0,
+      "explanation": "La paginación del KV-cache evita reservar memoria contigua para el máximo de cada secuencia, reduce desperdicio y permite más requests simultáneos. El costo es complejidad de gestión de bloques. Referencia: vLLM Documentation.",
+      "source": "vLLM Documentation",
+      "sources": [
+        {
+          "title": "vLLM Official Documentation",
+          "url": "https://docs.vllm.ai/en/latest/",
+          "claim": "vLLM implementa PagedAttention para gestionar eficientemente la memoria del KV-cache sin fragmentación y maximizar el throughput."
+        }
+      ]
+    },
+    {
+      "id": "hw-q4",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un cliente con datos regulados prohíbe enviar información personal a APIs externas. ¿Qué ventaja y qué costo oculto tiene desplegar un LLM local o en una VPC privada?",
+      "options": [
+        "Ventaja: los datos no salen del entorno controlado. Costo oculto: dimensionar GPUs, sostener latencia en picos, operar, actualizar modelos y aceptar una posible brecha de calidad frente a modelos más grandes.",
+        "Ventaja: no hay costo de hardware. Costo oculto: no se puede usar Python.",
+        "Ventaja: siempre supera en calidad a cualquier API. Costo oculto: solo corre en un sistema operativo.",
+        "No hay costo oculto si los pesos son descargables."
+      ],
+      "correctIndex": 0,
+      "explanation": "Self-hosting resuelve privacidad y puede bajar el costo marginal a alto volumen, pero transfiere al equipo el costo fijo de GPUs, operación y SLA. La decisión debe comparar requisitos de datos, volumen y calidad. Referencia: vLLM Documentation.",
+      "source": "vLLM Documentation & Hugging Face",
+      "sources": [
+        {
+          "title": "vLLM Official Documentation",
+          "url": "https://docs.vllm.ai/en/latest/",
+          "claim": "Desplegar LLMs en infraestructura propia ofrece control y privacidad, requiriendo dimensionar GPU, memoria y throughput."
+        }
+      ]
+    },
+    {
+      "id": "hw-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, el throughput cae porque en cada lote algunas respuestas terminan temprano y sus slots quedan ociosos hasta que termina la más larga. ¿Qué rediseño del serving aplicás?",
+      "options": [
+        "Continuous batching: insertar nuevas solicitudes cuando una secuencia termina, a nivel de iteración, sin esperar al resto del lote.",
+        "Obligar a todas las respuestas a tener la misma longitud máxima.",
+        "Desactivar el KV-cache para liberar slots.",
+        "Atender una sola solicitud por vez."
+      ],
+      "correctIndex": 0,
+      "explanation": "El batching estático desperdicia GPU esperando la secuencia más larga. El batching continuo rellena slots en cada iteración y aumenta el throughput. Referencia: NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+      "sources": [
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "In-flight/continuous batching planifica requests a nivel de iteración, evitando tiempos muertos de GPU esperando la secuencia más larga."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "hw-w1",
+      "title": "Estimador de Producción VRAM + KV-Cache (GQA) y Recomendador de GPU",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "estimate_vram_gb(params_b, bits, layers, kv_heads, head_dim, seq_len, batch_size=1, kv_bytes=2, overhead_ratio=0.15)",
+      "objective": "Construí un estimador de memoria VRAM para producción que calcule pesos + KV-cache (con soporte GQA) + overhead de runtime, y recomiende si el despliegue entra en una GPU objetivo (ej. 8 GB, 24 GB, 80 GB).",
+      "requirements": [
+        "Calculá `weights_gb = (params_b * 1e9 * (bits / 8)) / (1024 ** 3)`.",
+        "Calculá `kv_cache_bytes = 2 * layers * kv_heads * head_dim * seq_len * batch_size * kv_bytes` (el factor `2` es por K y V), y pasalo a GiB dividiendo por `1024 ** 3`.",
+        "Calculá `total_gb = (weights_gb + kv_cache_gb) * (1 + overhead_ratio)`.",
+        "Implementá además `recommend_gpu(total_gb, gpus)` donde `gpus` es `list[{'name': str, 'vram_gb': float}]` y retorna el nombre de la GPU más chica con `vram_gb >= total_gb` (o `'multi_gpu_required'` si ninguna alcanza).",
+        "`estimate_vram_gb` debe retornar `{'weights_gb': float, 'kv_cache_gb': float, 'total_gb': float}` redondeado a 2 decimales."
+      ],
+      "example": {
+        "input": "estimate_vram_gb(8, 4, layers=32, kv_heads=8, head_dim=128, seq_len=8192, batch_size=2)",
+        "output": "{'weights_gb': 3.73, 'kv_cache_gb': 2.0, 'total_gb': 6.58}"
+      },
+      "description": "Implementá estimate_vram_gb(...) y recommend_gpu(total_gb, gpus) calculando pesos, KV-cache con GQA y overhead de runtime.",
+      "starterCode": "GIB = 1024 ** 3\n\ndef estimate_vram_gb(\n    params_b,\n    bits,\n    layers,\n    kv_heads,\n    head_dim,\n    seq_len,\n    batch_size=1,\n    kv_bytes=2,\n    overhead_ratio=0.15,\n):\n    \"\"\"\n    Estima VRAM en GiB: pesos + KV-cache (K y V) + overhead de runtime.\n    Retorna {'weights_gb': float, 'kv_cache_gb': float, 'total_gb': float} (redondeado a 2 decimales).\n    \"\"\"\n    # TODO: implementar cálculo de pesos, KV-cache y total con overhead\n    raise NotImplementedError(\"Completá estimate_vram_gb\")\n\n\ndef recommend_gpu(total_gb, gpus):\n    \"\"\"\n    gpus: list[{'name': str, 'vram_gb': float}]\n    Retorna el nombre de la GPU más pequeña que soporta total_gb, o 'multi_gpu_required'.\n    \"\"\"\n    # TODO: implementar selección de GPU\n    raise NotImplementedError(\"Completá recommend_gpu\")\n",
+      "referenceSolution": "GIB = 1024 ** 3\n\ndef estimate_vram_gb(\n    params_b,\n    bits,\n    layers,\n    kv_heads,\n    head_dim,\n    seq_len,\n    batch_size=1,\n    kv_bytes=2,\n    overhead_ratio=0.15,\n):\n    weights_gb = (params_b * 1e9 * (bits / 8.0)) / GIB\n    kv_bytes_total = 2 * layers * kv_heads * head_dim * seq_len * batch_size * kv_bytes\n    kv_cache_gb = kv_bytes_total / GIB\n    total_gb = (weights_gb + kv_cache_gb) * (1.0 + overhead_ratio)\n    return {\n        \"weights_gb\": round(weights_gb, 2),\n        \"kv_cache_gb\": round(kv_cache_gb, 2),\n        \"total_gb\": round(total_gb, 2),\n    }\n\n\ndef recommend_gpu(total_gb, gpus):\n    candidates = [g for g in gpus if g[\"vram_gb\"] >= total_gb]\n    if not candidates:\n        return \"multi_gpu_required\"\n    candidates.sort(key=lambda g: g[\"vram_gb\"])\n    return candidates[0][\"name\"]\n",
+      "testCode": "from solution import estimate_vram_gb, recommend_gpu\n\nGPUS = [\n    {\"name\": \"RTX 4060 8GB\", \"vram_gb\": 8},\n    {\"name\": \"RTX 4090 24GB\", \"vram_gb\": 24},\n    {\"name\": \"A100 80GB\", \"vram_gb\": 80},\n]\n\n\ndef test_llama_8b_int4_gqa_entra_en_8gb():\n    est = estimate_vram_gb(8, 4, layers=32, kv_heads=8, head_dim=128, seq_len=8192, batch_size=2)\n    assert est[\"weights_gb\"] == 3.73\n    assert est[\"kv_cache_gb\"] == 2.0\n    assert est[\"total_gb\"] == 6.58\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"RTX 4060 8GB\"\n\n\ndef test_contexto_largo_y_batch_alto_disparan_kv_cache():\n    est = estimate_vram_gb(8, 4, layers=32, kv_heads=8, head_dim=128, seq_len=32768, batch_size=8)\n    assert est[\"kv_cache_gb\"] == 32.0\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"A100 80GB\"\n\n\ndef test_modelo_70b_fp16_requiere_multi_gpu():\n    est = estimate_vram_gb(70, 16, layers=80, kv_heads=8, head_dim=128, seq_len=8192, batch_size=1)\n    assert est[\"total_gb\"] > 80\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"multi_gpu_required\"\n"
+    }
+  ]
+}

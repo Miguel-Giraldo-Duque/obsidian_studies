@@ -1,0 +1,163 @@
+{
+  "skillId": "produccion/observabilidad-evals",
+  "questions": [
+    {
+      "id": "obs-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Querés depurar una conversación de varios turnos en Langfuse. ¿Cómo organizás Session, Trace y Observation para encontrar el paso que falló?",
+      "options": [
+        "Una Session agrupa varios Traces; cada Trace es una ejecución o request y contiene Observations anidadas, como generations para llamadas al modelo y spans para tools o retrieval.",
+        "Un span contiene varias sessions y cada session contiene un solo token.",
+        "Trace y Dataset son lo mismo.",
+        "Las generations solo se usan para consultas SQL."
+      ],
+      "correctIndex": 0,
+      "explanation": "La jerarquía Session → Trace → Observations permite atribuir latencia, tokens, costo y errores al paso concreto dentro de un agente. Referencia: Langfuse — Observability Data Model.",
+      "source": "Langfuse Docs — Observability Data Model",
+      "sources": [
+        {
+          "title": "Langfuse — Observability Data Model",
+          "url": "https://langfuse.com/docs/observability/data-model",
+          "claim": "Langfuse organiza la telemetría en Sessions, Traces y Observations anidadas (como spans, generations y events) que comparten trace_id."
+        }
+      ]
+    },
+    {
+      "id": "obs-q4",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Cada vez que cambiás un prompt, reaparecen fallos que ya habías visto en producción. ¿Cómo usás Datasets y Experiments en Langfuse para evitarlo?",
+      "options": [
+        "Guardando backups de las imágenes del servidor.",
+        "Convirtiendo casos reales, incluidos fallos de producción, en ítems de un dataset y corriendo experimentos reproducibles para comparar versiones de prompt o modelo antes de desplegar.",
+        "Reemplazando el control de versiones del código.",
+        "Entrenando el modelo base desde cero con esos datos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Un dataset de regresión permite comparar versiones de forma reproducible y detectar regresiones antes de que lleguen a usuarios. Referencia: Langfuse — Datasets & Experiments.",
+      "source": "Langfuse Docs — Datasets & Experiments",
+      "sources": [
+        {
+          "title": "Langfuse — Datasets & Experiments",
+          "url": "https://langfuse.com/docs/evaluation/experiments/datasets",
+          "claim": "Los datasets permiten ejecutar experimentos reproducibles sobre colecciones de entradas y salidas esperadas para comparar versiones y detectar regresiones."
+        }
+      ]
+    },
+    {
+      "id": "obs-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Evaluás un agente multi-turno comparando su texto final con un string exacto. ¿Cuál es el problema frente a evaluar el estado final y la trayectoria?",
+      "options": [
+        "El agente puede resolver la tarea por caminos válidos distintos, o responder bien redactado sin haber producido el resultado esperado; conviene verificar el estado real y usar graders sobre pasos relevantes.",
+        "Comparar strings no es posible con texto Unicode.",
+        "Los agentes multi-turno nunca producen una respuesta final.",
+        "Las evals solo pueden hacerse a mano."
+      ],
+      "correctIndex": 0,
+      "explanation": "Las evals de agentes deben calificar resultados concretos y, cuando importa, la trayectoria, combinando graders deterministas con jueces calibrados. El exact match castiga variantes válidas y acepta respuestas vacías de efecto. Referencia: Demystifying Evals for AI Agents.",
+      "source": "Anthropic — Demystifying Evals for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Demystifying Evals for AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "claim": "Las evals de agentes deben calificar resultados y trayectorias multi-turno con graders adecuados, no solo coincidencias superficiales."
+        }
+      ]
+    },
+    {
+      "id": "obs-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Usás LLM-as-a-Judge para puntuar trazas y los scores cambian mucho entre corridas. ¿Qué trade-off hay entre pedir una nota libre del 1 al 100 y usar una rúbrica estructurada?",
+      "options": [
+        "Una nota libre es más flexible pero ruidosa; una rúbrica con criterios concretos, escala discreta y justificación, calibrada contra etiquetas humanas, da scores más estables y auditables.",
+        "La nota libre siempre es más estable porque tiene más granularidad.",
+        "Subir la temperatura del juez estabiliza los scores.",
+        "Evaluar solo trazas sin errores reportados elimina el sesgo."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sin criterios claros, el juez sufre ruido y sesgos. Plantillas estructuradas y calibración contra ejemplos humanos hacen el score trazable. Referencia: Langfuse — LLM-as-a-Judge Evaluation.",
+      "source": "Langfuse Docs — LLM-as-a-Judge",
+      "sources": [
+        {
+          "title": "Langfuse — LLM-as-a-Judge Evaluation",
+          "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+          "claim": "LLM-as-a-Judge evalúa trazas y datasets usando plantillas de evaluación estructuradas con criterios definidos para generar scores trazables."
+        }
+      ]
+    },
+    {
+      "id": "obs-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Tu agente acierta el 70% de las veces en un intento, pero el cliente necesita que funcione de forma consistente en 3 ejecuciones seguidas. ¿Qué métrica mirás y qué implica?",
+      "options": [
+        "pass@k, que mide al menos un éxito en k intentos y sube con k; con eso el 70% ya parece suficiente.",
+        "pass^k, la probabilidad de que los k intentos tengan éxito: con 0.70 por intento, tres éxitos seguidos quedan cerca de 0.34, así que hay que mejorar consistencia antes de prometer confiabilidad.",
+        "La latencia promedio, porque la consistencia depende solo de la velocidad.",
+        "La cantidad de tokens, porque más tokens implican más aciertos."
+      ],
+      "correctIndex": 1,
+      "explanation": "pass@k premia que alguna corrida funcione; pass^k exige que todas funcionen y cae al repetir intentos. Para un cliente, la consistencia importa más que un éxito aislado. 0.7^3 = 0.343. Referencia: Demystifying Evals for AI Agents.",
+      "source": "Anthropic — Demystifying Evals for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Demystifying Evals for AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "claim": "Medir consistencia en múltiples corridas de agentes no deterministas es esencial porque un éxito aislado no garantiza confiabilidad en producción."
+        }
+      ]
+    },
+    {
+      "id": "obs-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción sube la tasa de error, pero no sabés si viene de un cliente, una versión de prompt o un entorno. ¿Qué cambio de instrumentación te permite aislarlo?",
+      "options": [
+        "Propagar en cada observación atributos del trace como user_id, session_id, tags y metadata (cliente, versión de prompt, entorno) para filtrar y comparar costo, latencia y errores.",
+        "Aumentar el rate limit del proveedor.",
+        "Dejar de guardar inputs y outputs para simplificar las trazas.",
+        "Guardar solo el texto final de cada conversación."
+      ],
+      "correctIndex": 0,
+      "explanation": "Los atributos de trace se propagan a las observaciones y permiten segmentar. Sin ellos, una regresión queda mezclada y el diagnóstico tarda. Referencia: Langfuse — Observability Data Model.",
+      "source": "Langfuse Docs — Observability Data Model",
+      "sources": [
+        {
+          "title": "Langfuse — Observability Data Model",
+          "url": "https://langfuse.com/docs/observability/data-model",
+          "claim": "Los atributos de trace como user_id, session_id, tags y metadata se propagan a cada observación para consultas y agregaciones rápidas."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "obs-w1",
+      "title": "Analizador de Trazas estilo Langfuse + Grader de Evals (`pass@1`, `pass^k`, latencia p95 y costo)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "summarize_eval_run(traces, k_consistency=3)",
+      "objective": "Implementá un agregador de telemetría y evals (compatible con el modelo `Trace -> Observations` de Langfuse) que calcule tasa de éxito (`pass_at_1`), consistencia estimada (`pass_pow_k`), latencia p95 y costo total por corrida.",
+      "requirements": [
+        "Cada trace en `traces` tiene `{'trace_id': str, 'passed': bool, 'observations': list[{'type': str, 'latency_ms': float, 'cost_usd': float}]}`.",
+        "Si `traces` está vacío, lanzá `ValueError`.",
+        "La latencia de cada trace es la suma de `latency_ms` de sus `observations`, y su costo es la suma de `cost_usd`.",
+        "Calculá `pass_at_1 = passed_count / total` y `pass_pow_k = pass_at_1 ** k_consistency`.",
+        "Calculá `p95_latency_ms` ordenando las latencias de los traces y tomando el índice `math.ceil(0.95 * n) - 1`.",
+        "Retorná `{'total': int, 'pass_at_1': round(..., 4), 'pass_pow_k': round(..., 4), 'p95_latency_ms': round(..., 2), 'total_cost_usd': round(..., 6), 'release_ready': pass_at_1 >= 0.80}`."
+      ],
+      "example": {
+        "input": "summarize_eval_run(traces, k_consistency=3)",
+        "output": "{'total': 5, 'pass_at_1': 0.8, 'pass_pow_k': 0.512, 'p95_latency_ms': 920.0, 'total_cost_usd': 0.015, 'release_ready': True}"
+      },
+      "description": "Implementá summarize_eval_run(traces, k_consistency=3) calculando pass@1, pass^k, p95 de latencia, costo total y gate de release (>=80%).",
+      "starterCode": "import math\n\ndef summarize_eval_run(traces, k_consistency=3):\n    \"\"\"\n    Analiza una corrida de trazas estilo Langfuse (Trace -> Observations).\n    Retorna métricas de calidad, latencia p95, costo total y release_ready (pass_at_1 >= 0.80).\n    \"\"\"\n    # TODO: validar traces, agregar latencias/costos por trace, calcular p95, pass_at_1 y pass_pow_k\n    raise NotImplementedError(\"Completá summarize_eval_run\")\n",
+      "referenceSolution": "import math\n\ndef summarize_eval_run(traces, k_consistency=3):\n    if not traces:\n        raise ValueError(\"traces no puede estar vacío\")\n\n    n = len(traces)\n    passed = sum(1 for t in traces if t.get(\"passed\"))\n    pass_at_1 = passed / n\n    pass_pow_k = pass_at_1 ** k_consistency\n\n    latencies = []\n    total_cost = 0.0\n    for t in traces:\n        obs = t.get(\"observations\") or []\n        latencies.append(sum(o.get(\"latency_ms\", 0.0) for o in obs))\n        total_cost += sum(o.get(\"cost_usd\", 0.0) for o in obs)\n\n    latencies.sort()\n    p95_idx = max(0, min(n - 1, math.ceil(0.95 * n) - 1))\n    p95_latency = latencies[p95_idx]\n\n    return {\n        \"total\": n,\n        \"pass_at_1\": round(pass_at_1, 4),\n        \"pass_pow_k\": round(pass_pow_k, 4),\n        \"p95_latency_ms\": round(p95_latency, 2),\n        \"total_cost_usd\": round(total_cost, 6),\n        \"release_ready\": pass_at_1 >= 0.80,\n    }\n",
+      "testCode": "import pytest\nfrom solution import summarize_eval_run\n\n\ndef test_calcula_metricas_y_aprueba_release_con_80_porciento():\n    traces = [\n        {\"trace_id\": \"t1\", \"passed\": True, \"observations\": [{\"type\": \"span\", \"latency_ms\": 100, \"cost_usd\": 0.0}, {\"type\": \"generation\", \"latency_ms\": 400, \"cost_usd\": 0.003}]},\n        {\"trace_id\": \"t2\", \"passed\": True, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 600, \"cost_usd\": 0.003}]},\n        {\"trace_id\": \"t3\", \"passed\": True, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 700, \"cost_usd\": 0.003}]},\n        {\"trace_id\": \"t4\", \"passed\": True, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 920, \"cost_usd\": 0.003}]},\n        {\"trace_id\": \"t5\", \"passed\": False, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 300, \"cost_usd\": 0.003}]},\n    ]\n    res = summarize_eval_run(traces, k_consistency=3)\n    assert res[\"total\"] == 5\n    assert res[\"pass_at_1\"] == 0.8\n    assert res[\"pass_pow_k\"] == 0.512\n    assert res[\"p95_latency_ms\"] == 920.0\n    assert res[\"total_cost_usd\"] == 0.015\n    assert res[\"release_ready\"] is True\n\n\ndef test_bloquea_release_si_cae_debajo_de_80():\n    traces = [\n        {\"trace_id\": \"t1\", \"passed\": True, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 200, \"cost_usd\": 0.001}]},\n        {\"trace_id\": \"t2\", \"passed\": False, \"observations\": [{\"type\": \"generation\", \"latency_ms\": 250, \"cost_usd\": 0.001}]},\n    ]\n    res = summarize_eval_run(traces)\n    assert res[\"release_ready\"] is False\n\n\ndef test_lista_vacia_lanza_error():\n    with pytest.raises(ValueError):\n        summarize_eval_run([])\n"
+    }
+  ]
+}

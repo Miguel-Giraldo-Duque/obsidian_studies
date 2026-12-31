@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-12-07
 fecha_cornell: 2026-12-07
 fuente: ""
+skill_id: fundamentos/transformer
 ---
 # Sesión estudio — Sin título
 

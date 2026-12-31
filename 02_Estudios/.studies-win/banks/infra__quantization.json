@@ -1,0 +1,172 @@
+{
+  "skillId": "infra/quantization",
+  "questions": [
+    {
+      "id": "quant-q4",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tenés que estimar si un modelo de 70B parámetros entra en tu hardware. ¿Cuánto ocupan aproximadamente solo los pesos en FP16 (2 bytes) y en INT4 (0.5 bytes), sin overhead de escalas ni KV-cache?",
+      "options": [
+        "Pasa de ~140 GB a ~70 GB.",
+        "Pasa de ~140 GB a ~35 GB, una reducción aproximada de 4× en memoria de pesos.",
+        "Pasa de ~70 GB a ~17.5 GB.",
+        "Ocupa lo mismo en memoria; solo cambia el tamaño en disco."
+      ],
+      "correctIndex": 1,
+      "explanation": "70e9 × 2 bytes ≈ 140 GB en FP16; 70e9 × 0.5 bytes ≈ 35 GB en INT4. Al dimensionar hay que sumar escalas, overhead del runtime y KV-cache. Referencia: Hugging Face — Quantization Overview.",
+      "source": "Hugging Face — Quantization Overview",
+      "sources": [
+        {
+          "title": "Hugging Face — Quantization Overview",
+          "url": "https://huggingface.co/docs/transformers/quantization/overview",
+          "claim": "Reducir pesos de 16 bits (2 bytes) a 4 bits (0.5 bytes) reduce la huella de memoria de los parámetros en aproximadamente 4x."
+        }
+      ]
+    },
+    {
+      "id": "quant-q5",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Querés bajar latencia y costo de un modelo en producción y dudás entre cuantizarlo y destilarlo. ¿Cuál es la diferencia que guía la decisión?",
+      "options": [
+        "La cuantización reduce la precisión numérica de pesos o activaciones del mismo modelo (por ejemplo FP16→INT4); la destilación entrena un modelo estudiante con menos parámetros imitando al maestro. Se pueden combinar.",
+        "La destilación solo sirve para visión y la cuantización solo para texto.",
+        "La cuantización aumenta la cantidad de parámetros y la destilación la mantiene.",
+        "Son el mismo algoritmo con distinto nombre."
+      ],
+      "correctIndex": 0,
+      "explanation": "Son técnicas complementarias: podés destilar un modelo grande a uno más chico y luego cuantizar ese estudiante. La elección depende de calidad requerida, hardware y costo de entrenamiento. Referencias: Distilling the Knowledge in a Neural Network; Hugging Face — Quantization Overview.",
+      "source": "Hinton et al. — Knowledge Distillation & Hugging Face Quantization",
+      "sources": [
+        {
+          "title": "Distilling the Knowledge in a Neural Network (arXiv:1503.02531)",
+          "url": "https://arxiv.org/abs/1503.02531",
+          "claim": "Knowledge distillation transfiere conocimiento de un modelo maestro grande a un modelo estudiante más pequeño."
+        },
+        {
+          "title": "Hugging Face — Quantization Overview",
+          "url": "https://huggingface.co/docs/transformers/quantization/overview",
+          "claim": "La cuantización representa los pesos y/o activaciones del modelo en tipos de datos de menor precisión (8-bit, 4-bit)."
+        }
+      ]
+    },
+    {
+      "id": "quant-q1",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Al cuantizar pesos a INT4, el error se dispara por unos pocos canales. ¿Por qué identificar los pesos salientes según la magnitud de las activaciones, y no solo de los pesos, ayuda a proteger ese ~1%?",
+      "options": [
+        "Porque los canales con activaciones grandes amplifican el error de redondeo de sus pesos; escalar esos canales antes de cuantizar preserva calidad sin precisión mixta costosa en hardware.",
+        "Porque el 99% restante de los pesos es exactamente cero.",
+        "Porque así solo se cuantiza la capa de embeddings y el resto queda en FP32.",
+        "Porque requiere reentrenar el modelo desde cero en INT4."
+      ],
+      "correctIndex": 0,
+      "explanation": "No todos los pesos pesan igual: los asociados a canales de activación grandes son críticos. Protegerlos mediante escalado por canal reduce el error en INT4 y evita depender de reconstrucciones que sobreajustan al set de calibración. Referencia: AWQ (arXiv:2306.00978).",
+      "source": "Lin et al. — AWQ (arXiv:2306.00978)",
+      "sources": [
+        {
+          "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration (arXiv:2306.00978)",
+          "url": "https://arxiv.org/abs/2306.00978",
+          "claim": "Proteger el ~1% de pesos salientes según la distribución de activaciones mediante escalado por canal reduce drásticamente el error en cuantización INT4."
+        }
+      ]
+    },
+    {
+      "id": "quant-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Comparás dos métodos post-training para cuantizar a 4 bits: uno reconstruye pesos capa por capa con información de segundo orden y otro escala canales salientes según activaciones. ¿Cuál es el trade-off práctico?",
+      "options": [
+        "La reconstrucción con Hessiano aproximado minimiza el error sobre un set de calibración, pero puede ajustarse demasiado a ese set; el escalado por activaciones evita esa reconstrucción y suele generalizar mejor fuera de dominio.",
+        "Uno solo funciona en CPU y el otro solo en teléfonos.",
+        "El escalado por activaciones duplica el tamaño frente a FP16.",
+        "Ambos requieren reentrenar el modelo completo durante semanas."
+      ],
+      "correctIndex": 0,
+      "explanation": "GPTQ usa información aproximada de segundo orden para comprimir a 3–4 bits. AWQ protege pesos salientes por escalado y evita backpropagation sobre calibración, con mejor generalización en dominios distintos. Hay que validar ambos en la tarea real. Referencias: GPTQ (arXiv:2210.17323); AWQ (arXiv:2306.00978).",
+      "source": "Frantar et al. — GPTQ (arXiv:2210.17323) & Lin et al. — AWQ",
+      "sources": [
+        {
+          "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers (arXiv:2210.17323)",
+          "url": "https://arxiv.org/abs/2210.17323",
+          "claim": "GPTQ es un método post-training de un solo paso basado en información aproximada de segundo orden para comprimir pesos a 3–4 bits."
+        },
+        {
+          "title": "AWQ (arXiv:2306.00978)",
+          "url": "https://arxiv.org/abs/2306.00978",
+          "claim": "AWQ evita reconstrucción/backprop sobre el set de calibración, mejorando la generalización en dominios distintos."
+        }
+      ]
+    },
+    {
+      "id": "quant-q2",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Necesitás hacer fine-tuning de un modelo grande en una sola GPU con poca memoria. ¿Qué te permite usar un tipo de dato de 4 bits optimizado para pesos con distribución normal, más cuantización de las constantes de escala?",
+      "options": [
+        "NF4 distribuye sus 16 niveles de forma adecuada para pesos normalmente distribuidos, y la double quantization reduce el overhead de las escalas, de modo que el modelo base cuantizado ocupa menos y se entrenan adaptadores pequeños encima.",
+        "Guardar los gradientes en SSD para no usar VRAM.",
+        "Eliminar los adaptadores y actualizar todos los parámetros en FP32.",
+        "Duplicar los bits de 4 a 8 por peso."
+      ],
+      "correctIndex": 0,
+      "explanation": "QLoRA combina NF4, double quantization y optimizadores paginados para hacer fine-tuning de modelos grandes en una GPU limitada, entrenando adaptadores sobre el modelo base cuantizado. Referencia: QLoRA (arXiv:2305.14314).",
+      "source": "Dettmers et al. — QLoRA (arXiv:2305.14314)",
+      "sources": [
+        {
+          "title": "QLoRA: Efficient Finetuning of Quantized LLMs (arXiv:2305.14314)",
+          "url": "https://arxiv.org/abs/2305.14314",
+          "claim": "QLoRA combina 4-bit NormalFloat (NF4), double quantization y paged optimizers para hacer fine-tuning de LLMs de 65B en una sola GPU de 48 GB."
+        }
+      ]
+    },
+    {
+      "id": "quant-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un modelo cuantizado a INT4 carga bien y su perplexity general casi no cambió, pero el agente empezó a devolver JSON inválido en tool calling. ¿Qué validación faltó antes de producción?",
+      "options": [
+        "Alcanzaba con verificar que el archivo cargara sin error de memoria.",
+        "Correr evals de la tarea real: validez de JSON, precisión de tool calling, casos borde e instrucciones largas, porque la cuantización puede degradar el seguimiento de formato antes de que la perplexity lo muestre.",
+        "Medir solo tokens por segundo con un prompt corto.",
+        "Subir la temperatura para compensar el error de redondeo."
+      ],
+      "correctIndex": 1,
+      "explanation": "La perplexity promedio puede ocultar degradaciones en formato, razonamiento multi-paso o llamadas a tools. Un cambio de precisión debe validarse con evals de la tarea antes de desplegar. Referencia: Demystifying Evals for AI Agents.",
+      "source": "Anthropic — Demystifying Evals for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Demystifying Evals for AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "claim": "Los cambios de modelo o configuración deben validarse con evals automatizadas sobre tareas reales antes de producción."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "quant-w1",
+      "title": "Simulador de Cuantización Simétrica por Bloque (INT8/INT4) y Medición de Error MSE",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "quantize_dequantize(weights, bits=4)",
+      "objective": "Implementá cuantización simétrica uniforme (`FP32 -> INT{bits} -> FP32`) para entender el error de redondeo y cómo un solo valor atípico (outlier) dispara el error MSE en el resto del tensor.",
+      "requirements": [
+        "Validá que `bits` sea `4` u `8` (si no, lanzá `ValueError`) y que `weights` no esté vacío (`ValueError`).",
+        "Calculá `qmax = (2 ** (bits - 1)) - 1` (ej. `7` para 4 bits, `127` para 8 bits).",
+        "Calculá `max_abs = max(abs(w) for w in weights)`. Si `max_abs == 0`, retorná `{'quantized': [0]*n, 'dequantized': [0.0]*n, 'scale': 0.0, 'mse': 0.0}`.",
+        "Calculá `scale = max_abs / qmax`, cuantizá cada peso como `q = max(-qmax, min(qmax, round(w / scale)))`, y reconstruí `dq = q * scale`.",
+        "Retorná `{'quantized': list[int], 'dequantized': list[float], 'scale': float, 'mse': float}` donde `mse` es el error cuadrático medio entre `weights` y `dequantized`."
+      ],
+      "example": {
+        "input": "quantize_dequantize([0.5, -1.0, 0.25], bits=8)",
+        "output": "{'quantized': [64, -127, 32], 'scale': 0.00787..., 'mse': <1e-5, ...}"
+      },
+      "description": "Implementá quantize_dequantize(weights, bits=4) con cuantización simétrica uniforme y cálculo de MSE para observar el impacto de outliers y profundidad de bits.",
+      "starterCode": "def quantize_dequantize(weights, bits=4):\n    \"\"\"\n    Cuantización simétrica uniforme a 4 u 8 bits.\n    Retorna dict con: quantized, dequantized, scale, mse.\n    \"\"\"\n    # TODO: validar bits y weights, calcular scale, cuantizar, decuantizar y calcular MSE\n    raise NotImplementedError(\"Completá quantize_dequantize\")\n",
+      "referenceSolution": "def quantize_dequantize(weights, bits=4):\n    if bits not in (4, 8):\n        raise ValueError(\"Solo se soporta 4 u 8 bits\")\n    if not weights:\n        raise ValueError(\"weights no puede estar vacío\")\n\n    qmax = (2 ** (bits - 1)) - 1\n    max_abs = max(abs(w) for w in weights)\n    if max_abs == 0:\n        n = len(weights)\n        return {\"quantized\": [0] * n, \"dequantized\": [0.0] * n, \"scale\": 0.0, \"mse\": 0.0}\n\n    scale = max_abs / qmax\n    quantized = [max(-qmax, min(qmax, int(round(w / scale)))) for w in weights]\n    dequantized = [q * scale for q in quantized]\n    mse = sum((w - dq) ** 2 for w, dq in zip(weights, dequantized)) / len(weights)\n    return {\n        \"quantized\": quantized,\n        \"dequantized\": dequantized,\n        \"scale\": scale,\n        \"mse\": mse,\n    }\n",
+      "testCode": "import pytest\nfrom solution import quantize_dequantize\n\n\ndef test_int8_tiene_menor_error_que_int4():\n    w = [0.12, -0.47, 0.83, -0.95, 0.31, 0.64]\n    r8 = quantize_dequantize(w, bits=8)\n    r4 = quantize_dequantize(w, bits=4)\n    assert r8[\"mse\"] < r4[\"mse\"]\n    assert all(-7 <= q <= 7 for q in r4[\"quantized\"])\n    assert all(-127 <= q <= 127 for q in r8[\"quantized\"])\n\n\ndef test_outlier_dispara_el_mse_en_int4():\n    normal = [0.1, 0.2, -0.15, 0.3, -0.25]\n    con_outlier = [0.1, 0.2, -0.15, 0.3, 15.0]\n    r_norm = quantize_dequantize(normal, bits=4)\n    r_out = quantize_dequantize(con_outlier, bits=4)\n    assert r_out[\"mse\"] > r_norm[\"mse\"] * 5\n\n\ndef test_validaciones_basicas():\n    with pytest.raises(ValueError):\n        quantize_dequantize([1.0], bits=3)\n    with pytest.raises(ValueError):\n        quantize_dequantize([], bits=4)\n"
+    }
+  ]
+}

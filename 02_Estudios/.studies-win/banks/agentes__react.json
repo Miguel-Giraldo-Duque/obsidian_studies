@@ -1,0 +1,163 @@
+{
+  "skillId": "agentes/react",
+  "questions": [
+    {
+      "id": "react-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Un asistente debe responder preguntas que requieren datos actuales (por ejemplo, disponibilidad de mesas). Si lo resolvés solo con razonamiento paso a paso, sin acciones externas, ¿qué problema aparece y cómo lo aplica un ciclo Thought → Action → Observation?",
+      "options": [
+        "El razonamiento puro puede propagar alucinaciones porque no consulta el entorno; intercalar razonamiento con acciones permite planificar y anclar cada paso en observaciones reales.",
+        "El razonamiento puro consume menos tokens, así que siempre es preferible aunque invente datos.",
+        "Las acciones externas eliminan la necesidad de razonar, así que conviene quitar los Thought.",
+        "El ciclo solo sirve para reducir la cantidad de herramientas disponibles."
+      ],
+      "correctIndex": 0,
+      "explanation": "Razonar sin actuar trabaja en vacío y puede arrastrar errores; actuar sin razonar no planifica. Intercalar Thought, Action y Observation permite decidir qué consultar y corregir el plan con evidencia del entorno. Referencia: ReAct (arXiv:2210.03629).",
+      "source": "Yao et al. — ReAct (arXiv:2210.03629)",
+      "sources": [
+        {
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)",
+          "url": "https://arxiv.org/abs/2210.03629",
+          "claim": "Intercalar razonamiento y acciones externas supera a CoT puro reduciendo alucinaciones y propagación de errores mediante consultas al entorno."
+        }
+      ]
+    },
+    {
+      "id": "react-q5",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Modelás un agente ReAct en LangGraph con un nodo `agent` y un nodo `tools`. ¿Cómo decidís, después de `agent`, si seguir a `tools` o terminar en `END`?",
+      "options": [
+        "Con una arista condicional que inspecciona si la última salida del modelo contiene `tool_calls` y si no se alcanzó el límite de pasos.",
+        "Esperando un timeout fijo de 30 segundos.",
+        "Ejecutando `tools` siempre al menos 3 veces aunque no haya `tool_calls`.",
+        "Dejando que el nodo `tools` termine el proceso."
+      ],
+      "correctIndex": 0,
+      "explanation": "Las aristas condicionales enrutan según el estado: si hay llamadas a herramientas y queda presupuesto, se va a `tools`; si no, a `END`. El límite de pasos evita ciclos infinitos. Referencia: LangGraph Graph API.",
+      "source": "LangChain Docs — LangGraph Graph API",
+      "sources": [
+        {
+          "title": "LangGraph Graph API Overview — Docs by LangChain",
+          "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+          "claim": "Las aristas condicionales inspeccionan el estado actual para determinar dinámicamente el siguiente nodo o finalizar en END."
+        }
+      ]
+    },
+    {
+      "id": "react-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "En un `StateGraph` de LangGraph, cada nodo devuelve una lista parcial de mensajes. ¿Cuál es el trade-off entre dejar el campo `messages` sin reducer y definir uno como `Annotated[list, operator.add]`?",
+      "options": [
+        "Sin reducer, la actualización del nodo sobrescribe el valor anterior y se pierde el historial; con reducer, las actualizaciones se acumulan, a costa de que el estado crezca y haya que gestionar el contexto.",
+        "El reducer comprime los pesos del modelo, pero impide ciclos en el grafo.",
+        "Sin reducer el historial se acumula solo; el reducer sirve para borrar mensajes viejos.",
+        "Ambos se comportan igual; el reducer solo cambia el nombre del campo."
+      ],
+      "correctIndex": 0,
+      "explanation": "Por defecto, el valor devuelto por un nodo reemplaza el anterior. Un reducer define cómo fusionar actualizaciones, por ejemplo anexar mensajes a través de ciclos. El historial acumulado luego requiere control de ventana de contexto. Referencia: LangGraph Graph API.",
+      "source": "LangChain Docs — LangGraph Graph API",
+      "sources": [
+        {
+          "title": "LangGraph Graph API Overview — Docs by LangChain",
+          "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+          "claim": "Los reducers definen cómo se aplican las actualizaciones de cada nodo al State (por defecto sobrescriben; con Annotated permiten anexar o combinar)."
+        }
+      ]
+    },
+    {
+      "id": "react-q4",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Integrás un servidor MCP que expone `Tools` y `Resources`. ¿Qué diferencia práctica importa al diseñar permisos y caché?",
+      "options": [
+        "Las `Tools` son operaciones ejecutables que el modelo decide invocar y pueden tener efectos; los `Resources` son datos o contexto, típicamente de lectura, identificados por URI.",
+        "Los `Resources` solo funcionan en un sistema operativo y las `Tools` en otro.",
+        "Las `Tools` no aceptan parámetros y los `Resources` siempre escriben en bases de datos.",
+        "Son sinónimos: ambos siempre ejecutan acciones con efectos secundarios."
+      ],
+      "correctIndex": 0,
+      "explanation": "Separar acciones invocables de fuentes de datos direccionables permite aplicar permisos, aprobaciones y caché distintos. Tratar un resource como tool o al revés complica la gobernanza. Referencia: Model Context Protocol — Introduction.",
+      "source": "Model Context Protocol — Introduction",
+      "sources": [
+        {
+          "title": "Model Context Protocol — Introduction",
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+          "claim": "Los servidores MCP exponen primitivas diferenciadas: Tools (acciones ejecutables), Resources (datos/contexto) y Prompts (plantillas)."
+        }
+      ]
+    },
+    {
+      "id": "react-q3",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Tu equipo mantiene integraciones a medida entre varios clientes de agentes y muchas herramientas externas, y cada combinación tiene su propio conector. ¿Qué cambia al adoptar MCP sobre JSON-RPC 2.0 y qué riesgo queda?",
+      "options": [
+        "Reduce la matriz de integraciones a medida: los servidores exponen tools, resources y prompts con un contrato común. El riesgo que queda es de seguridad y permisos: un servidor o su salida pueden ser maliciosos o inyectar instrucciones.",
+        "Elimina la necesidad de autenticar servicios externos, así que el riesgo desaparece.",
+        "Aumenta la ventana de contexto del modelo, resolviendo el problema de integraciones.",
+        "Obliga a reescribir las herramientas en un solo lenguaje, lo que aumenta el acoplamiento."
+      ],
+      "correctIndex": 0,
+      "explanation": "MCP estandariza la comunicación cliente-servidor para exponer herramientas, recursos y prompts, evitando conectores por cada par. Estandarizar no reemplaza autenticación, mínimo privilegio ni revisión de lo que devuelve un servidor. Referencia: Model Context Protocol — Architecture.",
+      "source": "Model Context Protocol — Architecture",
+      "sources": [
+        {
+          "title": "Model Context Protocol — Architecture",
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+          "claim": "MCP sigue una arquitectura cliente-servidor sobre JSON-RPC 2.0 para exponer herramientas, recursos y prompts de forma estandarizada."
+        }
+      ]
+    },
+    {
+      "id": "react-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, una tool recibe a veces argumentos ambiguos y ejecuta acciones incorrectas antes de fallar. Hoy acepta un único string libre `query`. ¿Qué rediseñás?",
+      "options": [
+        "Definir un esquema con tipos estrictos, enums donde corresponda y descripciones claras, y validar los argumentos antes de ejecutar efectos secundarios.",
+        "Dejar el string libre y pedirle al modelo en el prompt que sea más cuidadoso.",
+        "Aumentar el timeout de la tool para que tenga tiempo de interpretar el string.",
+        "Registrar el error después de ejecutar la acción, sin validar antes."
+      ],
+      "correctIndex": 0,
+      "explanation": "Contratos estrictos reducen ambigüedad, permiten rechazar argumentos inválidos antes de tocar sistemas externos y guían al modelo hacia una invocación correcta desde el primer intento. Referencia: Writing Effective Tools for Agents.",
+      "source": "Anthropic — Writing Effective Tools for Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Writing Effective Tools for Agents",
+          "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+          "claim": "Parámetros bien tipados, sin ambigüedad y con validación clara reducen errores de invocación en agentes."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "react-w1",
+      "title": "Agente Router ReAct en LangGraph (`StateGraph`) con ≥80% de precisión en dataset de evaluación",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "build_react_graph(classifier_fn, tools) -> compiled_graph",
+      "objective": "Construí un grafo ReAct real con `langgraph.graph.StateGraph` que clasifique consultas de un negocio (reservas, horarios, precios o respuesta directa), ejecute la tool correspondiente y logre ≥80% de precisión en un eval set.",
+      "requirements": [
+        "Definí un `AgentState(TypedDict)` con `query: str`, `route: str`, `tool_output: str`, `answer: str` y `steps: int`.",
+        "Creá el nodo `reason`: llama a `classifier_fn(state['query'])` que devuelve `'reservas'`, `'horarios'`, `'precios'` o `'direct'` y suma 1 a `steps`.",
+        "Agregá `add_conditional_edges('reason', ...)` para enrutar a `'act'` si `route in tools`, o directo a `'respond'` si no existe en `tools`.",
+        "En el nodo `'act'`, ejecutá `tools[state['route']](state['query'])` y guardá el resultado en `tool_output`.",
+        "En el nodo `'respond'`, armá `answer`: si hay `tool_output`, devolvé `f\"[{state['route']}] {state['tool_output']}\"`; si no, devolvé `'Respuesta directa: ' + state['query']`.",
+        "Compilá y retorná el grafo listo para `.invoke(...)`."
+      ],
+      "example": {
+        "input": "graph = build_react_graph(classifier, tools)\ngraph.invoke({'query': '¿Hay mesa para 4?', 'route': '', 'tool_output': '', 'answer': '', 'steps': 0})",
+        "output": "{'query': '¿Hay mesa para 4?', 'route': 'reservas', 'tool_output': 'Mesa disponible 21:00', 'answer': '[reservas] Mesa disponible 21:00', 'steps': 1}"
+      },
+      "description": "Construí un grafo ReAct con langgraph.graph.StateGraph (nodos reason -> act -> respond con arista condicional) que alcance >=80% de precisión en el dataset de evaluación.",
+      "starterCode": "from typing import TypedDict\nfrom langgraph.graph import StateGraph, START, END\n\n# Tip: fuera de los tests podés pasar un classifier_fn que use:\n# from langchain_ollama import ChatOllama\n# llm = ChatOllama(model=\"llama3.2\", temperature=0)\n\nclass AgentState(TypedDict):\n    query: str\n    route: str\n    tool_output: str\n    answer: str\n    steps: int\n\ndef build_react_graph(classifier_fn, tools):\n    \"\"\"\n    Construye y compila un StateGraph de LangGraph con nodos:\n    START -> reason --(condicional)--> act -> respond -> END\n                    |--(si direct)-----------> respond -> END\n    \"\"\"\n    # TODO: definir nodos reason, act, respond, conectar aristas y retornar graph.compile()\n    raise NotImplementedError(\"Completá build_react_graph\")\n",
+      "referenceSolution": "from typing import TypedDict\nfrom langgraph.graph import StateGraph, START, END\n\nclass AgentState(TypedDict):\n    query: str\n    route: str\n    tool_output: str\n    answer: str\n    steps: int\n\ndef build_react_graph(classifier_fn, tools):\n    def reason(state: AgentState):\n        route = classifier_fn(state[\"query\"])\n        return {\"route\": route, \"steps\": state.get(\"steps\", 0) + 1}\n\n    def decide_next(state: AgentState):\n        if state[\"route\"] in tools:\n            return \"act\"\n        return \"respond\"\n\n    def act(state: AgentState):\n        res = tools[state[\"route\"]](state[\"query\"])\n        return {\"tool_output\": str(res)}\n\n    def respond(state: AgentState):\n        if state.get(\"tool_output\"):\n            ans = f\"[{state['route']}] {state['tool_output']}\"\n        else:\n            ans = f\"Respuesta directa: {state['query']}\"\n        return {\"answer\": ans}\n\n    builder = StateGraph(AgentState)\n    builder.add_node(\"reason\", reason)\n    builder.add_node(\"act\", act)\n    builder.add_node(\"respond\", respond)\n    builder.add_edge(START, \"reason\")\n    builder.add_conditional_edges(\"reason\", decide_next, {\"act\": \"act\", \"respond\": \"respond\"})\n    builder.add_edge(\"act\", \"respond\")\n    builder.add_edge(\"respond\", END)\n    return builder.compile()\n",
+      "testCode": "from solution import build_react_graph\n\nTOOLS = {\n    \"reservas\": lambda q: \"Disponibilidad confirmada 21:00\",\n    \"horarios\": lambda q: \"Abierto de 12:00 a 00:00\",\n    \"precios\": lambda q: \"Menu ejecutivo $18000\",\n}\n\ndef mock_classifier(query: str) -> str:\n    q = query.lower()\n    if any(w in q for w in [\"mesa\", \"reservar\", \"reserva\"]):\n        return \"reservas\"\n    if any(w in q for w in [\"hora\", \"abren\", \"cierran\", \"horario\"]):\n        return \"horarios\"\n    if any(w in q for w in [\"precio\", \"cuanto sale\", \"menu\", \"cuesta\"]):\n        return \"precios\"\n    return \"direct\"\n\nEVAL_DATASET = [\n    (\"Quiero reservar mesa para 4\", \"reservas\", \"[reservas] Disponibilidad confirmada 21:00\"),\n    (\"A que hora abren hoy?\", \"horarios\", \"[horarios] Abierto de 12:00 a 00:00\"),\n    (\"Cuanto sale el menu?\", \"precios\", \"[precios] Menu ejecutivo $18000\"),\n    (\"Hola buenas tardes!\", \"direct\", \"Respuesta directa: Hola buenas tardes!\"),\n    (\"Tienen reserva para manana?\", \"reservas\", \"[reservas] Disponibilidad confirmada 21:00\"),\n]\n\n\ndef test_precision_enrutamiento_react_supera_80_porciento():\n    graph = build_react_graph(mock_classifier, TOOLS)\n    hits = 0\n    for query, exp_route, exp_answer in EVAL_DATASET:\n        out = graph.invoke({\"query\": query, \"route\": \"\", \"tool_output\": \"\", \"answer\": \"\", \"steps\": 0})\n        if out[\"route\"] == exp_route and out[\"answer\"] == exp_answer and out[\"steps\"] == 1:\n            hits += 1\n    assert hits / len(EVAL_DATASET) >= 0.80\n    assert hits == len(EVAL_DATASET)\n\n\ndef test_ruta_desconocida_cae_a_respuesta_directa():\n    graph = build_react_graph(lambda q: \"tool_inexistente\", TOOLS)\n    out = graph.invoke({\"query\": \"Test\", \"route\": \"\", \"tool_output\": \"\", \"answer\": \"\", \"steps\": 0})\n    assert out[\"answer\"] == \"Respuesta directa: Test\"\n"
+    }
+  ]
+}

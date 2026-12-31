@@ -1,0 +1,168 @@
+{
+  "skillId": "produccion/arquitectura-fde",
+  "questions": [
+    {
+      "id": "arch-q2",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Arrancás un proyecto con un cliente y el equipo quiere construir desde el día 1 un sistema multi-agente complejo. ¿Qué error de arquitectura conviene frenar y qué hacés en su lugar?",
+      "options": [
+        "Empezar por la complejidad sin validar el problema raíz, la métrica de éxito ni si un flujo simple o determinista ya resuelve la mayor parte; primero definir el problema y probar la solución más simple medible.",
+        "Usar Python en lugar de un lenguaje compilado para el prototipo.",
+        "Escribir tests antes de desplegar.",
+        "Elegir un modelo que soporte prompt caching."
+      ],
+      "correctIndex": 0,
+      "explanation": "Conviene empezar con patrones simples y componibles, y sumar autonomía solo cuando las evals muestren una mejora real para el negocio. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Conviene comenzar con patrones simples y componibles, añadiendo complejidad agéntica solo cuando demuestra ganancias medibles."
+        }
+      ]
+    },
+    {
+      "id": "arch-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Un cliente pide 'un agente' pero no tiene claro qué proceso de negocio quiere mejorar ni qué datos existen. ¿Cómo aplicás un método de arquitectura empresarial antes de elegir tecnología?",
+      "options": [
+        "Elegir primero el framework y después buscar un caso de uso.",
+        "Partir de la visión y los objetivos de negocio, y bajar de forma iterativa a arquitectura de negocio, datos, aplicaciones y tecnología, para que la implementación responda a un resultado concreto.",
+        "Definir el tamaño de batch de la GPU antes de hablar con el negocio.",
+        "Imponer la misma base de datos para todos los procesos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Un método como el ADM alinea objetivos de negocio con datos, aplicaciones y tecnología. Sin ese mapeo, se construye una herramienta desconectada del problema. Referencia: The Open Group — TOGAF Standard.",
+      "source": "The Open Group — TOGAF Standard",
+      "sources": [
+        {
+          "title": "The Open Group — TOGAF Standard",
+          "url": "https://www.opengroup.org/togaf",
+          "claim": "El estándar TOGAF y su Architecture Development Method (ADM) alinean objetivos de negocio con arquitectura de datos, aplicaciones y tecnología."
+        }
+      ]
+    },
+    {
+      "id": "arch-q5",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "El 80% de las consultas de un flujo son simples y el 20% requieren razonamiento complejo. ¿Cuál es el trade-off de enrutar por complejidad frente a mandar todo al modelo más grande?",
+      "options": [
+        "El routing manda lo simple a un modelo más rápido y barato y escala solo lo difícil; baja el costo medio, pero agrega un clasificador que puede equivocarse y debe evaluarse.",
+        "Usar siempre el modelo más grande es más barato porque evita mantener dos caminos.",
+        "El routing recorta las respuestas, así que ahorra tokens degradando todas las respuestas.",
+        "El routing elimina la necesidad de evals."
+      ],
+      "correctIndex": 0,
+      "explanation": "El patrón de routing dirige cada tipo de entrada al modelo y prompt adecuados. El riesgo es clasificar mal una consulta difícil; por eso se mide precisión del router y calidad de cada rama. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "El workflow de Routing clasifica entradas y dirige tareas simples a modelos más rápidos/económicos y complejas a modelos más capaces."
+        }
+      ]
+    },
+    {
+      "id": "arch-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "En un proyecto, investigación, arquitectura y entrega en el cliente tiran para lados distintos. ¿Qué responsabilidad distingue a un Forward Deployed Engineer al decidir entre una demo y un sistema en producción?",
+      "options": [
+        "Solo redactar propuestas, sin tocar código.",
+        "Trabajar cerca del cliente para convertir un problema real en un sistema de punta a punta: integración, evals, adopción y un resultado medible en la operación.",
+        "Entrenar únicamente modelos fundacionales desde cero.",
+        "Limitarse a diseñar pantallas."
+      ],
+      "correctIndex": 1,
+      "explanation": "El FDE cierra la brecha entre la capacidad del modelo y el impacto en la operación, iterando en producción con foco en confiabilidad y valor. Referencia: Building Effective Agents.",
+      "source": "The Open Group — TOGAF & Anthropic Engineering",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Llevar sistemas de AI a producción exige iterar cerca del dominio real, diseñar interfaces claras y medir impacto."
+        }
+      ]
+    },
+    {
+      "id": "arch-q4",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Estimaste el costo de un agente usando el precio de una sola llamada al LLM, pero en producción el costo por acción resuelta es varias veces mayor. ¿Qué faltó modelar?",
+      "options": [
+        "Los múltiples turnos, que reenvían historial, definiciones de tools y resultados; los reintentos y fallos; y que los tokens de salida suelen costar más que los de entrada. También la tasa de éxito y el cache hit rate.",
+        "Un recargo fijo de fin de semana que explica toda la diferencia.",
+        "El formato JSON, que siempre cuesta diez veces más que otros formatos.",
+        "Las llamadas a APIs externas, que siempre se facturan como tokens del LLM."
+      ],
+      "correctIndex": 0,
+      "explanation": "El costo por acción exitosa depende de turnos promedio, crecimiento del historial, proporción entrada/salida, caché y tasa de éxito. Una sola llamada subestima el costo real. Referencias: API Pricing; Prompt Caching.",
+      "source": "OpenAI API Pricing & Claude Prompt Caching",
+      "sources": [
+        {
+          "title": "OpenAI — API Pricing",
+          "url": "https://openai.com/business/pricing/#api",
+          "claim": "Los precios de API diferencian tokens de entrada, entrada cacheada y salida (siendo la salida significativamente más cara por millón de tokens)."
+        },
+        {
+          "title": "Claude Docs — Prompt Caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "claim": "Reutilizar prefijos cacheados reduce fuertemente el costo por turno en conversaciones y flujos agénticos repetitivos."
+        }
+      ]
+    },
+    {
+      "id": "arch-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, un agente calculó mal un precio y confirmó una reserva sin permiso porque la regla vivía en el prompt. ¿Qué rediseñás?",
+      "options": [
+        "Mover cálculos, permisos, stock y reglas duras a tools o código determinista y auditable, y dejar al LLM la interpretación de intención y el lenguaje.",
+        "Agregar al prompt 'no te equivoques con los precios'.",
+        "Pedirle al modelo que muestre más decimales.",
+        "Aumentar la temperatura para que explore otros precios."
+      ],
+      "correctIndex": 0,
+      "explanation": "Delegar invariantes críticas al modelo introduce fallos silenciosos. Encapsularlas en herramientas deterministas da garantías auditables y reduce alucinaciones. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Combinar código determinista para reglas y validaciones con LLMs solo donde se necesita flexibilidad produce sistemas más confiables."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "arch-w1",
+      "title": "Calculadora de Economía Unitaria y Costo por Acción Exitosa (con Prompt Caching y Routing)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "calc_action_economics(turns, uncached_in, cached_in, out_tokens, pricing, success_rate=1.0, revenue_per_action=0.0)",
+      "objective": "Implementá una calculadora de economía unitaria FDE que estime el costo real por acción **exitosa** (incluyendo reintentos por fallos, tokens cacheados vs no cacheados y margen bruto) para defender el pricing de un producto como Deka.",
+      "requirements": [
+        "`pricing` es un dict con precios por 1 millón de tokens: `{'input_per_m': float, 'cached_per_m': float, 'output_per_m': float}`.",
+        "Validá que `0 < success_rate <= 1.0` y `turns >= 1` (si no, lanzá `ValueError`).",
+        "Calculá el costo de una corrida: `run_cost = turns * ((uncached_in * input_per_m + cached_in * cached_per_m + out_tokens * output_per_m) / 1_000_000)`.",
+        "Calculá el costo efectivo por acción exitosa: `cost_per_success = run_cost / success_rate`.",
+        "Calculá `gross_margin_pct = ((revenue_per_action - cost_per_success) / revenue_per_action) * 100` si `revenue_per_action > 0`, si no `0.0`.",
+        "Retorná `{'run_cost': round(run_cost, 6), 'cost_per_success': round(cost_per_success, 6), 'gross_margin_pct': round(gross_margin_pct, 2), 'viable': gross_margin_pct >= 70.0}`."
+      ],
+      "example": {
+        "input": "calc_action_economics(turns=3, uncached_in=500, cached_in=2000, out_tokens=300, pricing=p, success_rate=0.9, revenue_per_action=0.05)",
+        "output": "{'run_cost': 0.0198, 'cost_per_success': 0.022, 'gross_margin_pct': 56.0, 'viable': False}"
+      },
+      "description": "Implementá calc_action_economics(...) modelando turnos, prompt caching, tasa de éxito y margen bruto por acción exitosa.",
+      "starterCode": "def calc_action_economics(\n    turns,\n    uncached_in,\n    cached_in,\n    out_tokens,\n    pricing,\n    success_rate=1.0,\n    revenue_per_action=0.0,\n):\n    \"\"\"\n    Calcula economía unitaria de un flujo agéntico:\n    - pricing: {'input_per_m': float, 'cached_per_m': float, 'output_per_m': float}\n    - retorna: {'run_cost', 'cost_per_success', 'gross_margin_pct', 'viable'}\n    \"\"\"\n    # TODO: validar entradas y calcular run_cost, cost_per_success, gross_margin_pct y viable (>=70%)\n    raise NotImplementedError(\"Completá calc_action_economics\")\n",
+      "referenceSolution": "def calc_action_economics(\n    turns,\n    uncached_in,\n    cached_in,\n    out_tokens,\n    pricing,\n    success_rate=1.0,\n    revenue_per_action=0.0,\n):\n    if turns < 1 or not (0.0 < success_rate <= 1.0):\n        raise ValueError(\"Parámetros inválidos\")\n\n    per_turn = (\n        uncached_in * pricing[\"input_per_m\"]\n        + cached_in * pricing[\"cached_per_m\"]\n        + out_tokens * pricing[\"output_per_m\"]\n    ) / 1_000_000.0\n    run_cost = turns * per_turn\n    cost_per_success = run_cost / success_rate\n    if revenue_per_action > 0:\n        margin = ((revenue_per_action - cost_per_success) / revenue_per_action) * 100.0\n    else:\n        margin = 0.0\n    return {\n        \"run_cost\": round(run_cost, 6),\n        \"cost_per_success\": round(cost_per_success, 6),\n        \"gross_margin_pct\": round(margin, 2),\n        \"viable\": margin >= 70.0,\n    }\n",
+      "testCode": "import pytest\nfrom solution import calc_action_economics\n\nPRICING = {\"input_per_m\": 3.0, \"cached_per_m\": 0.30, \"output_per_m\": 15.0}\n\n\ndef test_prompt_caching_baja_costo_y_hace_viable_el_margen():\n    sin_cache = calc_action_economics(4, 2500, 0, 200, PRICING, success_rate=0.9, revenue_per_action=0.10)\n    con_cache = calc_action_economics(4, 500, 2000, 200, PRICING, success_rate=0.9, revenue_per_action=0.10)\n    assert con_cache[\"cost_per_success\"] < sin_cache[\"cost_per_success\"]\n    assert con_cache[\"viable\"] is True\n    assert sin_cache[\"viable\"] is False\n\n\ndef test_baja_tasa_de_exito_penaliza_costo_por_exito():\n    r1 = calc_action_economics(2, 1000, 0, 200, PRICING, success_rate=1.0, revenue_per_action=0.10)\n    r2 = calc_action_economics(2, 1000, 0, 200, PRICING, success_rate=0.5, revenue_per_action=0.10)\n    assert r2[\"cost_per_success\"] == round(r1[\"cost_per_success\"] * 2, 6)\n\n\ndef test_parametros_invalidos_lanzan_value_error():\n    with pytest.raises(ValueError):\n        calc_action_economics(0, 100, 0, 100, PRICING)\n    with pytest.raises(ValueError):\n        calc_action_economics(1, 100, 0, 100, PRICING, success_rate=0.0)\n"
+    }
+  ]
+}

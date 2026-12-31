@@ -1,0 +1,435 @@
+{
+  "proposals": [
+    {
+      "id": "prop-seed-2",
+      "type": "new_skill",
+      "status": "approved",
+      "domainId": "apis",
+      "proposedSkillId": "apis/evals-observabilidad",
+      "proposedSkillName": "Evals y Observabilidad",
+      "notePath": "Escuelas/Escuela de AI/Langfuse.md",
+      "noteTitle": "Langfuse.md",
+      "description": "Tracing de agentes, datasets de evaluación determinista y LLM-as-a-judge en producción.",
+      "aliases": [
+        "langfuse",
+        "evals",
+        "observabilidad"
+      ],
+      "keywords": [
+        "langfuse",
+        "trace",
+        "span",
+        "evals",
+        "llm-as-a-judge",
+        "observability"
+      ],
+      "reason": "Sin coincidencias en skills actuales; competencia FDE distinta con volumen propio en APIs & Producción.",
+      "createdAt": "2026-12-30T10:05:00.000Z",
+      "resolvedSkillId": "apis/evals-observabilidad",
+      "resolvedAt": "2026-12-30T18:00:02.968Z"
+    },
+    {
+      "id": "prop-1798652780431-z45ef",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Meta/Accounts.md",
+      "noteTitle": "Accounts",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:00:22.151Z"
+    },
+    {
+      "id": "prop-1798652780431-2r2sp",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Agentes/Agentes de codigo.md",
+      "noteTitle": "Agentes de codigo",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:00:26.247Z"
+    },
+    {
+      "id": "prop-1798652780431-2tlvo",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Meta/Apps.md",
+      "noteTitle": "Apps",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:00:30.815Z"
+    },
+    {
+      "id": "prop-1798652780431-cp7tm",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Calculando precios/Como plantear el costo por acción.md",
+      "noteTitle": "Como plantear el costo por acción",
+      "targetSkillId": "rag/embeddings",
+      "candidateSkillIds": [
+        "rag/embeddings",
+        "agentes/contexto"
+      ],
+      "reason": "Varias coincidencias: rag/embeddings y agentes/contexto",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "rag/embeddings",
+      "resolvedAt": "2026-12-30T18:00:34.711Z"
+    },
+    {
+      "id": "prop-1798652780431-tl4m3",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Distillation.md",
+      "noteTitle": "Distillation",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:00:36.919Z"
+    },
+    {
+      "id": "prop-1798652780431-mucba",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/LLMS Locales.md",
+      "noteTitle": "LLMS Locales",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:00:38.903Z"
+    },
+    {
+      "id": "prop-1798652780431-tgjtm",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Los tipos de roles en la AI.md",
+      "noteTitle": "Los tipos de roles en la AI",
+      "targetSkillId": "rag/retrieval",
+      "candidateSkillIds": [
+        "rag/retrieval",
+        "agentes/contexto"
+      ],
+      "reason": "Varias coincidencias: rag/retrieval y agentes/contexto",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedSkillId": "rag/retrieval",
+      "resolvedAt": "2026-12-30T18:00:41.431Z"
+    },
+    {
+      "id": "prop-1798652780431-pw0x6",
+      "type": "assign_note",
+      "status": "rejected",
+      "notePath": "Escuelas/Escuela marketing/Mercado.md",
+      "noteTitle": "Mercado",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedAt": "2026-12-30T18:55:21.348Z"
+    },
+    {
+      "id": "prop-1798652780431-bm2dm",
+      "type": "assign_note",
+      "status": "rejected",
+      "notePath": "Escuelas/Escuela de AI/Meta/Meta.md",
+      "noteTitle": "Meta",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedAt": "2026-12-30T18:55:22.426Z"
+    },
+    {
+      "id": "prop-1798652780431-fa8mp",
+      "type": "assign_note",
+      "status": "rejected",
+      "notePath": "Escuelas/Escuela de AI/Meta/Onboarding.md",
+      "noteTitle": "Onboarding",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.431Z",
+      "resolvedAt": "2026-12-30T18:55:24.610Z"
+    },
+    {
+      "id": "prop-1798652780432-0kwe4",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Tipos de LMM.md",
+      "noteTitle": "Tipos de LMM",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.432Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:20:58.741Z"
+    },
+    {
+      "id": "prop-1798652780432-phy2l",
+      "type": "assign_note",
+      "status": "rejected",
+      "notePath": "Escuelas/Escuela de AI/Meta/Weebhook.md",
+      "noteTitle": "Weebhook",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.432Z",
+      "resolvedAt": "2026-12-30T18:55:25.251Z"
+    },
+    {
+      "id": "prop-1798652780432-199ay",
+      "type": "assign_note",
+      "status": "rejected",
+      "notePath": "Escuelas/Escuela de AI/Meta/Whatsapp Platform.md",
+      "noteTitle": "Whatsapp Platform",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "Sin coincidencias por palabras clave",
+      "createdAt": "2026-12-30T17:46:20.432Z",
+      "resolvedAt": "2026-12-30T18:55:25.905Z"
+    },
+    {
+      "id": "prop-1798653535596-dtbu3",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/LLMS.md",
+      "noteTitle": "LLMS",
+      "targetSkillId": "agentes/contexto",
+      "candidateSkillIds": [
+        "agentes/contexto",
+        "marketing/mercado"
+      ],
+      "reason": "Varias coincidencias: agentes/contexto y marketing/mercado",
+      "createdAt": "2026-12-30T17:58:55.596Z",
+      "resolvedSkillId": "agentes/contexto",
+      "resolvedAt": "2026-12-30T18:21:03.705Z"
+    },
+    {
+      "id": "prop-1798656693652-qp9i3",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Agentes/Agentes.md",
+      "noteTitle": "Agentes",
+      "targetSkillId": "agentes/harness",
+      "candidateSkillIds": [
+        "agentes/harness",
+        "agentes/contexto",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/harness y agentes/contexto y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/harness",
+      "resolvedAt": "2026-12-30T18:55:28.281Z"
+    },
+    {
+      "id": "prop-1798656693652-nwe1o",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Agentes/Contexto.md",
+      "noteTitle": "Contexto",
+      "targetSkillId": "agentes/harness",
+      "candidateSkillIds": [
+        "agentes/harness",
+        "agentes/contexto",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/harness y agentes/contexto y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/harness",
+      "resolvedAt": "2026-12-30T18:55:29.346Z"
+    },
+    {
+      "id": "prop-1798656693652-ye27o",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Errores de arquitectura.md",
+      "noteTitle": "Errores de arquitectura",
+      "targetSkillId": "agentes/harness",
+      "candidateSkillIds": [
+        "agentes/harness",
+        "agentes/contexto",
+        "produccion/arquitectura-fde",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/harness y agentes/contexto y produccion/arquitectura-fde y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/harness",
+      "resolvedAt": "2026-12-30T18:55:31.058Z"
+    },
+    {
+      "id": "prop-1798656693652-arkeb",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Hardware.md",
+      "noteTitle": "Hardware",
+      "targetSkillId": "infra/hardware-vram",
+      "candidateSkillIds": [
+        "infra/hardware-vram",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: infra/hardware-vram y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "infra/hardware-vram",
+      "resolvedAt": "2026-12-30T18:55:32.034Z"
+    },
+    {
+      "id": "prop-1798656693652-4l5jb",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Harness.md",
+      "noteTitle": "Harness",
+      "targetSkillId": "fundamentos/transformer",
+      "candidateSkillIds": [
+        "fundamentos/transformer",
+        "agentes/harness",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: fundamentos/transformer y agentes/harness y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:55:33.362Z"
+    },
+    {
+      "id": "prop-1798656693652-rr8xk",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Langfuse.md",
+      "noteTitle": "Langfuse",
+      "targetSkillId": null,
+      "candidateSkillIds": [],
+      "reason": "skill_id desconocido en frontmatter: apis/evals-observabilidad",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:55:34.402Z"
+    },
+    {
+      "id": "prop-1798656693652-cfh3m",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/MCP.md",
+      "noteTitle": "MCP",
+      "targetSkillId": "agentes/harness",
+      "candidateSkillIds": [
+        "agentes/harness",
+        "agentes/react",
+        "agentes/contexto",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/harness y agentes/react y agentes/contexto y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/harness",
+      "resolvedAt": "2026-12-30T18:55:35.650Z"
+    },
+    {
+      "id": "prop-1798656693652-4plln",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Quantization.md",
+      "noteTitle": "Quantization",
+      "targetSkillId": "infra/quantization",
+      "candidateSkillIds": [
+        "infra/quantization",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: infra/quantization y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "infra/quantization",
+      "resolvedAt": "2026-12-30T18:55:36.753Z"
+    },
+    {
+      "id": "prop-1798656693652-f5k5h",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/RAG.md",
+      "noteTitle": "RAG",
+      "targetSkillId": "rag/retrieval",
+      "candidateSkillIds": [
+        "rag/retrieval",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: rag/retrieval y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "rag/retrieval",
+      "resolvedAt": "2026-12-30T18:55:37.708Z"
+    },
+    {
+      "id": "prop-1798656693652-8f4rl",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Agentes/Think Act Observe ReAct.md",
+      "noteTitle": "Think Act Observe ReAct",
+      "targetSkillId": "agentes/harness",
+      "candidateSkillIds": [
+        "agentes/harness",
+        "agentes/react",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/harness y agentes/react y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/harness",
+      "resolvedAt": "2026-12-30T18:55:38.787Z"
+    },
+    {
+      "id": "prop-1798656693652-bq2yk",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Arquitectura/Togaff.md",
+      "noteTitle": "Togaff",
+      "targetSkillId": "agentes/contexto",
+      "candidateSkillIds": [
+        "agentes/contexto",
+        "produccion/arquitectura-fde",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: agentes/contexto y produccion/arquitectura-fde y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "agentes/contexto",
+      "resolvedAt": "2026-12-30T18:55:41.810Z"
+    },
+    {
+      "id": "prop-1798656693652-svuqw",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela de AI/Agentes/Tools.md",
+      "noteTitle": "Tools",
+      "targetSkillId": "fundamentos/transformer",
+      "candidateSkillIds": [
+        "fundamentos/transformer",
+        "agentes/harness",
+        "agentes/react",
+        "agentes/contexto",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: fundamentos/transformer y agentes/harness y agentes/react y agentes/contexto y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:51:33.652Z",
+      "resolvedSkillId": "fundamentos/transformer",
+      "resolvedAt": "2026-12-30T18:55:44.609Z"
+    },
+    {
+      "id": "prop-1798656921457-lb853",
+      "type": "assign_note",
+      "status": "approved",
+      "notePath": "Escuelas/Escuela marketing/Mercado.md",
+      "noteTitle": "Mercado",
+      "targetSkillId": "marketing/mercado",
+      "candidateSkillIds": [
+        "marketing/mercado",
+        "marketing/meta-whatsapp"
+      ],
+      "reason": "Varias coincidencias: marketing/mercado y marketing/meta-whatsapp",
+      "createdAt": "2026-12-30T18:55:21.457Z",
+      "resolvedSkillId": "marketing/mercado",
+      "resolvedAt": "2026-12-30T18:55:46.729Z"
+    }
+  ]
+}

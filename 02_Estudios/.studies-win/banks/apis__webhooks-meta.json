@@ -1,0 +1,75 @@
+{
+  "skillId": "apis/webhooks-meta",
+  "questions": [
+    {
+      "id": "meta-q1",
+      "prompt": "Al verificar el header X-Hub-Signature-256 de un webhook de Meta WhatsApp Cloud API, ¿por qué debes usar hmac.compare_digest() sobre el raw body en bytes en lugar de comparar el string con == sobre JSON re-serializado?",
+      "options": [
+        "Porque == no funciona con strings hexadecimales en Python 3.",
+        "Porque compare_digest evita timing attacks y firmar sobre el raw body preserva el orden exacto de claves/espacios que firmó Meta.",
+        "Porque Meta encripta el payload con AES-256 y compare_digest lo desencripta.",
+        "Porque JSON.parse elimina el header X-Hub-Signature-256."
+      ],
+      "correctIndex": 1,
+      "explanation": "Re-serializar JSON puede alterar espacios o el orden de propiedades invalidando el HMAC, y compare_digest realiza comparación en tiempo constante evitando fugas por timing.",
+      "source": "Meta Graph API — Webhooks Security (X-Hub-Signature-256)",
+      "sources": [
+        {
+          "title": "Meta Graph API — Webhooks Getting Started",
+          "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started",
+          "claim": "Meta firma el payload con SHA256 y lo envía en X-Hub-Signature-256 precedido por sha256=; se valida con el App Secret sobre el payload recibido."
+        }
+      ]
+    },
+    {
+      "id": "meta-q2",
+      "prompt": "Tu endpoint de webhook tarda 25 segundos en llamar al LLM antes de responder HTTP 200 a Meta. ¿Qué problema grave ocurre en producción?",
+      "options": [
+        "Meta interpreta el timeout como fallo, reintenta el mismo evento múltiples veces y dispara respuestas/acciones duplicadas si no hay ACK rápido + deduplicación por message_id.",
+        "Meta bloquea la cuenta permanentemente al primer request lento.",
+        "El certificado TLS vence a los 20 segundos.",
+        "Ninguno, Meta espera hasta 5 minutos por cada webhook."
+      ],
+      "correctIndex": 0,
+      "explanation": "Los webhooks deben responder 200 rápido (encolando el procesamiento asíncrono) y deduplicar por message_id de forma idempotente ante entregas at-least-once.",
+      "source": "Meta WhatsApp Cloud API — Webhooks Best Practices",
+      "sources": [
+        {
+          "title": "Meta WhatsApp Cloud API — Set up webhooks",
+          "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks",
+          "claim": "El endpoint debe responder 200 OK a las notificaciones; si no, Meta reintenta la entrega."
+        },
+        {
+          "title": "Meta Graph API — Webhooks Getting Started",
+          "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started",
+          "claim": "Las notificaciones deben responderse con 200 OK HTTPS."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "meta-w1",
+      "title": "Verificación HMAC-SHA256 y deduplicación idempotente de Webhooks Meta",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "description": "Implementá verify_meta_signature(raw_body: bytes, signature_header: str, app_secret: str) -> bool usando HMAC-SHA256 y hmac.compare_digest (espera prefijo 'sha256='). Además implementá DeduplicationStore con mark_if_new(message_id: str) -> bool que retorne True solo la primera vez que se ve un message_id (y False en duplicados).",
+      "starterCode": "import hashlib\nimport hmac\n\n\ndef verify_meta_signature(raw_body: bytes, signature_header: str, app_secret: str) -> bool:\n    \"\"\"\n    Valida X-Hub-Signature-256 ('sha256=<hex>') contra raw_body en tiempo constante.\n    \"\"\"\n    # TODO: implementar validación HMAC-SHA256\n    raise NotImplementedError(\"Completá verify_meta_signature\")\n\n\nclass DeduplicationStore:\n    def __init__(self):\n        self._seen = set()\n\n    def mark_if_new(self, message_id: str) -> bool:\n        \"\"\"\n        Retorna True si message_id no fue procesado aún y lo registra;\n        retorna False si ya existía.\n        \"\"\"\n        # TODO: implementar idempotencia\n        raise NotImplementedError(\"Completá mark_if_new\")\n",
+      "referenceSolution": "import hashlib\nimport hmac\n\n\ndef verify_meta_signature(raw_body: bytes, signature_header: str, app_secret: str) -> bool:\n    if not isinstance(raw_body, (bytes, bytearray)) or not signature_header or not app_secret:\n        return False\n    if not signature_header.startswith(\"sha256=\"):\n        return False\n    provided_sig = signature_header[len(\"sha256=\"):]\n    expected_sig = hmac.new(\n        app_secret.encode(\"utf-8\"),\n        bytes(raw_body),\n        hashlib.sha256,\n    ).hexdigest()\n    return hmac.compare_digest(expected_sig, provided_sig)\n\n\nclass DeduplicationStore:\n    def __init__(self):\n        self._seen = set()\n\n    def mark_if_new(self, message_id: str) -> bool:\n        if not message_id:\n            raise ValueError(\"message_id requerido\")\n        if message_id in self._seen:\n            return False\n        self._seen.add(message_id)\n        return True\n",
+      "testCode": "import hashlib\nimport hmac\nimport pytest\nfrom solution import verify_meta_signature, DeduplicationStore\n\n\ndef _sign(body: bytes, secret: str) -> str:\n    digest = hmac.new(secret.encode(\"utf-8\"), body, hashlib.sha256).hexdigest()\n    return f\"sha256={digest}\"\n\n\ndef test_firma_valida_devuelve_true():\n    body = b'{\"object\":\"whatsapp_business_account\",\"entry\":[]}'\n    secret = \"super-secret-meta\"\n    header = _sign(body, secret)\n    assert verify_meta_signature(body, header, secret) is True\n\n\ndef test_firma_alterada_o_sin_prefijo_devuelve_false():\n    body = b'{\"msg\":\"hola\"}'\n    secret = \"super-secret-meta\"\n    header = _sign(body, secret)\n    assert verify_meta_signature(body + b\" \", header, secret) is False\n    assert verify_meta_signature(body, header.replace(\"sha256=\", \"\"), secret) is False\n    assert verify_meta_signature(body, \"\", secret) is False\n\n\ndef test_deduplication_store_idempotente():\n    store = DeduplicationStore()\n    assert store.mark_if_new(\"wamid.123\") is True\n    assert store.mark_if_new(\"wamid.123\") is False\n    assert store.mark_if_new(\"wamid.456\") is True\n\n\ndef test_deduplication_rechaza_vacio():\n    store = DeduplicationStore()\n    with pytest.raises(ValueError):\n        store.mark_if_new(\"\")\n",
+      "signature": "verify_meta_signature(raw_body: bytes, signature_header: str, app_secret: str) -> bool\nDeduplicationStore.mark_if_new(message_id: str) -> bool",
+      "objective": "Verificá la autenticidad de los webhooks de Meta y descartá mensajes duplicados.",
+      "requirements": [
+        "Calculá el `HMAC-SHA256` de `raw_body` con `app_secret`, sobre los bytes originales.",
+        "Aceptá solo encabezados con prefijo `'sha256='` y compará las firmas con `hmac.compare_digest()`.",
+        "Retorná `False` si falta el encabezado, el secreto o la firma no coincide.",
+        "`mark_if_new` registra el mensaje y retorna `True` la primera vez; retorna `False` si está duplicado.",
+        "Lanzá `ValueError` si `message_id` está vacío."
+      ],
+      "example": {
+        "input": "store = DeduplicationStore()\nstore.mark_if_new(\"wamid.123\")\nstore.mark_if_new(\"wamid.123\")",
+        "output": "True\nFalse"
+      }
+    }
+  ]
+}

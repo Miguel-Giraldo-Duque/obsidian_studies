@@ -1,0 +1,163 @@
+{
+  "skillId": "agentes/harness",
+  "questions": [
+    {
+      "id": "harness-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tenés que automatizar la carga de reservas de un local. Los pasos son siempre los mismos y conocidos de antemano. ¿Conviene un workflow o un agente, y por qué?",
+      "options": [
+        "Un agente, porque siempre es más capaz que un workflow aunque el flujo sea fijo.",
+        "Un workflow: LLMs y tools se orquestan con rutas de código predefinidas, lo que da previsibilidad y menor costo; un agente conviene cuando el modelo debe decidir dinámicamente los pasos según el feedback del entorno.",
+        "Un agente, porque un workflow no puede llamar herramientas externas.",
+        "Un workflow, pero sin validación de esquemas, porque el flujo es fijo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Los workflows orquestan con código predefinido; los agentes dirigen su propio proceso en bucle. La recomendación práctica es empezar por el patrón más simple que resuelva el problema y sumar autonomía solo si mejora el resultado. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Workflows orquestan LLMs y tools mediante código predefinido; los agentes dirigen dinámicamente su propio proceso y uso de herramientas."
+        }
+      ]
+    },
+    {
+      "id": "harness-q2",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "En tu harness, una tool devuelve un error porque recibió un parámetro inválido. ¿Cómo lo manejás para que el agente pueda recuperarse?",
+      "options": [
+        "Devolver el error como una observación estructurada y accionable, para que el modelo corrija argumentos o cambie de estrategia dentro del presupuesto de pasos.",
+        "Abortar el proceso al primer fallo para no contaminar el historial.",
+        "Reintentar exactamente la misma llamada hasta que funcione.",
+        "Ocultar el error y devolver un resultado vacío como si hubiera tenido éxito."
+      ],
+      "correctIndex": 0,
+      "explanation": "Errores claros y accionables dan al modelo una señal del entorno para autocorregirse. Abortar pierde la tarea; reintentar lo mismo o esconder el error genera bucles o fallos silenciosos. Igual hace falta un límite de pasos. Referencia: Writing Effective Tools for Agents.",
+      "source": "Anthropic — Writing Effective Tools for Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Writing Effective Tools for Agents",
+          "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+          "claim": "Devolver mensajes de error claros y accionables desde las herramientas ayuda al agente a corregir su llamada sin desperdiciar iteraciones."
+        }
+      ]
+    },
+    {
+      "id": "harness-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Para un agente de código, un compañero propone exponer uno a uno todos los endpoints de una API REST, con respuestas completas sin paginar. ¿Cuál es el riesgo frente a diseñar pocas tools orientadas a tareas?",
+      "options": [
+        "Ninguno: más tools siempre dan más capacidad al agente.",
+        "Satura el contexto con ruido, sube costo y latencia, y confunde la elección entre tools casi solapadas; conviene consolidar flujos en pocas tools de alto valor con respuestas concisas o paginadas.",
+        "Los modelos solo soportan un máximo técnico de 3 tools por llamada.",
+        "REST no puede serializarse en JSON, así que las tools fallan."
+      ],
+      "correctIndex": 1,
+      "explanation": "La interfaz agente-computadora debe pensarse para el modelo: pocas herramientas claras, parámetros sin ambigüedad y salidas relevantes. Mapear endpoints crudos aumenta tokens y errores de selección. Referencia: Writing Effective Tools for Agents.",
+      "source": "Anthropic — Writing Effective Tools for Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Writing Effective Tools for Agents",
+          "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+          "claim": "Consolidar herramientas de alto impacto y devolver respuestas concisas y relevantes evita saturar el contexto y mejora la precisión de selección."
+        }
+      ]
+    },
+    {
+      "id": "harness-q4",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Un agente de código autónomo edita archivos y ejecuta comandos. Comparás dos defensas: una instrucción en el system prompt ('no borres archivos importantes') versus controles en el harness. ¿Qué elegís y cuál es el trade-off?",
+      "options": [
+        "Solo el system prompt, porque es más simple y el modelo siempre lo respeta.",
+        "Controles deterministas en el harness: sandbox aislado, permisos mínimos, allowlists, aprobación humana para acciones irreversibles y límites de pasos/tiempo. El prompt ayuda, pero no es una barrera confiable ante prompt injection o alucinación.",
+        "Subir la temperatura para que el agente evite repetir comandos peligrosos.",
+        "Guardar el historial en una base vectorial para auditar después del daño."
+      ],
+      "correctIndex": 1,
+      "explanation": "Los prompts son defensa blanda. La contención real vive fuera del modelo: aislamiento, mínimo privilegio, aprobaciones y límites duros. El costo es algo más de fricción operativa, a cambio de limitar el impacto. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Los agentes autónomos requieren sandboxing, puntos de control y guardrails deterministas para limitar impacto y costos."
+        }
+      ]
+    },
+    {
+      "id": "harness-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Tu agente de código genera un parche que 'parece correcto', pero en producción rompe un caso borde. ¿Qué rediseño del harness ataca mejor la causa?",
+      "options": [
+        "Cerrar el bucle con verificación objetiva: correr tests y linters, devolver los fallos reales como observación y repetir hasta que la suite pase o se agote el presupuesto.",
+        "Cambiar a un modelo con menos parámetros para que genere código más simple.",
+        "Impedir que el agente lea el repositorio, para reducir distracciones.",
+        "Pedirle al modelo que declare un porcentaje de confianza y aceptar si supera 90%."
+      ],
+      "correctIndex": 0,
+      "explanation": "Los agentes de código son efectivos cuando el entorno devuelve ground truth verificable (tests, compilador). La confianza declarada por el modelo no reemplaza esa verificación. Referencia: Building Effective Agents.",
+      "source": "Anthropic — Building Effective Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "Los agentes de código sobresalen porque los tests automatizados brindan feedback verificable del entorno en cada iteración."
+        }
+      ]
+    },
+    {
+      "id": "harness-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, tu agente queda atrapado repitiendo exactamente la misma llamada a tool fallida 4 veces seguidas y consume todo el presupuesto. ¿Qué rediseñás primero?",
+      "options": [
+        "Subir `max_steps` de 5 a 50 para darle más intentos.",
+        "Detectar llamadas idénticas repetidas, inyectar una observación que exija cambiar de estrategia y cortar o escalar al superar un umbral.",
+        "Ocultarle al modelo el mensaje de error para que no se distraiga.",
+        "Reiniciar el runtime del modelo después de cada paso."
+      ],
+      "correctIndex": 1,
+      "explanation": "Subir el límite solo prolonga el bucle y quema tokens. Un detector de repeticiones más un presupuesto de pasos corta el ciclo y fuerza recuperación o escalado limpio. Referencia: Effective Context Engineering for AI Agents.",
+      "source": "Anthropic — Effective Context Engineering for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Effective Context Engineering for AI Agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "claim": "Mantener el estado limpio y controlar la trayectoria del agente evita acumulación de ruido y bucles improductivos."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "harness-w1",
+      "title": "Agent Harness con detección de bucles, presupuesto de pasos y compactación (≥80% en eval suite)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "run_harness(model, tools, task, max_steps=6, max_obs_chars=120)",
+      "objective": "Construí un agent harness determinista que ejecute herramientas de forma segura, trunque observaciones largas para proteger el contexto, corte llamadas repetidas idénticas (circuit breaker) y resuelva ≥80% de una suite multi-paso.",
+      "requirements": [
+        "Iniciá `estado = {'task': task, 'historial': [], 'pasos': 0}` y ejecutá hasta `max_steps` iteraciones llamando a `model(estado)`.",
+        "Si `accion['tipo'] == 'final'`, retorná `{'ok': True, 'respuesta': accion['respuesta'], 'pasos': estado['pasos']}`.",
+        "Si `accion['tipo'] == 'tool'`, detectá repetición: si la misma `(herramienta, json_args)` ya se llamó 2 veces seguidas, no la ejecutes de nuevo; agregá una observación con `'error': 'loop_detected'`.",
+        "Si la herramienta no existe o lanza excepción, registrá `{'rol': 'observacion', 'herramienta': nombre, 'error': str(exc)}` sin abortar.",
+        "Si la herramienta devuelve un string de largo > `max_obs_chars`, truncá a `max_obs_chars` chars y agregá `'...[truncado]'`.",
+        "Si agotás `max_steps` sin respuesta final, retorná `{'ok': False, 'error': 'max_steps_exceeded', 'pasos': estado['pasos']}`."
+      ],
+      "example": {
+        "input": "run_harness(model, {'buscar': fn}, 'Precio de plan Pro', max_steps=5)",
+        "output": "{'ok': True, 'respuesta': '$49/mes', 'pasos': 2}"
+      },
+      "description": "Implementá run_harness(model, tools, task, max_steps=6, max_obs_chars=120) con manejo de errores, truncado de observaciones, circuit breaker de bucles y evaluación multi-caso.",
+      "starterCode": "import json\n\ndef run_harness(model, tools, task, max_steps=6, max_obs_chars=120):\n    \"\"\"\n    Agent harness determinista con:\n    - presupuesto de pasos (max_steps)\n    - manejo de errores como observación estructurada\n    - truncado de observaciones largas (max_obs_chars)\n    - circuit breaker si se repite exactamente la misma llamada 2 veces seguidas\n    \"\"\"\n    # TODO: implementar run_harness\n    raise NotImplementedError(\"Completá run_harness\")\n",
+      "referenceSolution": "import json\n\ndef run_harness(model, tools, task, max_steps=6, max_obs_chars=120):\n    estado = {\"task\": task, \"historial\": [], \"pasos\": 0}\n    last_sig = None\n    repeat_count = 0\n\n    for _ in range(max_steps):\n        estado[\"pasos\"] += 1\n        accion = model(estado)\n        if accion.get(\"tipo\") == \"final\":\n            return {\"ok\": True, \"respuesta\": accion[\"respuesta\"], \"pasos\": estado[\"pasos\"]}\n\n        nombre = accion.get(\"herramienta\")\n        args = accion.get(\"args\") or {}\n        sig = (nombre, json.dumps(args, sort_keys=True))\n\n        if sig == last_sig:\n            repeat_count += 1\n        else:\n            last_sig = sig\n            repeat_count = 1\n\n        if repeat_count >= 2:\n            estado[\"historial\"].append({\n                \"rol\": \"observacion\",\n                \"herramienta\": nombre,\n                \"error\": \"loop_detected: cambiá de estrategia o parámetros\",\n            })\n            continue\n\n        if nombre not in tools:\n            estado[\"historial\"].append({\n                \"rol\": \"observacion\",\n                \"herramienta\": nombre,\n                \"error\": f\"Herramienta desconocida: {nombre}\",\n            })\n            continue\n\n        try:\n            res = tools[nombre](**args)\n            if isinstance(res, str) and len(res) > max_obs_chars:\n                res = res[:max_obs_chars] + \"...[truncado]\"\n            estado[\"historial\"].append({\n                \"rol\": \"observacion\",\n                \"herramienta\": nombre,\n                \"resultado\": res,\n            })\n        except Exception as exc:\n            estado[\"historial\"].append({\n                \"rol\": \"observacion\",\n                \"herramienta\": nombre,\n                \"error\": str(exc),\n            })\n\n    return {\"ok\": False, \"error\": \"max_steps_exceeded\", \"pasos\": estado[\"pasos\"]}\n",
+      "testCode": "from solution import run_harness\n\n\ndef test_suite_eval_multipaso_supera_80_porciento():\n    tools = {\n        \"get_price\": lambda sku: {\"pro\": \"$49\", \"team\": \"$199\"}[sku],\n        \"read_log\": lambda: \"X\" * 300,\n    }\n\n    def m1(st):\n        if not st[\"historial\"]:\n            return {\"tipo\": \"tool\", \"herramienta\": \"get_price\", \"args\": {\"sku\": \"pro\"}}\n        return {\"tipo\": \"final\", \"respuesta\": st[\"historial\"][-1][\"resultado\"]}\n\n    def m2(st):\n        if not st[\"historial\"]:\n            return {\"tipo\": \"tool\", \"herramienta\": \"get_price\", \"args\": {\"sku\": \"bad\"}}\n        if \"error\" in st[\"historial\"][-1]:\n            return {\"tipo\": \"tool\", \"herramienta\": \"get_price\", \"args\": {\"sku\": \"team\"}}\n        return {\"tipo\": \"final\", \"respuesta\": st[\"historial\"][-1][\"resultado\"]}\n\n    def m3(st):\n        if not st[\"historial\"]:\n            return {\"tipo\": \"tool\", \"herramienta\": \"read_log\", \"args\": {}}\n        obs = st[\"historial\"][-1][\"resultado\"]\n        assert obs.endswith(\"...[truncado]\")\n        return {\"tipo\": \"final\", \"respuesta\": \"ok_truncado\"}\n\n    def m4(st):\n        if len(st[\"historial\"]) < 2:\n            return {\"tipo\": \"tool\", \"herramienta\": \"get_price\", \"args\": {\"sku\": \"pro\"}}\n        assert \"loop_detected\" in st[\"historial\"][-1].get(\"error\", \"\")\n        return {\"tipo\": \"final\", \"respuesta\": \"salio_del_bucle\"}\n\n    def m5(st):\n        if not st[\"historial\"]:\n            return {\"tipo\": \"tool\", \"herramienta\": \"fantasma\", \"args\": {}}\n        return {\"tipo\": \"final\", \"respuesta\": \"fallback\"}\n\n    expected = [\"$49\", \"$199\", \"ok_truncado\", \"salio_del_bucle\", \"fallback\"]\n    models = [m1, m2, m3, m4, m5]\n    passed = 0\n    for model, exp in zip(models, expected):\n        out = run_harness(model, tools, \"eval\", max_steps=5, max_obs_chars=80)\n        if out[\"ok\"] and out[\"respuesta\"] == exp:\n            passed += 1\n    assert passed / len(models) >= 0.80\n    assert passed == 5\n\n\ndef test_corta_al_agotar_max_steps():\n    infinite = lambda st: {\"tipo\": \"tool\", \"herramienta\": \"ping\", \"args\": {\"n\": st[\"pasos\"]}}\n    out = run_harness(infinite, {\"ping\": lambda n: n}, \"loop\", max_steps=3)\n    assert out[\"ok\"] is False\n    assert out[\"error\"] == \"max_steps_exceeded\"\n    assert out[\"pasos\"] == 3\n"
+    }
+  ]
+}

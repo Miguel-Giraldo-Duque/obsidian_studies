@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-12-08
 fecha_cornell: 2026-12-09
 fuente: ""
+skill_id: infra/quantization
 ---
 # Sesión estudio — Sin título
 

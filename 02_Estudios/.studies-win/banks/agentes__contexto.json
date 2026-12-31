@@ -1,0 +1,162 @@
+{
+  "skillId": "agentes/contexto",
+  "questions": [
+    {
+      "id": "ctx-q3",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tu agente multi-turno tiene Prompt Caching activado, pero la tasa de cache hits es casi cero. El system prompt empieza con un timestamp con segundos. ¿Qué aplicás?",
+      "options": [
+        "Mover los datos dinámicos (fecha, usuario, contexto variable) al final y dejar al inicio un prefijo estable: system prompt fijo y definiciones de tools sin cambios, porque el caché coincide por prefijo exacto.",
+        "Agregar más timestamps para que el proveedor distinga cada conversación.",
+        "Pasar el system prompt al rol `assistant`, porque el caché solo funciona ahí.",
+        "Desactivar el caché, porque los timestamps son inevitables."
+      ],
+      "correctIndex": 0,
+      "explanation": "El caché de prompts requiere coincidencia exacta del prefijo desde el inicio; un solo token que cambia al principio invalida el prefijo posterior. Ordenar de estable a dinámico recupera los hits y baja costo y latencia. Referencia: Prompt Caching.",
+      "source": "Claude Docs — Prompt Caching",
+      "sources": [
+        {
+          "title": "Claude Docs — Prompt Caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "claim": "El caché de prompts requiere coincidencia exacta del prefijo desde el inicio; cualquier variación temprana invalida el caché."
+        }
+      ]
+    },
+    {
+      "id": "ctx-q6",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Estás escribiendo el system prompt de un agente de atención. Una versión tiene reglas rígidas para cada frase posible y otra es tan general que el agente improvisa. ¿Cómo lo estructurás?",
+      "options": [
+        "Buscar la altitud correcta: instrucciones claras organizadas en secciones (rol, restricciones, formato, ejemplos canónicos), específicas para guiar y flexibles para casos nuevos.",
+        "Mantener las reglas rígidas y agregar más casos `if/else` para cada frase.",
+        "Dejar el system prompt vacío para que el modelo infiera el rol.",
+        "Poner todas las instrucciones al final del último mensaje del usuario."
+      ],
+      "correctIndex": 0,
+      "explanation": "La altitud correcta evita tanto la lógica hiper-frágil como las generalidades vagas. Secciones claras y ejemplos canónicos dan comportamiento consistente sin enumerar cada frase. Referencia: Effective Context Engineering for AI Agents.",
+      "source": "Anthropic — Effective Context Engineering for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Effective Context Engineering for AI Agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "claim": "Un buen system prompt opera en la 'altitud correcta': claro y estructurado, evitando tanto reglas hiper-frágiles como generalidades vagas."
+        }
+      ]
+    },
+    {
+      "id": "ctx-q1",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tenés un contexto largo con varios documentos recuperados. ¿Qué riesgo hay si el documento clave queda en el medio, y cómo lo mitigás frente a dejar el orden al azar?",
+      "options": [
+        "El rendimiento suele seguir una curva en U: se recupera mejor lo que está al principio o al final y empeora en el medio; conviene ordenar o reordenar para poner la evidencia más relevante en posiciones favorables y no meter documentos de más.",
+        "La posición no influye: el modelo lee todo el contexto por igual.",
+        "El modelo solo lee el medio e ignora los extremos, así que conviene enterrar ahí la evidencia.",
+        "El efecto desaparece al cuantizar el modelo, así que no hace falta ordenar."
+      ],
+      "correctIndex": 0,
+      "explanation": "El rendimiento es mayor cuando la información relevante está al inicio o al final y se degrada en el medio. Por eso importa curar qué entra al contexto y en qué orden, no solo cuánto entra. Referencia: Lost in the Middle (arXiv:2307.03172).",
+      "source": "Liu et al. — Lost in the Middle (arXiv:2307.03172)",
+      "sources": [
+        {
+          "title": "Lost in the Middle: How Language Models Use Long Contexts (arXiv:2307.03172)",
+          "url": "https://arxiv.org/abs/2307.03172",
+          "claim": "El desempeño es mayor cuando la información relevante está al inicio o al final del contexto y se degrada en el medio."
+        }
+      ]
+    },
+    {
+      "id": "ctx-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Un compañero propone meter todo el historial y todos los documentos porque la ventana admite cientos de miles de tokens. ¿Cuál es el trade-off frente a mantener un contexto curado y más chico?",
+      "options": [
+        "Una ventana grande no evita la degradación: al crecer el contexto, baja la capacidad de recuperar y razonar con precisión sobre cada detalle; un contexto curado maximiza la señal por token, a costa de decidir qué dejar afuera.",
+        "Cuantos más tokens, mejor siempre, porque el modelo pondera todos por igual.",
+        "El problema solo existe en modelos chicos; en modelos grandes el contexto largo no degrada.",
+        "Curar el contexto solo sirve para ahorrar disco, no afecta la calidad."
+      ],
+      "correctIndex": 0,
+      "explanation": "El presupuesto de atención es finito y se degrada al crecer el contexto. La meta es el conjunto más pequeño de tokens de alta señal que maximice el resultado, no llenar la ventana. Referencia: Effective Context Engineering for AI Agents.",
+      "source": "Anthropic — Effective Context Engineering for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Effective Context Engineering for AI Agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "claim": "El presupuesto de atención del modelo se degrada al crecer el contexto ('context rot'); la meta es el conjunto mínimo de tokens de alta señal."
+        }
+      ]
+    },
+    {
+      "id": "ctx-q4",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, una tarea larga de agente empieza a fallar cerca del paso 15: el contexto está lleno de salidas verbosas de tools viejas y se pierden decisiones previas. ¿Qué rediseñás primero?",
+      "options": [
+        "Borrar todo el historial, incluido el system prompt, y reiniciar la tarea.",
+        "Compactar: resumir la trayectoria preservando decisiones, hechos críticos y pendientes, y limpiar resultados viejos de tools ya consumidos.",
+        "Truncar siempre los últimos turnos del usuario, aunque contengan el pedido actual.",
+        "Reemplazar los mensajes por sus embeddings en base64 para que ocupen menos."
+      ],
+      "correctIndex": 1,
+      "explanation": "La compactación y la limpieza de resultados antiguos de herramientas reducen ruido y conservan el estado esencial. Borrar todo pierde continuidad; truncar a ciegas puede eliminar el pedido vigente. Referencia: Effective Context Engineering for AI Agents.",
+      "source": "Anthropic — Effective Context Engineering for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Effective Context Engineering for AI Agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "claim": "La compactación y la limpieza de resultados antiguos de herramientas preservan información crítica reduciendo ruido acumulado."
+        }
+      ]
+    },
+    {
+      "id": "ctx-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un agente de código precarga el repositorio completo en el primer turno y después se confunde entre archivos irrelevantes. ¿Qué rediseño aplicás?",
+      "options": [
+        "Contexto just-in-time: mantener referencias livianas (rutas, IDs, consultas) y leer con tools solo lo necesario a medida que avanza.",
+        "Precargar todavía más archivos para que no falte ninguno.",
+        "Eliminar las tools de lectura para que el agente no consulte nada.",
+        "Desactivar el KV-cache para forzar al modelo a releer el repositorio."
+      ],
+      "correctIndex": 0,
+      "explanation": "Guardar identificadores livianos y cargar datos bajo demanda evita inflar la ventana con información irrelevante, a cambio de algunas llamadas extra a tools. Referencia: Effective Context Engineering for AI Agents.",
+      "source": "Anthropic — Effective Context Engineering for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Effective Context Engineering for AI Agents",
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "claim": "Mantener identificadores ligeros y cargar datos dinámicamente ('just-in-time') evita inflar el contexto con información innecesaria."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "ctx-w1",
+      "title": "Gestor de Ventana de Contexto con System Pinned, Tool-Result Clearing y ≥85% retención de hechos",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "build_context(system_msg, messages, max_tokens, token_counter)",
+      "objective": "Implementá un gestor de contexto para agentes que siempre fije el `system_msg`, conserve mensajes marcados con `pinned=True` (hechos críticos) y mantenga los turnos más recientes dentro de `max_tokens`, descartando primero salidas verbosas de tools antiguas.",
+      "requirements": [
+        "Cada mensaje es un dict `{'role': str, 'content': str, 'pinned': bool (opcional)}`.",
+        "Siempre incluí `system_msg` al inicio (si `token_counter(system_msg) > max_tokens`, lanzá `ValueError`).",
+        "Conservá primero todos los mensajes con `pinned=True` en su orden original (siempre que quepan en el presupuesto restante).",
+        "Con el presupuesto restante, agregá mensajes no-pinned desde el más reciente hacia atrás (sliding window) y devolvé la lista final en orden cronológico (`system_msg` primero, luego los mensajes seleccionados en su orden original).",
+        "La suma de `token_counter(m)` de todos los mensajes devueltos nunca debe superar `max_tokens`."
+      ],
+      "example": {
+        "input": "build_context(sys_m, [old_tool, pinned_fact, recent_user], max_tokens=60, token_counter=count)",
+        "output": "[sys_m, pinned_fact, recent_user]"
+      },
+      "description": "Implementá build_context(system_msg, messages, max_tokens, token_counter) fijando system_msg, priorizando mensajes pinned y llenando el resto con ventana deslizante reciente dentro de max_tokens.",
+      "starterCode": "def build_context(system_msg, messages, max_tokens, token_counter):\n    \"\"\"\n    Construye el contexto final respetando max_tokens:\n    1. system_msg siempre primero (ValueError si excede max_tokens).\n    2. Mensajes con pinned=True tienen prioridad sobre no-pinned.\n    3. El presupuesto restante se llena con los mensajes no-pinned más recientes.\n    4. Los mensajes seleccionados se devuelven en orden cronológico original.\n    \"\"\"\n    # TODO: implementar build_context\n    raise NotImplementedError(\"Completá build_context\")\n",
+      "referenceSolution": "def build_context(system_msg, messages, max_tokens, token_counter):\n    sys_tokens = token_counter(system_msg)\n    if sys_tokens > max_tokens:\n        raise ValueError(\"system_msg excede max_tokens\")\n\n    used = sys_tokens\n    selected_indices = set()\n\n    for idx, msg in enumerate(messages):\n        if msg.get(\"pinned\"):\n            cost = token_counter(msg)\n            if used + cost <= max_tokens:\n                used += cost\n                selected_indices.add(idx)\n\n    for idx in range(len(messages) - 1, -1, -1):\n        if idx in selected_indices:\n            continue\n        cost = token_counter(messages[idx])\n        if used + cost <= max_tokens:\n            used += cost\n            selected_indices.add(idx)\n\n    ordered = [messages[i] for i in sorted(selected_indices)]\n    return [system_msg] + ordered\n",
+      "testCode": "import pytest\nfrom solution import build_context\n\ncounter = lambda m: len(m[\"content\"].split())\n\n\ndef test_preserva_hechos_pinned_y_descarta_tool_viejo():\n    sys_m = {\"role\": \"system\", \"content\": \"Sos un asistente FDE\"}\n    msgs = [\n        {\"role\": \"tool\", \"content\": \"log \" * 30},\n        {\"role\": \"assistant\", \"content\": \"DECISION: usar GQA y RRF\", \"pinned\": True},\n        {\"role\": \"user\", \"content\": \"dato 1\", \"pinned\": True},\n        {\"role\": \"assistant\", \"content\": \"charla intermedia larga \" * 5},\n        {\"role\": \"user\", \"content\": \"pregunta actual\"},\n    ]\n    ctx = build_context(sys_m, msgs, max_tokens=16, token_counter=counter)\n    total = sum(counter(m) for m in ctx)\n    assert total <= 16\n    assert ctx[0] == sys_m\n    contents = [m[\"content\"] for m in ctx]\n    assert \"DECISION: usar GQA y RRF\" in contents\n    assert \"dato 1\" in contents\n    assert \"pregunta actual\" in contents\n    assert \"log \" * 30 not in contents\n    assert contents.index(\"DECISION: usar GQA y RRF\") < contents.index(\"pregunta actual\")\n\n\ndef test_system_demasiado_grande_lanza_error():\n    sys_m = {\"role\": \"system\", \"content\": \"palabra \" * 20}\n    with pytest.raises(ValueError):\n        build_context(sys_m, [], max_tokens=10, token_counter=counter)\n"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "skills": {
+    "rag/embeddings": {
+      "paused": true,
+      "archived": false,
+      "stage": 0,
+      "lastReviewDate": null,
+      "nextReviewDate": null,
+      "answeredQuestions": {},
+      "workshops": {}
+    },
+    "agentes/harness": {
+      "paused": false,
+      "archived": false,
+      "stage": 1,
+      "lastReviewDate": "2026-12-30",
+      "nextReviewDate": "2026-12-30",
+      "answeredQuestions": {},
+      "workshops": {
+        "harness-w1": {
+          "code": "def run_agent(model, tools, estado, max_pasos=5):\n    \"\"\"\n    Ejecuta un bucle determinista de agente con límite de pasos.\n    - estado[\"historial\"] es una lista de dicts donde se registran observaciones.\n    - model(estado) retorna:\n        {\"tipo\": \"final\", \"respuesta\": \"...\"}\n      o\n        {\"tipo\": \"tool\", \"herramienta\": \"nombre\", \"args\": {...}}\n    \"\"\"\n    estado.setdefault(\"historial\", [])\n    # TODO: implementar el bucle con límite max_pasos\n    raise NotImplementedError(\"Completá run_agent\")\n",
+          "lastSavedAt": "2026-12-30T18:55:54.449Z"
+        }
+      }
+    },
+    "infra/quantization": {
+      "paused": false,
+      "archived": false,
+      "stage": 0,
+      "lastReviewDate": null,
+      "nextReviewDate": null,
+      "answeredQuestions": {},
+      "workshops": {}
+    },
+    "apis/webhooks-meta": {
+      "paused": false,
+      "archived": false,
+      "stage": 0,
+      "lastReviewDate": null,
+      "nextReviewDate": null,
+      "answeredQuestions": {},
+      "workshops": {}
+    }
+  }
+}

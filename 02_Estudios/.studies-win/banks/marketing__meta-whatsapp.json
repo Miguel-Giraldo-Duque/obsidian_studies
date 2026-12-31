@@ -1,0 +1,162 @@
+{
+  "skillId": "marketing/meta-whatsapp",
+  "questions": [
+    {
+      "id": "meta-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Estás registrando el endpoint de webhooks de WhatsApp Cloud API. Meta hace una solicitud GET con `hub.mode`, `hub.verify_token` y `hub.challenge`. ¿Qué debe hacer tu servidor?",
+      "options": [
+        "Responder con tu App Secret en texto plano.",
+        "Si `hub.mode` es `subscribe` y `hub.verify_token` coincide con el token que configuraste, responder 200 con el valor de `hub.challenge` en texto plano; si no, rechazar.",
+        "Pedir un código OTP por SMS antes de responder.",
+        "Devolver el access token permanente en el cuerpo."
+      ],
+      "correctIndex": 1,
+      "explanation": "El handshake de verificación comprueba que controlás el endpoint y conocés el verify token. Si no devolvés exactamente el challenge, el registro falla. Referencia: Meta for Developers — Webhooks Getting Started.",
+      "source": "Meta for Developers — Webhooks Getting Started",
+      "sources": [
+        {
+          "title": "Meta for Developers — Webhooks Getting Started",
+          "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started",
+          "claim": "La verificación de endpoint envía GET con hub.mode, hub.verify_token y hub.challenge; el servidor valida el token y responde con hub.challenge."
+        }
+      ]
+    },
+    {
+      "id": "meta-q4",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "En el onboarding de un local necesitás conectar su número a WhatsApp Cloud API. ¿Cómo se relacionan Business Portfolio, App, WABA y Phone Number ID?",
+      "options": [
+        "El Business Portfolio agrupa cuentas y activos; la App conecta código y webhooks; la WABA contiene los Phone Number IDs y las plantillas.",
+        "Cada número exige un Business Portfolio y una App separados.",
+        "La WABA es el servidor donde corre tu código.",
+        "El Phone Number ID es el número personal del dueño."
+      ],
+      "correctIndex": 0,
+      "explanation": "Entender la jerarquía evita errores de onboarding: permisos del usuario de sistema, tokens asignados a la WABA correcta y suscripción de la App a esa WABA. Referencia: WhatsApp Cloud API Get Started.",
+      "source": "Meta for Developers — WhatsApp Cloud API Get Started",
+      "sources": [
+        {
+          "title": "Meta for Developers — WhatsApp Cloud API Get Started",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+          "claim": "La integración combina una Meta App con una WhatsApp Business Account (WABA) y sus Phone Number IDs gestionados dentro del Business Portfolio."
+        }
+      ]
+    },
+    {
+      "id": "meta-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Recibís un POST de WhatsApp Cloud API y querés asegurar que viene de Meta. ¿Cuál es el trade-off de confiar en un header como User-Agent frente a validar la firma?",
+      "options": [
+        "User-Agent es fácil de falsificar. Hay que calcular HMAC-SHA256 sobre el raw body exacto con el App Secret y compararlo en tiempo constante con `X-Hub-Signature-256`; si re-serializás el JSON, la firma deja de coincidir.",
+        "User-Agent alcanza porque Meta siempre usa el mismo valor y nadie puede copiarlo.",
+        "La firma se valida buscando `hub.verify_token` dentro del JSON del POST.",
+        "Alcanza con que `object` sea `whatsapp_business_account`."
+      ],
+      "correctIndex": 0,
+      "explanation": "Meta firma las notificaciones con HMAC-SHA256 usando el App Secret. La comparación en tiempo constante y el uso de los bytes crudos evitan spoofing y fallos por reserialización. Referencia: Meta for Developers — Webhooks Getting Started.",
+      "source": "Meta for Developers — Webhooks Getting Started",
+      "sources": [
+        {
+          "title": "Meta for Developers — Webhooks Getting Started",
+          "url": "https://developers.facebook.com/docs/graph-api/webhooks/getting-started",
+          "claim": "Meta firma las notificaciones POST con HMAC-SHA256 usando el App Secret en el header X-Hub-Signature-256 (sha256=...)."
+        }
+      ]
+    },
+    {
+      "id": "meta-q5",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tu handler asume que todo webhook trae un mensaje entrante, pero a veces falla o dispara respuestas raras. ¿Qué diferencia entre `value.messages` y `value.statuses` explica el problema?",
+      "options": [
+        "`statuses` informa estados de tus mensajes salientes (sent, delivered, read, failed); si no lo filtrás, podés tratar un recibo como mensaje entrante o fallar al leer un texto que no existe.",
+        "`statuses` contiene fotos de perfil.",
+        "`messages` solo llega durante el GET de verificación.",
+        "`statuses` siempre indica que la cuenta fue bloqueada."
+      ],
+      "correctIndex": 0,
+      "explanation": "El mismo endpoint recibe mensajes, estados de entrega y cambios de cuenta. Rutear por el contenido del payload evita bucles y errores. Referencia: WhatsApp Webhooks Overview.",
+      "source": "Meta for Developers — WhatsApp Webhooks Overview",
+      "sources": [
+        {
+          "title": "Meta for Developers — WhatsApp Webhooks Overview",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+          "claim": "Los webhooks de WhatsApp notifican tanto mensajes entrantes (messages) como estados de entrega de mensajes salientes (statuses) y cambios de cuenta."
+        }
+      ]
+    },
+    {
+      "id": "meta-q3",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción, el bot responde dos veces al mismo mensaje y a veces Meta reenvía eventos. Tu handler procesa al agente antes de contestar. ¿Qué rediseñás?",
+      "options": [
+        "Responder 200 rápido, encolar el procesamiento y deduplicar por el id del mensaje (`wamid`), porque una respuesta lenta o con error provoca reintentos y eventos duplicados.",
+        "Responder 200 solo después de enviar la respuesta al cliente, incluyendo el texto completo.",
+        "Desactivar la base de datos cuando el código es 200.",
+        "Ignorar los reintentos, porque Meta nunca duplica eventos."
+      ],
+      "correctIndex": 0,
+      "explanation": "Desacoplar la recepción del procesamiento y deduplicar por `wamid` evita tormentas de reintentos y mensajes duplicados al usuario. Referencia: WhatsApp Webhooks Overview.",
+      "source": "Meta for Developers — WhatsApp Webhooks Overview",
+      "sources": [
+        {
+          "title": "Meta for Developers — WhatsApp Webhooks Overview",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+          "claim": "WhatsApp entrega eventos de mensajes y estados vía HTTP POST con IDs únicos (wamid) y reintenta entregas fallidas, exigiendo procesamiento resiliente."
+        }
+      ]
+    },
+    {
+      "id": "meta-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Diseñaste la tabla de contactos usando solo el número de teléfono como identidad. Los payloads ya pueden traer `user_id` / `from_user_id` además de `wa_id` / `from`. ¿Qué riesgo hay y qué cambiás?",
+      "options": [
+        "Si el número deja de ser el identificador visible, por privacidad o usernames, podés duplicar o perder conversaciones; conviene persistir un identificador estable y contemplar ambos campos.",
+        "Ninguno: `wa_id` cambia en cada mensaje, así que da igual qué campo uses.",
+        "Los webhooks dejan de usar JSON, así que hay que cambiar el parser.",
+        "`from_user_id` reemplaza al App Secret de la firma."
+      ],
+      "correctIndex": 0,
+      "explanation": "Los payloads oficiales incluyen identificadores de usuario junto al teléfono. Modelar la identidad con ambos evita refactors y conversaciones partidas si cambia qué dato se expone. Referencia: WhatsApp Webhooks Overview.",
+      "source": "Meta for Developers — WhatsApp Webhooks Overview",
+      "sources": [
+        {
+          "title": "Meta for Developers — WhatsApp Webhooks Overview",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+          "claim": "El payload oficial de mensajes entrantes incluye campos como wa_id/from y user_id/from_user_id para identificar al usuario."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "meta-w1",
+      "title": "Handler de Producción para Webhooks de Meta / WhatsApp (GET Verify + HMAC-SHA256 + Deduplicación `wamid`)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "verify_webhook_get(params, expected_token) / verify_signature(raw_body, signature_header, app_secret) / extract_new_messages(payload, seen_ids)",
+      "objective": "Implementá las 3 piezas críticas de seguridad e idempotencia de un servidor de Webhooks de WhatsApp Cloud API: verificación `GET`, validación `HMAC-SHA256` en tiempo constante y extracción deduplicada de mensajes entrantes ignorando `statuses`.",
+      "requirements": [
+        "`verify_webhook_get(params, expected_token)`: si `params.get('hub.mode') == 'subscribe'` y `hmac.compare_digest(params.get('hub.verify_token', ''), expected_token)`, retorná `(200, params.get('hub.challenge', ''))`; si no, `(403, 'forbidden')`.",
+        "`verify_signature(raw_body, signature_header, app_secret)`: `raw_body` es `bytes`; si `signature_header` no empieza con `'sha256='`, retorná `False`. Calculá HMAC-SHA256 con `app_secret.encode('utf-8')` y compará con `hmac.compare_digest`.",
+        "`extract_new_messages(payload, seen_ids)`: recorré `entry[].changes[].value.messages[]` (ignorando eventos que solo traen `statuses`).",
+        "Si un mensaje ya tiene su `id` (`wamid`) en `seen_ids`, saltealo; si es nuevo, agregá su `id` a `seen_ids` y anexá `{'id': m['id'], 'from': m.get('from'), 'text': (m.get('text') or {}).get('body', '')}`.",
+        "Retorná la lista de mensajes nuevos extraídos."
+      ],
+      "example": {
+        "input": "verify_webhook_get({'hub.mode': 'subscribe', 'hub.verify_token': 'sec', 'hub.challenge': '999'}, 'sec')",
+        "output": "(200, '999')"
+      },
+      "description": "Implementá verify_webhook_get, verify_signature (HMAC-SHA256 con compare_digest) y extract_new_messages (idempotente por wamid, ignorando statuses).",
+      "starterCode": "import hashlib\nimport hmac\n\n\ndef verify_webhook_get(params, expected_token):\n    \"\"\"\n    Valida el handshake GET de Meta Webhooks.\n    Retorna (200, challenge) si es válido, o (403, 'forbidden') si falla.\n    \"\"\"\n    # TODO: validar hub.mode == 'subscribe' y hub.verify_token con hmac.compare_digest\n    raise NotImplementedError(\"Completá verify_webhook_get\")\n\n\ndef verify_signature(raw_body, signature_header, app_secret):\n    \"\"\"\n    Valida X-Hub-Signature-256 (formato 'sha256=<hex>') sobre raw_body (bytes) usando app_secret.\n    \"\"\"\n    # TODO: calcular HMAC-SHA256 y comparar en tiempo constante\n    raise NotImplementedError(\"Completá verify_signature\")\n\n\ndef extract_new_messages(payload, seen_ids):\n    \"\"\"\n    Extrae mensajes nuevos de WhatsApp Cloud API ignorando statuses y deduplicando por id (wamid).\n    Actualiza seen_ids (set) in-place y retorna list[{'id', 'from', 'text'}].\n    \"\"\"\n    # TODO: recorrer entry -> changes -> value -> messages y deduplicar con seen_ids\n    raise NotImplementedError(\"Completá extract_new_messages\")\n",
+      "referenceSolution": "import hashlib\nimport hmac\n\n\ndef verify_webhook_get(params, expected_token):\n    mode = params.get(\"hub.mode\", \"\")\n    token = params.get(\"hub.verify_token\", \"\")\n    challenge = params.get(\"hub.challenge\", \"\")\n    if mode == \"subscribe\" and hmac.compare_digest(str(token), str(expected_token)):\n        return (200, str(challenge))\n    return (403, \"forbidden\")\n\n\ndef verify_signature(raw_body, signature_header, app_secret):\n    if not signature_header or not signature_header.startswith(\"sha256=\"):\n        return False\n    expected = \"sha256=\" + hmac.new(\n        app_secret.encode(\"utf-8\"),\n        raw_body,\n        hashlib.sha256,\n    ).hexdigest()\n    return hmac.compare_digest(expected, signature_header)\n\n\ndef extract_new_messages(payload, seen_ids):\n    out = []\n    for entry in payload.get(\"entry\") or []:\n        for change in entry.get(\"changes\") or []:\n            value = change.get(\"value\") or {}\n            for msg in value.get(\"messages\") or []:\n                mid = msg.get(\"id\")\n                if not mid or mid in seen_ids:\n                    continue\n                seen_ids.add(mid)\n                out.append({\n                    \"id\": mid,\n                    \"from\": msg.get(\"from\"),\n                    \"text\": (msg.get(\"text\") or {}).get(\"body\", \"\"),\n                })\n    return out\n",
+      "testCode": "import hashlib\nimport hmac\nfrom solution import verify_webhook_get, verify_signature, extract_new_messages\n\n\ndef test_handshake_get_valido_e_invalido():\n    ok = verify_webhook_get(\n        {\"hub.mode\": \"subscribe\", \"hub.verify_token\": \"tok_123\", \"hub.challenge\": \"ch_999\"},\n        \"tok_123\",\n    )\n    assert ok == (200, \"ch_999\")\n    bad = verify_webhook_get(\n        {\"hub.mode\": \"subscribe\", \"hub.verify_token\": \"wrong\", \"hub.challenge\": \"ch_999\"},\n        \"tok_123\",\n    )\n    assert bad == (403, \"forbidden\")\n\n\ndef test_firma_hmac_sha256_valida_y_alterada():\n    secret = \"my_app_secret\"\n    body = b'{\"object\":\"whatsapp_business_account\"}'\n    sig = \"sha256=\" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()\n    assert verify_signature(body, sig, secret) is True\n    assert verify_signature(body + b\" \", sig, secret) is False\n    assert verify_signature(body, \"md5=abc\", secret) is False\n\n\ndef test_deduplicacion_wamid_e_ignorar_statuses():\n    payload = {\n        \"object\": \"whatsapp_business_account\",\n        \"entry\": [\n            {\n                \"changes\": [\n                    {\"value\": {\"statuses\": [{\"id\": \"wamid.status1\", \"status\": \"delivered\"}]}},\n                    {\n                        \"value\": {\n                            \"messages\": [\n                                {\"id\": \"wamid.1\", \"from\": \"5491100001111\", \"text\": {\"body\": \"Hola\"}},\n                                {\"id\": \"wamid.2\", \"from\": \"5491100002222\", \"text\": {\"body\": \"Mesa para 2\"}},\n                            ]\n                        }\n                    },\n                ]\n            }\n        ],\n    }\n    seen = set()\n    first = extract_new_messages(payload, seen)\n    assert len(first) == 2\n    assert first[0][\"text\"] == \"Hola\"\n    # Reintento duplicado de Meta\n    retry = extract_new_messages(payload, seen)\n    assert retry == []\n"
+    }
+  ]
+}

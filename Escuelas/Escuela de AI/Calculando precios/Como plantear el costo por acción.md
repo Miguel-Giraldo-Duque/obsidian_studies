@@ -6,6 +6,7 @@ prioridad: critica
 fecha_raw: 2026-12-12
 fecha_cornell: 2026-12-13
 fuente: ""
+skill_id: rag/embeddings
 ---
 # Sesión estudio — Sin título
 

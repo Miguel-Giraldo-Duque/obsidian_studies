@@ -6,6 +6,7 @@ prioridad: critica
 fecha_raw: 2026-12-13
 fecha_cornell: 2026-12-14
 fuente: ""
+skill_id: marketing/meta-whatsapp
 ---
 # Sesión estudio — Sin título
 

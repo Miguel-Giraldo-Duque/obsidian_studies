@@ -1,0 +1,141 @@
+{
+  "skillId": "marketing/mercado",
+  "questions": [
+    {
+      "id": "mkt-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Vas a escribir la propuesta de valor de un producto para locales que hoy gestionan reservas a mano. Antes de definir categoría y mensaje, ¿qué identificás primero?",
+      "options": [
+        "Un slogan llamativo para anuncios pagos.",
+        "Las alternativas competitivas reales que el cliente usaría si tu producto no existiera, incluidos planillas, procesos manuales o no hacer nada.",
+        "El tamaño global del mercado multiplicando población por precio.",
+        "La categoría exacta del líder del mercado, para copiarla."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sin anclar las alternativas reales, los atributos únicos y el valor diferencial no tienen comparación creíble. Referencia: April Dunford — Obviously Awesome.",
+      "source": "April Dunford — Obviously Awesome",
+      "sources": [
+        {
+          "title": "April Dunford — Obviously Awesome (Positioning)",
+          "url": "https://www.aprildunford.com/books",
+          "claim": "El posicionamiento efectivo parte de identificar las alternativas competitivas reales y mapear atributos únicos a valor concreto para un segmento específico."
+        }
+      ]
+    },
+    {
+      "id": "mkt-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Para dimensionar el mercado de un software B2B para restaurantes, comparás un cálculo top-down ('el 1% de un mercado enorme') con uno bottom-up. ¿Cuál es el trade-off?",
+      "options": [
+        "El bottom-up multiplica clientes alcanzables en tu nicho y geografía por ticket real y capacidad del canal; es más exigente de armar, pero muestra si el segmento sostiene el negocio. El top-down puede ocultar falta de canal.",
+        "El bottom-up siempre da números más grandes, así que sirve para presentar.",
+        "El top-down solo aplica a hardware, así que no hay comparación.",
+        "En bottom-up, SOM siempre es mayor que TAM."
+      ],
+      "correctIndex": 0,
+      "explanation": "Dimensionar desde el cliente real y la distribución demuestra si hay una oportunidad concreta. Un porcentaje de un mercado enorme no dice cómo llegás a esos clientes. Referencia: Sequoia Capital — Writing a Business Plan.",
+      "source": "Sequoia Capital — Writing a Business Plan",
+      "sources": [
+        {
+          "title": "Sequoia Capital — Writing a Business Plan",
+          "url": "https://sequoiacap.com/article/writing-a-business-plan",
+          "claim": "Dimensionar el mercado desde el cliente real y la capacidad de distribución (bottom-up) demuestra comprensión concreta de la oportunidad."
+        }
+      ]
+    },
+    {
+      "id": "mkt-q3",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "En entrevistas, varios dueños de locales dicen que tu idea 'está buena'. ¿Qué señal distingue una necesidad real de un interés superficial?",
+      "options": [
+        "Que digan que algún día la usarían.",
+        "Que ya estén gastando tiempo o dinero, o usando soluciones improvisadas dolorosas, y acepten probar o pagar incluso una versión inicial imperfecta.",
+        "Que no exista ninguna alternativa manual.",
+        "Que el producto tenga muchas funcionalidades desde el lanzamiento."
+      ],
+      "correctIndex": 1,
+      "explanation": "La demanda se valida por comportamiento: gasto actual, workarounds y urgencia, no por cumplidos. Referencia: Y Combinator — How to Get Startup Ideas.",
+      "source": "Y Combinator — How to Get Startup Ideas",
+      "sources": [
+        {
+          "title": "Y Combinator — How to Get Startup Ideas",
+          "url": "https://www.ycombinator.com/library/8g-how-to-get-startup-ideas",
+          "claim": "Los problemas reales urgentes se reconocen porque los usuarios ya buscan o improvisan soluciones activamente y toleran MVPs imperfectos."
+        }
+      ]
+    },
+    {
+      "id": "mkt-q4",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un producto técnicamente bueno no consigue clientes. El mensaje apunta a 'cualquier PyME' y enumera features. ¿Qué rediseñás primero?",
+      "options": [
+        "Achicar el ICP a un segmento con un dolor agudo y comunicar el resultado medible que le importa al comprador, en lugar de features.",
+        "Cambiar los colores de la landing.",
+        "Bajar el precio para todos los segmentos a la vez.",
+        "Abrir muchos canales de adquisición al mismo tiempo."
+      ],
+      "correctIndex": 0,
+      "explanation": "Un ICP difuso diluye el mensaje y encarece la adquisición. Un segmento que valora mucho la capacidad única hace obvio el valor. Referencia: April Dunford — Obviously Awesome.",
+      "source": "April Dunford — Obviously Awesome",
+      "sources": [
+        {
+          "title": "April Dunford — Obviously Awesome (Positioning)",
+          "url": "https://www.aprildunford.com/books",
+          "claim": "Definir con precisión el segmento objetivo que más valora tus capacidades únicas es esencial para que el valor sea obvio."
+        }
+      ]
+    },
+    {
+      "id": "mkt-q5",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Tu LTV por cliente es $600 y tu CAC es $350, con margen bruto de 80% y ticket de $100/mes. ¿Qué riesgo muestra esa relación y qué mirarías después?",
+      "options": [
+        "Ninguno: cualquier LTV mayor que CAC garantiza crecimiento sano.",
+        "LTV:CAC ≈ 1.7× queda por debajo de una relación sana cercana a 3×, con poco margen ante churn o subas del costo de adquisición; revisarías retención, ticket y eficiencia del canal.",
+        "El payback es demasiado corto, menor a un mes.",
+        "Significa que el mercado total es infinito."
+      ],
+      "correctIndex": 1,
+      "explanation": "Con margen bruto, el aporte mensual es $80, así que el payback ronda 4–5 meses, pero la relación LTV:CAC cercana a 1.7× deja el modelo frágil. Hay que mejorar retención, precio o canal. Referencia: Sequoia Capital — Writing a Business Plan.",
+      "source": "Sequoia Capital — Writing a Business Plan",
+      "sources": [
+        {
+          "title": "Sequoia Capital — Writing a Business Plan",
+          "url": "https://sequoiacap.com/article/writing-a-business-plan",
+          "claim": "La viabilidad de un modelo de negocio exige economía unitaria saludable entre adquisición, retención y margen por cliente."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "mkt-w1",
+      "title": "Priorizador de Segmentos ICP por Economía Unitaria (SOM Bottom-Up, LTV:CAC y Payback)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "rank_icp_segments(segments)",
+      "objective": "Implementá una herramienta cuantitativa para comparar segmentos de clientes (ej. bares, restaurantes, cafeterías) calculando SOM anual bottom-up, LTV:CAC y meses de payback para priorizar el mejor nicho.",
+      "requirements": [
+        "Cada segmento en `segments` tiene `{'name': str, 'accounts': int, 'arpa_monthly': float, 'gross_margin': float, 'monthly_churn': float, 'cac': float}`.",
+        "Calculá `ltv = (arpa_monthly * gross_margin) / monthly_churn` (si `monthly_churn <= 0` o `cac <= 0`, lanzá `ValueError`).",
+        "Calculá `ltv_cac = ltv / cac` y `payback_months = cac / (arpa_monthly * gross_margin)`.",
+        "Calculá `som_annual = accounts * arpa_monthly * 12`.",
+        "Un segmento es `healthy = (ltv_cac >= 3.0 and payback_months <= 6.0)`.",
+        "Retorná la lista ordenada priorizando `healthy=True` primero y luego mayor `ltv_cac` descendente, con `{'name', 'ltv_cac', 'payback_months', 'som_annual', 'healthy'}` (redondeados a 2 decimales)."
+      ],
+      "example": {
+        "input": "rank_icp_segments([{'name': 'Restaurantes', 'accounts': 200, 'arpa_monthly': 120, 'gross_margin': 0.8, 'monthly_churn': 0.05, 'cac': 300}])",
+        "output": "[{'name': 'Restaurantes', 'ltv_cac': 6.4, 'payback_months': 3.12, 'som_annual': 288000.0, 'healthy': True}]"
+      },
+      "description": "Implementá rank_icp_segments(segments) calculando LTV:CAC, payback y SOM bottom-up para priorizar segmentos de mercado.",
+      "starterCode": "def rank_icp_segments(segments):\n    \"\"\"\n    Evalúa y ordena segmentos ICP por salud financiera (LTV:CAC >= 3 y payback <= 6m) y LTV:CAC descendente.\n    \"\"\"\n    # TODO: implementar rank_icp_segments\n    raise NotImplementedError(\"Completá rank_icp_segments\")\n",
+      "referenceSolution": "def rank_icp_segments(segments):\n    results = []\n    for s in segments:\n        if s[\"monthly_churn\"] <= 0 or s[\"cac\"] <= 0 or s[\"arpa_monthly\"] <= 0 or s[\"gross_margin\"] <= 0:\n            raise ValueError(f\"Datos inválidos en segmento {s.get('name')}\")\n        monthly_gp = s[\"arpa_monthly\"] * s[\"gross_margin\"]\n        ltv = monthly_gp / s[\"monthly_churn\"]\n        ltv_cac = ltv / s[\"cac\"]\n        payback = s[\"cac\"] / monthly_gp\n        som = s[\"accounts\"] * s[\"arpa_monthly\"] * 12.0\n        healthy = ltv_cac >= 3.0 and payback <= 6.0\n        results.append({\n            \"name\": s[\"name\"],\n            \"ltv_cac\": round(ltv_cac, 2),\n            \"payback_months\": round(payback, 2),\n            \"som_annual\": round(som, 2),\n            \"healthy\": healthy,\n        })\n    results.sort(key=lambda r: (not r[\"healthy\"], -r[\"ltv_cac\"], r[\"name\"]))\n    return results\n",
+      "testCode": "import pytest\nfrom solution import rank_icp_segments\n\n\ndef test_prioriza_segmentos_sanos_por_ltv_cac():\n    segs = [\n        {\"name\": \"Cafeterias\", \"accounts\": 500, \"arpa_monthly\": 40, \"gross_margin\": 0.75, \"monthly_churn\": 0.10, \"cac\": 200},\n        {\"name\": \"Restaurantes\", \"accounts\": 200, \"arpa_monthly\": 120, \"gross_margin\": 0.80, \"monthly_churn\": 0.05, \"cac\": 300},\n        {\"name\": \"Bares\", \"accounts\": 150, \"arpa_monthly\": 90, \"gross_margin\": 0.80, \"monthly_churn\": 0.06, \"cac\": 250},\n    ]\n    ranked = rank_icp_segments(segs)\n    assert [r[\"name\"] for r in ranked] == [\"Restaurantes\", \"Bares\", \"Cafeterias\"]\n    assert ranked[0][\"healthy\"] is True\n    assert ranked[0][\"ltv_cac\"] == 6.4\n    assert ranked[2][\"healthy\"] is False\n\n\ndef test_churn_o_cac_invalido_lanza_error():\n    with pytest.raises(ValueError):\n        rank_icp_segments([{\"name\": \"Bad\", \"accounts\": 10, \"arpa_monthly\": 100, \"gross_margin\": 0.8, \"monthly_churn\": 0, \"cac\": 100}])\n"
+    }
+  ]
+}

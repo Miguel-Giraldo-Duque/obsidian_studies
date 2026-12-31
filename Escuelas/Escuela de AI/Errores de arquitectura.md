@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-11-22
 fecha_cornell: 2026-11-25
 fuente: ""
+skill_id: agentes/harness
 ---
 # Sesión estudio — Sin título
 

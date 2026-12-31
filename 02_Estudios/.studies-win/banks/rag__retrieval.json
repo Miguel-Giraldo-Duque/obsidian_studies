@@ -1,0 +1,167 @@
+{
+  "skillId": "rag/retrieval",
+  "questions": [
+    {
+      "id": "rag-q1",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tu RAG indexa chunks de reportes financieros. Un chunk dice 'los ingresos crecieron 3% frente al trimestre anterior' y nunca se recupera cuando preguntan por una empresa y un período concretos. ¿Cómo aplicás la idea de retrieval contextual acá?",
+      "options": [
+        "Eliminás la base vectorial y buscás solo por coincidencia exacta de la frase.",
+        "Antes de indexar (embeddings y BM25), anteponés a cada chunk un contexto breve del documento padre (empresa, período, sección), para que el chunk aislado no pierda esas referencias.",
+        "Aumentás la temperatura del generador para que complete la empresa faltante.",
+        "Reducís la dimensión de los embeddings a 64 para que el chunk sea más específico."
+      ],
+      "correctIndex": 1,
+      "explanation": "El chunk aislado no menciona empresa ni período, así que su representación pierde el vínculo con el documento. Anteponer contexto antes de indexar redujo los fallos de retrieval en 49%, y en 67% al combinarlo con reranking. Referencia: Contextual Retrieval.",
+      "source": "Anthropic — Contextual Retrieval",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "claim": "Contextual Embeddings + Contextual BM25 reduce los fallos de retrieval en 49%, y al combinarse con reranking la reducción llega al 67%."
+        }
+      ]
+    },
+    {
+      "id": "rag-q5",
+      "level": 1,
+      "difficulty": "Nivel 1 · Aplicación",
+      "prompt": "Tu RAG responde bien preguntas conceptuales, pero falla con códigos exactos como `ERR_WABA_131047` o nombres propios raros. ¿Cuál es la causa más probable y la solución directa?",
+      "options": [
+        "El LLM tiene temperatura 0; subirla a 1.2 mejora el lookup de códigos.",
+        "El retrieval es puramente denso (embeddings), que diluye identificadores exactos; sumar búsqueda léxica BM25 y fusionar con RRF corrige el match exacto.",
+        "Los chunks son demasiado cortos; llevarlos a 4.000 tokens soluciona el problema.",
+        "Falta aumentar `max_tokens` en la respuesta del generador."
+      ],
+      "correctIndex": 1,
+      "explanation": "Los embeddings densos capturan similitud semántica pero suelen fallar en códigos alfanuméricos, SKUs y términos raros; BM25 cubre ese vacío, y la búsqueda híbrida combina ambos. Referencia: Contextual Retrieval.",
+      "source": "Anthropic — Contextual Retrieval",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "claim": "BM25 complementa a los embeddings densos recuperando coincidencias exactas de términos, códigos y nombres propios."
+        }
+      ]
+    },
+    {
+      "id": "rag-q2",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tenés que fusionar el ranking de BM25 con el de búsqueda densa. ¿Cuál es el riesgo de sumar directamente los scores crudos, y por qué Reciprocal Rank Fusion (`sum(1 / (k + rank))`) lo evita?",
+      "options": [
+        "BM25 y similitud coseno operan en escalas y distribuciones distintas; sumar scores exige normalizar y calibrar pesos frágiles, mientras RRF fusiona por posición ordinal.",
+        "RRF solo funciona si ambos motores devuelven exactamente el mismo conjunto de documentos, lo que limita su uso.",
+        "Sumar scores es siempre mejor porque conserva la magnitud; RRF descarta información útil sin beneficio.",
+        "RRF reemplaza la similitud coseno por distancia de Hamming y por eso es más rápido."
+      ],
+      "correctIndex": 0,
+      "explanation": "RRF (típicamente con k=60) combina rankings por posición, sin depender de normalizaciones inestables entre recuperadores de distinta naturaleza, y supera o iguala fusiones por score. Referencia: Reciprocal Rank Fusion (SIGIR 2009).",
+      "source": "Cormack, Clarke & Buettcher — SIGIR 2009 (RRF)",
+      "sources": [
+        {
+          "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods (SIGIR 2009)",
+          "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+          "claim": "RRF combina rankings usando 1 / (k + r(d)) de forma agnóstica a la escala de scores de cada recuperador."
+        }
+      ]
+    },
+    {
+      "id": "rag-q4",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Diseñás un pipeline que recupera top-150 candidatos con un bi-encoder y luego aplica un cross-encoder (reranker) solo sobre esos candidatos para quedarte con el top-20. ¿Cuál es el trade-off frente a usar el cross-encoder sobre todo el corpus?",
+      "options": [
+        "El bi-encoder no puede calcular similitud, así que el reranker es obligatorio para cualquier resultado.",
+        "El cross-encoder procesa query y documento juntos con atención cruzada (más precisión), pero cuesta O(N) por consulta; limitarlo a los candidatos conserva precisión sin pagar ese costo sobre todo el corpus.",
+        "El cross-encoder comprime el texto a 1 bit por token, así que conviene correrlo sobre todo el corpus.",
+        "El bi-encoder es más preciso que el cross-encoder, así que el reranking solo agrega latencia."
+      ],
+      "correctIndex": 1,
+      "explanation": "Retrieve-then-rerank combina el recall escalable de índices invertidos/ANN con la precisión de un reranker sobre un subconjunto pequeño. Correr el cross-encoder sobre todo el corpus no escala. Referencia: Contextual Retrieval.",
+      "source": "Anthropic — Contextual Retrieval",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "claim": "Recuperar los top-150 chunks con búsqueda híbrida y rerankear al top-20 maximiza la precisión de recuperación."
+        }
+      ]
+    },
+    {
+      "id": "rag-q3",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Un cliente tiene una base interna de 120.000 tokens (~300 páginas) que cambia poco, y consultas que cruzan varias secciones. Antes de construir un RAG completo, ¿qué decisión tomás primero y por qué?",
+      "options": [
+        "Construir un grafo de conocimiento y tres índices vectoriales desde el día 1 para cubrir todos los casos.",
+        "Probar incluir el corpus completo en el prompt con Prompt Caching (viable por debajo de ~200.000 tokens), medir calidad, latencia y costo, y construir RAG solo si esa opción no alcanza.",
+        "Hacer fine-tuning de los pesos cada vez que cambia una página.",
+        "Dividir el texto en chunks de 20 tokens sin overlap y recuperar uno solo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Con bases menores a ~200.000 tokens, pasarlas enteras con prompt caching evita errores de retrieval y complejidad operativa. Es una línea base barata de medir antes de invertir en chunking, índices y reranking. Referencias: Contextual Retrieval; Prompt Caching.",
+      "source": "Anthropic — Contextual Retrieval",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "claim": "Si la base de conocimiento es menor a 200.000 tokens (~500 páginas), incluirla entera en el prompt con prompt caching puede evitar RAG."
+        },
+        {
+          "title": "Claude Docs — Prompt Caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "claim": "Prompt caching reutiliza prefijos largos de contexto entre llamadas reduciendo latencia y costo de tokens de entrada."
+        }
+      ]
+    },
+    {
+      "id": "rag-q6",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción tu RAG empezó a alucinar respuestas. El equipo propone reescribir el prompt del generador. ¿Qué diagnóstico hacés primero y por qué?",
+      "options": [
+        "Separar métricas de retrieval (Recall@k, MRR) de métricas de generación (faithfulness): si el chunk correcto no entra al top-k, cambiar el prompt no lo arregla y solo enmascara la causa.",
+        "Medir solo el costo por mil tokens, porque la alucinación siempre viene de respuestas demasiado largas.",
+        "Revisar si el modelo está cuantizado en INT4, porque la cuantización es la causa habitual.",
+        "Cambiar el reranker por uno más grande, sin medir qué etapa falla."
+      ],
+      "correctIndex": 0,
+      "explanation": "Si Recall@k es bajo, hay que mejorar chunking, búsqueda híbrida o reranking. Si Recall@k es alto pero la respuesta no se apoya en el contexto, el problema está en el prompt, el orden del contexto o el generador. Separar etapas evita optimizar a ciegas. Referencia: Demystifying Evals for AI Agents.",
+      "source": "Anthropic — Demystifying Evals for AI Agents",
+      "sources": [
+        {
+          "title": "Anthropic — Demystifying Evals for AI Agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "claim": "Evaluar etapas y resultados concretos con graders específicos permite aislar fallos reales antes de producción."
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "rag-w1",
+      "title": "Construir un Hybrid Retriever (BM25 simplificado + Coseno + RRF) con Recall@3 ≥ 80%",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "hybrid_search(query_text, query_vec, docs, top_k=3, rrf_k=60)",
+      "objective": "Implementá búsqueda híbrida combinando coincidencia léxica y similitud coseno mediante Reciprocal Rank Fusion para superar el 80% de Recall@3 en un mini-corpus FDE con códigos exactos y sinónimos.",
+      "requirements": [
+        "Cada elemento de `docs` es un dict `{'id': str, 'text': str, 'vec': list[float]}`.",
+        "Calculá un ranking léxico ordenando los docs por cantidad de tokens de `query_text` (en minúsculas) que aparecen en `doc['text']` (desempatando por `id`).",
+        "Calculá un ranking vectorial ordenando los docs por similitud coseno entre `query_vec` y `doc['vec']` (si la norma es 0, similitud `0.0`).",
+        "Fusioná ambos rankings con RRF: `score(d) = 1 / (rrf_k + rank_lex) + 1 / (rrf_k + rank_vec)` (ranks 1-indexados).",
+        "Retorná los `top_k` `doc['id']` ordenados de mayor a menor score RRF."
+      ],
+      "example": {
+        "input": "hybrid_search('ERR_131047', [0.1, 0.9], docs, top_k=2)",
+        "output": "['doc_waba', 'doc_retry']"
+      },
+      "description": "Implementá hybrid_search(query_text, query_vec, docs, top_k=3, rrf_k=60) combinando ranking léxico + similitud coseno con Reciprocal Rank Fusion (RRF) para lograr Recall@3 >= 0.80.",
+      "starterCode": "import math\nimport re\n\ndef _tokenize(text):\n    return re.findall(r\"[a-z0-9_]+\", text.lower())\n\ndef hybrid_search(query_text, query_vec, docs, top_k=3, rrf_k=60):\n    \"\"\"\n    docs: list[{\"id\": str, \"text\": str, \"vec\": list[float]}]\n    Retorna: list[str] con los top_k doc ids ordenados por score RRF descendente.\n    \"\"\"\n    # TODO: 1) ranking léxico, 2) ranking por similitud coseno, 3) fusión RRF\n    raise NotImplementedError(\"Completá hybrid_search\")\n",
+      "referenceSolution": "import math\nimport re\n\ndef _tokenize(text):\n    return re.findall(r\"[a-z0-9_]+\", text.lower())\n\ndef _cosine(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    na = math.sqrt(sum(x * x for x in a))\n    nb = math.sqrt(sum(y * y for y in b))\n    if na == 0.0 or nb == 0.0:\n        return 0.0\n    return dot / (na * nb)\n\ndef hybrid_search(query_text, query_vec, docs, top_k=3, rrf_k=60):\n    q_tokens = set(_tokenize(query_text))\n\n    lex_scored = []\n    for d in docs:\n        d_tokens = set(_tokenize(d[\"text\"]))\n        overlap = len(q_tokens & d_tokens)\n        lex_scored.append((overlap, d[\"id\"]))\n    lex_scored.sort(key=lambda x: (-x[0], x[1]))\n    lex_rank = {doc_id: idx + 1 for idx, (_, doc_id) in enumerate(lex_scored)}\n\n    vec_scored = [(_cosine(query_vec, d[\"vec\"]), d[\"id\"]) for d in docs]\n    vec_scored.sort(key=lambda x: (-x[0], x[1]))\n    vec_rank = {doc_id: idx + 1 for idx, (_, doc_id) in enumerate(vec_scored)}\n\n    rrf = []\n    for d in docs:\n        did = d[\"id\"]\n        score = (1.0 / (rrf_k + lex_rank[did])) + (1.0 / (rrf_k + vec_rank[did]))\n        rrf.append((score, did))\n    rrf.sort(key=lambda x: (-x[0], x[1]))\n    return [did for _, did in rrf[:top_k]]\n",
+      "testCode": "from solution import hybrid_search\n\nCORPUS = [\n    {\"id\": \"d_waba\", \"text\": \"Error ERR_131047 ventana 24h WhatsApp Cloud API\", \"vec\": [0.9, 0.1, 0.0]},\n    {\"id\": \"d_rag\", \"text\": \"Contextual Retrieval combina BM25 con embeddings densos\", \"vec\": [0.0, 0.95, 0.1]},\n    {\"id\": \"d_kv\", \"text\": \"KV cache crece linealmente con batch y longitud de contexto\", \"vec\": [0.0, 0.1, 0.95]},\n    {\"id\": \"d_awq\", \"text\": \"Cuantizacion AWQ protege 1 porciento de pesos salientes en INT4\", \"vec\": [0.1, 0.2, 0.85]},\n    {\"id\": \"d_mcp\", \"text\": \"Model Context Protocol MCP usa JSON-RPC para exponer tools\", \"vec\": [0.5, 0.5, 0.1]},\n    {\"id\": \"d_noise\", \"text\": \"Politica general de vacaciones y feriados internos\", \"vec\": [0.2, 0.2, 0.2]},\n]\n\nEVAL_CASES = [\n    (\"ERR_131047\", [0.85, 0.15, 0.0], \"d_waba\"),\n    (\"busqueda hibrida bm25\", [0.0, 0.9, 0.1], \"d_rag\"),\n    (\"memoria inferencia contexto largo\", [0.0, 0.05, 0.98], \"d_kv\"),\n    (\"pesos salientes int4\", [0.1, 0.15, 0.88], \"d_awq\"),\n    (\"protocolo json_rpc herramientas\", [0.48, 0.52, 0.1], \"d_mcp\"),\n]\n\n\ndef test_recall_at_3_supera_80_porciento():\n    hits = 0\n    for q_text, q_vec, expected in EVAL_CASES:\n        top3 = hybrid_search(q_text, q_vec, CORPUS, top_k=3)\n        if expected in top3:\n            hits += 1\n    recall = hits / len(EVAL_CASES)\n    assert recall >= 0.80, f\"Recall@3 insuficiente: {recall:.2f}\"\n\n\ndef test_codigo_exacto_entra_en_top_1_con_rrf():\n    res = hybrid_search(\"ERR_131047\", [0.9, 0.1, 0.0], CORPUS, top_k=1)\n    assert res == [\"d_waba\"]\n\n\ndef test_vector_nulo_no_lanza_division_por_cero():\n    res = hybrid_search(\"kv cache\", [0.0, 0.0, 0.0], CORPUS, top_k=2)\n    assert len(res) == 2\n    assert \"d_kv\" in res\n"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ prioridad: normal
 fecha_raw: 2026-11-23
 fecha_cornell: ""
 fuente: ""
+skill_id: rag/retrieval
 ---
 # Sesión estudio — Sin título
 

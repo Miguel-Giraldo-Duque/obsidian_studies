@@ -6,6 +6,7 @@ prioridad: critica
 fecha_raw: 2026-12-17
 fecha_cornell: 2026-12-17
 fuente: ""
+skill_id: agentes/contexto
 ---
 # Sesión estudio — Untitled
 
