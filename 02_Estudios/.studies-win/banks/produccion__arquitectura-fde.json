@@ -137,6 +137,77 @@
           "claim": "Combinar código determinista para reglas y validaciones con LLMs solo donde se necesita flexibilidad produce sistemas más confiables."
         }
       ]
+    },
+    {
+      "id": "arch-q7",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Arrancás un agente que procesa reclamos de soporte. El equipo propone empezar con el modelo más barato \"para no quemar plata\". ¿Cuál es el riesgo frente a arrancar por calidad y optimizar el costo después?",
+      "options": [
+        "Sin una línea base de calidad no sabés si el modelo barato resuelve el reclamo como exige el negocio: primero lográs la calidad objetivo con un set de evaluación por tarea, medís el costo por reclamo resuelto y recién ahí probás modelos o settings más livianos con los mismos casos, quedándote con el más liviano que cumple el umbral.",
+        "Ninguno: el modelo barato siempre se puede llevar a la misma calidad con más prompt, así que el costo manda desde el día uno.",
+        "Empezar con el modelo más grande y quedarse ahí para siempre, porque optimizar costo es prematuro en cualquier etapa.",
+        "Comparar modelos por precio por millón de tokens alcanza para decidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "El valor está en resolver la tarea de negocio con la calidad esperada; el ahorro es fácil una vez que eso está resuelto y medido. Comparar con los mismos inputs y elegir lo más liviano que cumple el umbral evita tanto sobrepagar como entregar algo que no resuelve. Referencia: OpenAI — Model selection guide.",
+      "source": "OpenAI — Model selection guide",
+      "sources": [
+        {
+          "title": "OpenAI — Model selection guide",
+          "url": "https://platform.openai.com/docs/guides/model-selection",
+          "claim": "Recomienda experimentar con los mismos inputs para comparar resultados y quedarse con el setting más liviano que cumple tu umbral de calidad; la frecuencia de uso hace que el costo escale."
+        }
+      ]
+    },
+    {
+      "id": "arch-q8",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Vas a cotizar el agente de reclamos a un cliente. Podés cobrar por tokens consumidos o por tarea de negocio resuelta (por reclamo resuelto). ¿Qué trade-off asumís al cobrar por resultado?",
+      "options": [
+        "Alineás el precio con el valor que percibe el negocio y la escala se vuelve simple (reclamos/mes × precio unitario), pero asumís el riesgo de margen: si sube tu costo por tarea resuelta (reintentos, escalamientos, cambio de modelo) lo absorbés vos; por eso necesitás conocer y controlar el costo unitario antes de fijar el precio.",
+        "Cobrar por resultado elimina el riesgo del proveedor porque el cliente solo paga lo que funciona.",
+        "Cobrar por tokens refleja mejor el valor de negocio porque el cliente entiende los tokens.",
+        "El precio por resultado solo es viable si el costo por token es cero."
+      ],
+      "correctIndex": 0,
+      "explanation": "El precio por resultado (hay productos de soporte que cobran por conversación resuelta) traduce el valor unitario a la escala del cliente, pero transfiere al proveedor la variabilidad del costo. Sin medir el costo por tarea resuelta no sabés si tu margen sobrevive cuando crece el volumen. Referencia: Intercom — Pricing (Fin AI Agent).",
+      "source": "Intercom — Pricing (Fin AI Agent)",
+      "sources": [
+        {
+          "title": "Intercom — Pricing (Fin AI Agent)",
+          "url": "https://www.intercom.com/pricing",
+          "claim": "Intercom cobra su agente Fin por resultado: USD 0,99 por conversación resuelta (\"per outcome\")."
+        }
+      ]
+    },
+    {
+      "id": "arch-q9",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "En producción cambiaste a un modelo más barato: el costo por llamada bajó 60%, pero a fin de mes el costo por reclamo resuelto subió porque crecieron los reintentos y los escalamientos a humanos. ¿Qué hacés?",
+      "options": [
+        "Tomás como métrica principal el costo por tarea resuelta (tokens de todos los intentos + costo del escalamiento humano), comparás ambos modelos sobre el mismo set de casos reales y volvés al modelo anterior o enrutás por complejidad (barato para lo simple, fuerte para lo difícil) hasta que la alternativa barata cumpla el umbral de calidad.",
+        "Mantenés el modelo barato porque el costo por token es la métrica que importa.",
+        "Subís el máximo de reintentos para que el modelo barato termine resolviendo.",
+        "Eliminás el escalamiento humano para bajar el costo."
+      ],
+      "correctIndex": 0,
+      "explanation": "El costo por token es un proxy engañoso: lo que paga el negocio es cada reclamo resuelto con la calidad esperada. Si el modelo barato falla más, los intentos extra y el trabajo humano se comen el ahorro. Medir sobre los mismos casos y enrutar por complejidad recupera el ahorro sin perder calidad. Referencia: OpenAI — Model selection guide; Anthropic — Building effective agents (Routing).",
+      "source": "OpenAI — Model selection guide",
+      "sources": [
+        {
+          "title": "OpenAI — Model selection guide",
+          "url": "https://platform.openai.com/docs/guides/model-selection",
+          "claim": "Recomienda experimentar con los mismos inputs para comparar resultados y quedarse con el setting más liviano que cumple tu umbral de calidad; la frecuencia de uso hace que el costo escale."
+        },
+        {
+          "title": "Anthropic — Building effective agents (Routing)",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "claim": "El routing permite mandar consultas fáciles/comunes a modelos más chicos y costo-eficientes y las difíciles a modelos más capaces."
+        }
+      ]
     }
   ],
   "workshops": [
@@ -207,6 +278,68 @@
       "starterCode": "def calc_action_economics(\n    turns,\n    uncached_in,\n    cached_in,\n    out_tokens,\n    pricing,\n    success_rate=1.0,\n    revenue_per_action=0.0,\n):\n    \"\"\"\n    Calcula economía unitaria de un flujo agéntico:\n    - pricing: {'input_per_m': float, 'cached_per_m': float, 'output_per_m': float}\n    - retorna: {'run_cost', 'cost_per_success', 'gross_margin_pct', 'viable'}\n    \"\"\"\n    # TODO: validar entradas y calcular run_cost, cost_per_success, gross_margin_pct y viable (>=70%)\n    raise NotImplementedError(\"Completá calc_action_economics\")\n",
       "referenceSolution": "def calc_action_economics(\n    turns,\n    uncached_in,\n    cached_in,\n    out_tokens,\n    pricing,\n    success_rate=1.0,\n    revenue_per_action=0.0,\n):\n    if turns < 1 or not (0.0 < success_rate <= 1.0):\n        raise ValueError(\"Parámetros inválidos\")\n\n    per_turn = (\n        uncached_in * pricing[\"input_per_m\"]\n        + cached_in * pricing[\"cached_per_m\"]\n        + out_tokens * pricing[\"output_per_m\"]\n    ) / 1_000_000.0\n    run_cost = turns * per_turn\n    cost_per_success = run_cost / success_rate\n    if revenue_per_action > 0:\n        margin = ((revenue_per_action - cost_per_success) / revenue_per_action) * 100.0\n    else:\n        margin = 0.0\n    return {\n        \"run_cost\": round(run_cost, 6),\n        \"cost_per_success\": round(cost_per_success, 6),\n        \"gross_margin_pct\": round(margin, 2),\n        \"viable\": margin >= 70.0,\n    }\n",
       "testCode": "import pytest\nfrom solution import calc_action_economics\n\nPRICING = {\"input_per_m\": 3.0, \"cached_per_m\": 0.30, \"output_per_m\": 15.0}\n\n\ndef test_prompt_caching_baja_costo_y_hace_viable_el_margen():\n    sin_cache = calc_action_economics(4, 2500, 0, 200, PRICING, success_rate=0.9, revenue_per_action=0.10)\n    con_cache = calc_action_economics(4, 500, 2000, 200, PRICING, success_rate=0.9, revenue_per_action=0.10)\n    assert con_cache[\"cost_per_success\"] < sin_cache[\"cost_per_success\"]\n    assert con_cache[\"viable\"] is True\n    assert sin_cache[\"viable\"] is False\n\n\ndef test_baja_tasa_de_exito_penaliza_costo_por_exito():\n    r1 = calc_action_economics(2, 1000, 0, 200, PRICING, success_rate=1.0, revenue_per_action=0.10)\n    r2 = calc_action_economics(2, 1000, 0, 200, PRICING, success_rate=0.5, revenue_per_action=0.10)\n    assert r2[\"cost_per_success\"] == round(r1[\"cost_per_success\"] * 2, 6)\n\n\ndef test_parametros_invalidos_lanzan_value_error():\n    with pytest.raises(ValueError):\n        calc_action_economics(0, 100, 0, 100, PRICING)\n    with pytest.raises(ValueError):\n        calc_action_economics(1, 100, 0, 100, PRICING, success_rate=0.0)\n"
+    },
+    {
+      "id": "arch-w2",
+      "title": "Selector de Modelo por Costo por Tarea Resuelta (calidad primero, después ahorro)",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "pick_model(models, eval_runs, quality_target, human_cost, monthly_tasks)",
+      "inputs": [
+        {
+          "name": "models",
+          "type": "list[dict]",
+          "description": "Modelos candidatos. Cada dict tiene `name` (str), `input_per_m` y `output_per_m` (USD por 1 millón de tokens).",
+          "example": "[{\"name\": \"fuerte\", \"input_per_m\": 3.0, \"output_per_m\": 15.0}, {\"name\": \"barato\", \"input_per_m\": 0.25, \"output_per_m\": 1.25}]"
+        },
+        {
+          "name": "eval_runs",
+          "type": "dict[str, list[dict]]",
+          "description": "Resultados del set de evaluación por nombre de modelo. Cada caso (reclamo) tiene `input_tokens` (int), `output_tokens` (int) y `resolved` (bool: si resolvió con la calidad que pide el negocio).",
+          "example": "{\"fuerte\": [{\"input_tokens\": 2000, \"output_tokens\": 400, \"resolved\": True}, ...]}"
+        },
+        {
+          "name": "quality_target",
+          "type": "float",
+          "description": "Precisión mínima aceptable (fracción de casos resueltos) en 0–1.",
+          "example": "0.9"
+        },
+        {
+          "name": "human_cost",
+          "type": "float",
+          "description": "USD que cuesta que un humano resuelva un caso no resuelto por el modelo (escalamiento).",
+          "example": "2.0"
+        },
+        {
+          "name": "monthly_tasks",
+          "type": "int",
+          "description": "Reclamos por mes que procesa el negocio.",
+          "example": "200"
+        },
+        {
+          "name": "evaluate_model(model, results, human_cost)",
+          "type": "función → dict",
+          "description": "Función auxiliar que también testean: recibe UN dict de `models` y su lista de casos; devuelve `{'accuracy': float (2 decimales), 'cost_per_task': float (4 decimales)}`. Con lista vacía lanza `ValueError`.",
+          "example": "evaluate_model(FUERTE, casos, 2.0) → {'accuracy': 0.95, 'cost_per_task': 0.112}",
+          "returns": "dict"
+        }
+      ],
+      "objective": "Elegí el modelo más barato por reclamo resuelto que cumple el umbral de calidad del negocio, contando los tokens y el costo humano de lo que el modelo no resuelve, y proyectá el costo mensual.",
+      "requirements": [
+        "Costo de tokens de un caso = (input_tokens × input_per_m + output_tokens × output_per_m) / 1.000.000.",
+        "`cost_per_task` = (suma de costos de tokens de todos los casos + human_cost × casos no resueltos) / cantidad de casos, redondeado a 4 decimales. `accuracy` = resueltos / total, redondeado a 2.",
+        "`pick_model` descarta los modelos con accuracy < quality_target y elige el de menor cost_per_task (empate: nombre alfabético).",
+        "Devuelve `{'model', 'accuracy', 'cost_per_task', 'monthly_cost'}` con monthly_cost = round(cost_per_task × monthly_tasks, 2).",
+        "Si ninguno cumple, devolvé todos los campos en `None`."
+      ],
+      "example": {
+        "input": "pick_model([FUERTE, BARATO, MEDIO], RUNS, quality_target=0.9, human_cost=2.0, monthly_tasks=200)",
+        "output": "{'model': 'fuerte', 'accuracy': 0.95, 'cost_per_task': 0.112, 'monthly_cost': 22.4}"
+      },
+      "description": "Tu sesión: primero resolver el problema de negocio con la calidad esperada y medir el costo por tarea (por reclamo); después buscar un modelo más barato que logre lo mismo. Este taller muestra por qué el modelo con menor precio por token puede salir más caro por reclamo resuelto.",
+      "starterCode": "def evaluate_model(model, results, human_cost):\n    \"\"\"Devuelve {'accuracy', 'cost_per_task'} de un modelo sobre el set de evaluación.\"\"\"\n    raise NotImplementedError(\"Completá evaluate_model\")\n\n\ndef pick_model(models, eval_runs, quality_target, human_cost, monthly_tasks):\n    \"\"\"Elige el modelo más barato por tarea que cumple quality_target.\"\"\"\n    raise NotImplementedError(\"Completá pick_model\")\n",
+      "referenceSolution": "def case_cost(model, case):\n    return (case[\"input_tokens\"] * model[\"input_per_m\"] + case[\"output_tokens\"] * model[\"output_per_m\"]) / 1_000_000\n\n\ndef evaluate_model(model, results, human_cost):\n    if not results:\n        raise ValueError(\"results vacío\")\n    resolved = sum(1 for c in results if c[\"resolved\"])\n    total = sum(case_cost(model, c) for c in results) + human_cost * (len(results) - resolved)\n    return {\n        \"accuracy\": round(resolved / len(results), 2),\n        \"cost_per_task\": round(total / len(results), 4),\n    }\n\n\ndef pick_model(models, eval_runs, quality_target, human_cost, monthly_tasks):\n    best = None\n    for m in models:\n        ev = evaluate_model(m, eval_runs[m[\"name\"]], human_cost)\n        if ev[\"accuracy\"] < quality_target:\n            continue\n        key = (ev[\"cost_per_task\"], m[\"name\"])\n        if best is None or key < best[0]:\n            best = (key, m[\"name\"], ev)\n    if best is None:\n        return {\"model\": None, \"accuracy\": None, \"cost_per_task\": None, \"monthly_cost\": None}\n    _, name, ev = best\n    return {\n        \"model\": name,\n        \"accuracy\": ev[\"accuracy\"],\n        \"cost_per_task\": ev[\"cost_per_task\"],\n        \"monthly_cost\": round(ev[\"cost_per_task\"] * monthly_tasks, 2),\n    }\n",
+      "testCode": "import pytest\nfrom solution import evaluate_model, pick_model\n\nFUERTE = {\"name\": \"fuerte\", \"input_per_m\": 3.0, \"output_per_m\": 15.0}\nBARATO = {\"name\": \"barato\", \"input_per_m\": 0.25, \"output_per_m\": 1.25}\nMEDIO = {\"name\": \"medio\", \"input_per_m\": 1.0, \"output_per_m\": 5.0}\n\n\ndef casos(n_ok, n_fail, inp=2000, out=400):\n    return ([{\"input_tokens\": inp, \"output_tokens\": out, \"resolved\": True}] * n_ok\n            + [{\"input_tokens\": inp, \"output_tokens\": out, \"resolved\": False}] * n_fail)\n\n\nRUNS = {\n    \"fuerte\": casos(19, 1),\n    \"barato\": casos(14, 6),\n    \"medio\": casos(18, 2),\n}\n\n\ndef test_evaluate_model_suma_tokens_y_escalamiento_humano():\n    ev = evaluate_model(FUERTE, RUNS[\"fuerte\"], human_cost=2.0)\n    assert ev == {\"accuracy\": 0.95, \"cost_per_task\": 0.112}\n\n\ndef test_modelo_barato_parece_barato_pero_el_escalamiento_lo_encarece():\n    barato = evaluate_model(BARATO, RUNS[\"barato\"], human_cost=2.0)\n    fuerte = evaluate_model(FUERTE, RUNS[\"fuerte\"], human_cost=2.0)\n    assert barato[\"accuracy\"] == 0.7\n    assert barato[\"cost_per_task\"] > fuerte[\"cost_per_task\"]\n\n\ndef test_elige_el_mas_barato_que_cumple_la_calidad():\n    r = pick_model([FUERTE, BARATO, MEDIO], RUNS, quality_target=0.9, human_cost=2.0, monthly_tasks=200)\n    assert r == {\"model\": \"fuerte\", \"accuracy\": 0.95, \"cost_per_task\": 0.112, \"monthly_cost\": 22.4}\n\n\ndef test_con_escalamiento_barato_gana_el_modelo_medio():\n    r = pick_model([FUERTE, BARATO, MEDIO], RUNS, quality_target=0.9, human_cost=0.05, monthly_tasks=200)\n    assert r[\"model\"] == \"medio\"\n    assert r[\"monthly_cost\"] == round(r[\"cost_per_task\"] * 200, 2)\n\n\ndef test_ninguno_cumple_el_umbral():\n    r = pick_model([BARATO], RUNS, quality_target=0.9, human_cost=2.0, monthly_tasks=200)\n    assert r == {\"model\": None, \"accuracy\": None, \"cost_per_task\": None, \"monthly_cost\": None}\n\n\ndef test_resultados_vacios_lanzan_error():\n    with pytest.raises(ValueError):\n        evaluate_model(FUERTE, [], human_cost=2.0)\n"
     }
   ]
 }
