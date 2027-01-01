@@ -119,6 +119,14 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "rank_icp_segments(segments)",
+      "inputs": [
+        {
+          "name": "segments",
+          "type": "list[dict]",
+          "description": "Lista de segmentos de clientes. Cada segmento tiene:\n`name` (`str`): nombre del segmento.\n`accounts` (`int`): cantidad de clientes potenciales.\n`arpa_monthly` (`int | float`): ingreso mensual por cliente.\n`gross_margin` (`float`): margen bruto como fracción; `0.75` es 75%.\n`monthly_churn` (`int | float`): fracción de clientes que se pierden por mes; `0.05` es 5%.\n`cac` (`int | float`): costo de adquisición por cliente.",
+          "example": "[\n    {\"name\": \"Cafeterias\", \"accounts\": 500, \"arpa_monthly\": 40, \"gross_margin\": 0.75, \"monthly_churn\": 0.10, \"cac\": 200},\n    {\"name\": \"Restaurantes\", \"accounts\": 200, \"arpa_monthly\": 120, \"gross_margin\": 0.80, \"monthly_churn\": 0.05, \"cac\": 300},\n    {\"name\": \"Bares\", \"accounts\": 150, \"arpa_monthly\": 90, \"gross_margin\": 0.80, \"monthly_churn\": 0.06, \"cac\": 250}\n]"
+        }
+      ],
       "objective": "Implementá una herramienta cuantitativa para comparar segmentos de clientes (ej. bares, restaurantes, cafeterías) calculando SOM anual bottom-up, LTV:CAC y meses de payback para priorizar el mejor nicho.",
       "requirements": [
         "Cada segmento en `segments` tiene `{'name': str, 'accounts': int, 'arpa_monthly': float, 'gross_margin': float, 'monthly_churn': float, 'cac': float}`.",

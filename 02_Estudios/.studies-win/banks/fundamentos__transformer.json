@@ -141,6 +141,32 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "causal_attention(Q, K, V, scale=True)",
+      "inputs": [
+        {
+          "name": "Q",
+          "type": "list[list[float]]",
+          "description": "Queries: cada fila `Q[i]` es el vector del token `i`. Tiene `seq_len` filas y `d_k` columnas.",
+          "example": "[[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]  # 3 tokens, d_k = 2"
+        },
+        {
+          "name": "K",
+          "type": "list[list[float]]",
+          "description": "Keys: `K[j]` es el vector del token `j`. Tiene la misma forma que `Q`: `seq_len` filas y `d_k` columnas.",
+          "example": "[[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]"
+        },
+        {
+          "name": "V",
+          "type": "list[list[float]]",
+          "description": "Values: `V[j]` es el valor del token `j`. Tiene las mismas `seq_len` filas, pero cada fila tiene `d_v` elementos, que puede ser distinto de `d_k`.",
+          "example": "[[10.0], [20.0], [30.0]]  # 3 tokens, d_v = 1"
+        },
+        {
+          "name": "scale",
+          "type": "bool",
+          "description": "Indica si aplicás el escalado a los scores. Por defecto es `True`.",
+          "example": "True  # otros casos usan False"
+        }
+      ],
       "objective": "Implementá Scaled Dot-Product Attention con máscara causal en Python puro (sin NumPy) y comprobá matemáticamente que el token `i` nunca atiende a tokens futuros `j > i`.",
       "requirements": [
         "Recibí `Q`, `K`, `V` como listas de vectores `list[list[float]]` de forma `(seq_len, d_k)`.",

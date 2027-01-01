@@ -1298,3 +1298,109 @@
 .studies-win-root .sw-work-footer {
   flex-shrink: 0;
 }
+
+/* Workshop input contracts */
+.studies-win-root .sw-spec-input-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.studies-win-root .sw-spec-input {
+  margin: 0;
+  padding: 9px 11px;
+  background: var(--sw-panel);
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius);
+  min-width: 0;
+}
+
+.studies-win-root .sw-spec-input-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.studies-win-root .sw-spec-input code.sw-spec-input-name,
+.studies-win-root .sw-spec-input code.sw-spec-input-type {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--sw-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studies-win-root .sw-spec-input code.sw-spec-input-name {
+  color: var(--sw-gold);
+  font-weight: 600;
+}
+
+.studies-win-root .sw-spec-input code.sw-spec-input-type {
+  color: var(--sw-accent);
+}
+
+.studies-win-root .sw-spec-input-description {
+  margin: 4px 0 7px;
+  color: var(--sw-text);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.studies-win-root .sw-spec-input-code {
+  padding: 7px 9px;
+  background: var(--sw-code);
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius);
+  min-width: 0;
+}
+
+.studies-win-root .sw-spec-input-code pre,
+.studies-win-root .sw-spec-input-code code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sw-text);
+  font-family: var(--sw-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studies-win-root .sw-spec-input-returns {
+  margin-top: 7px;
+  color: var(--sw-green);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.studies-win-root .sw-spec-input-returns > span {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.studies-win-root .sw-spec-input-returns .sw-spec-input-code code {
+  color: var(--sw-green);
+}
+
+.studies-win-root .sw-print-details summary {
+  cursor: pointer;
+}
+
+.studies-win-root .sw-print-pre {
+  max-height: 280px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}

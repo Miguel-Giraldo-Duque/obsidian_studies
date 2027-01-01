@@ -141,6 +141,74 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "estimate_vram_gb(params_b, bits, layers, kv_heads, head_dim, seq_len, batch_size=1, kv_bytes=2, overhead_ratio=0.15)",
+      "inputs": [
+        {
+          "name": "params_b",
+          "type": "int | float",
+          "description": "Cantidad de parámetros del modelo en miles de millones (1 billón en inglés). `8` representa 8.000 millones de parámetros.",
+          "example": "8"
+        },
+        {
+          "name": "bits",
+          "type": "int",
+          "description": "Cantidad de bits por parámetro de los pesos del modelo.",
+          "example": "4  # otros casos usan 16"
+        },
+        {
+          "name": "layers",
+          "type": "int",
+          "description": "Cantidad de capas del modelo.",
+          "example": "32"
+        },
+        {
+          "name": "kv_heads",
+          "type": "int",
+          "description": "Cantidad de cabezas de key/value por capa.",
+          "example": "8"
+        },
+        {
+          "name": "head_dim",
+          "type": "int",
+          "description": "Dimensión de cada cabeza de atención.",
+          "example": "128"
+        },
+        {
+          "name": "seq_len",
+          "type": "int",
+          "description": "Cantidad de tokens de cada secuencia.",
+          "example": "8192"
+        },
+        {
+          "name": "batch_size",
+          "type": "int",
+          "description": "Cantidad de secuencias procesadas al mismo tiempo. Por defecto es `1`.",
+          "example": "2"
+        },
+        {
+          "name": "kv_bytes",
+          "type": "int",
+          "description": "Bytes que ocupa cada elemento de la KV-cache. Por defecto es `2`; los tests actuales usan ese valor predeterminado.",
+          "example": "2"
+        },
+        {
+          "name": "overhead_ratio",
+          "type": "float",
+          "description": "Fracción adicional de memoria por el overhead de runtime. `0.15` equivale a 15%. Es el valor predeterminado y el que usan los tests actuales.",
+          "example": "0.15"
+        },
+        {
+          "name": "recommend_gpu: total_gb",
+          "type": "float",
+          "description": "Entrada de `recommend_gpu(total_gb, gpus)`: memoria total estimada en GiB, como el campo `total_gb` que devuelve `estimate_vram_gb`.",
+          "example": "6.58"
+        },
+        {
+          "name": "recommend_gpu: gpus",
+          "type": "list[dict]",
+          "description": "Entrada de `recommend_gpu(total_gb, gpus)`: GPUs disponibles. Cada dict tiene `name` (`str`) y `vram_gb` (número, capacidad de memoria).",
+          "example": "[\n    {\"name\": \"RTX 4060 8GB\", \"vram_gb\": 8},\n    {\"name\": \"RTX 4090 24GB\", \"vram_gb\": 24},\n    {\"name\": \"A100 80GB\", \"vram_gb\": 80}\n]"
+        }
+      ],
       "objective": "Construí un estimador de memoria VRAM para producción que calcule pesos + KV-cache (con soporte GQA) + overhead de runtime, y recomiende si el despliegue entra en una GPU objetivo (ej. 8 GB, 24 GB, 80 GB).",
       "requirements": [
         "Calculá `weights_gb = (params_b * 1e9 * (bits / 8)) / (1024 ** 3)`.",

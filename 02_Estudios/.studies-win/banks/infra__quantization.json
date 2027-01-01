@@ -151,6 +151,20 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "quantize_dequantize(weights, bits=4)",
+      "inputs": [
+        {
+          "name": "weights",
+          "type": "list[float]",
+          "description": "Lista plana con los pesos de un bloque. Puede incluir valores negativos, ceros o valores atípicos. Un test también pasa una lista vacía para comprobar la validación.",
+          "example": "[0.12, -0.47, 0.83, -0.95, 0.31, 0.64]"
+        },
+        {
+          "name": "bits",
+          "type": "int",
+          "description": "Bits de cuantización. Los valores válidos son `4` y `8`; por defecto es `4`. Un test pasa `3` para comprobar la validación.",
+          "example": "8"
+        }
+      ],
       "objective": "Implementá cuantización simétrica uniforme (`FP32 -> INT{bits} -> FP32`) para entender el error de redondeo y cómo un solo valor atípico (outlier) dispara el error MSE en el resto del tensor.",
       "requirements": [
         "Validá que `bits` sea `4` u `8` (si no, lanzá `ValueError`) y que `weights` no esté vacío (`ValueError`).",

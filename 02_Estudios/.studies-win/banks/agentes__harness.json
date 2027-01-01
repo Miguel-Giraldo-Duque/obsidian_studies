@@ -141,6 +141,40 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "run_harness(model, tools, task, max_steps=6, max_obs_chars=120)",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "Callable[[dict], dict]",
+          "description": "Es una función que simula al modelo. En cada paso llamala con `model(estado)`; el test provee el mock. `estado` es un dict: `task` (`str`), `historial` (`list[dict]`) y `pasos` (`int`). Vos armás y actualizás ese estado.\nCada acción de herramienta deja en `historial` una observación. Si salió bien: `{\"rol\": \"observacion\", \"herramienta\": nombre, \"resultado\": ...}`. Si hubo un error: `{\"rol\": \"observacion\", \"herramienta\": nombre, \"error\": ...}`, con el error como texto (`str`). El modelo lee esas entradas para decidir la siguiente acción.",
+          "example": "# Primera llamada\nestado = {\"task\": \"eval\", \"historial\": [], \"pasos\": 1}\naccion = model(estado)\n\n# Estado en una llamada posterior\nestado = {\n    \"task\": \"eval\",\n    \"historial\": [\n        {\"rol\": \"observacion\", \"herramienta\": \"get_price\", \"resultado\": \"$49\"}\n    ],\n    \"pasos\": 2\n}",
+          "returns": "# Pide ejecutar una herramienta:\n{\"tipo\": \"tool\", \"herramienta\": \"get_price\", \"args\": {\"sku\": \"pro\"}}\n\n# O indica que terminó:\n{\"tipo\": \"final\", \"respuesta\": \"$49\"}"
+        },
+        {
+          "name": "tools",
+          "type": "dict[str, Callable]",
+          "description": "Diccionario donde cada clave (`str`) es el nombre de una herramienta y cada valor es su función. El modelo indica qué herramienta quiere. Ejecutala con `nombre = accion[\"herramienta\"]` y `tools[nombre](**args)`, donde `args` (`dict`) llega en `accion[\"args\"]` (puede ser `{}`). Una herramienta puede no existir o lanzar una excepción.",
+          "example": "tools = {\n    \"get_price\": lambda sku: {\"pro\": \"$49\", \"team\": \"$199\"}[sku],\n    \"read_log\": lambda: \"X\" * 300\n}\ntools[\"get_price\"](**{\"sku\": \"pro\"})\ntools[\"read_log\"](**{})",
+          "returns": "tools[\"get_price\"](**{\"sku\": \"pro\"})  # \"$49\" (str)\ntools[\"read_log\"](**{})              # \"XXX...\" (300 caracteres)\n# Otro test usa \"ping\": lambda n: n, que devuelve un int.\n# tools[\"get_price\"](sku=\"bad\") lanza KeyError."
+        },
+        {
+          "name": "task",
+          "type": "str",
+          "description": "Texto con la tarea que tiene que resolver el agente.",
+          "example": "\"eval\""
+        },
+        {
+          "name": "max_steps",
+          "type": "int",
+          "description": "Cantidad máxima de iteraciones, es decir, de llamadas a `model(estado)`. Por defecto es `6`.",
+          "example": "5"
+        },
+        {
+          "name": "max_obs_chars",
+          "type": "int",
+          "description": "Cantidad máxima de caracteres que conservás de una observación de tipo `str`. Por defecto es `120`.",
+          "example": "80"
+        }
+      ],
       "objective": "Construí un agent harness determinista que ejecute herramientas de forma segura, trunque observaciones largas para proteger el contexto, corte llamadas repetidas idénticas (circuit breaker) y resuelva ≥80% de una suite multi-paso.",
       "requirements": [
         "Iniciá `estado = {'task': task, 'historial': [], 'pasos': 0}` y ejecutá hasta `max_steps` iteraciones llamando a `model(estado)`.",

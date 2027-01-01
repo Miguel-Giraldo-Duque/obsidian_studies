@@ -13,14 +13,84 @@
     "agentes/harness": {
       "paused": false,
       "archived": false,
-      "stage": 1,
-      "lastReviewDate": "2026-12-30",
-      "nextReviewDate": "2026-12-30",
-      "answeredQuestions": {},
+      "stage": 2,
+      "lastReviewDate": "2026-12-31",
+      "nextReviewDate": "2027-01-01",
+      "answeredQuestions": {
+        "harness-q1": {
+          "correct": true,
+          "selectedIndex": 1,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        },
+        "harness-q2": {
+          "correct": true,
+          "selectedIndex": 0,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        },
+        "harness-q3": {
+          "correct": true,
+          "selectedIndex": 1,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        },
+        "harness-q4": {
+          "correct": true,
+          "selectedIndex": 1,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        },
+        "harness-q5": {
+          "correct": true,
+          "selectedIndex": 0,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        },
+        "harness-q6": {
+          "correct": true,
+          "selectedIndex": 1,
+          "attempts": 1,
+          "lastAttemptAt": "2026-12-31T17:34:13.915Z"
+        }
+      },
       "workshops": {
         "harness-w1": {
-          "code": "def run_agent(model, tools, estado, max_pasos=5):\n    \"\"\"\n    Ejecuta un bucle determinista de agente con límite de pasos.\n    - estado[\"historial\"] es una lista de dicts donde se registran observaciones.\n    - model(estado) retorna:\n        {\"tipo\": \"final\", \"respuesta\": \"...\"}\n      o\n        {\"tipo\": \"tool\", \"herramienta\": \"nombre\", \"args\": {...}}\n    \"\"\"\n    estado.setdefault(\"historial\", [])\n    # TODO: implementar el bucle con límite max_pasos\n    raise NotImplementedError(\"Completá run_agent\")\n",
-          "lastSavedAt": "2026-12-30T18:55:54.449Z"
+          "code": "import json\n\ndef run_harness(model, tools, task, max_steps=6, max_obs_chars=120):\n    \"\"\"\n    Agent harness determinista con:\n    - [x] presupuesto de pasos (max_steps)\n    - [ ] manejo de errores como observación estructurada\n    - [ ] truncado de observaciones largas (max_obs_chars)\n    - [ ] circuit breaker si se repite exactamente la misma llamada 2 veces seguidas\n    \"\"\"\n    # TODO: implementar run_harness\n    estado={\"task\": task, \"historial\": [], \"pasos\": 0} \n    step_id=0\n    #No se si son steps cada llamada al agente hmm. como peudo ver lo que me entra \n    while  step_id <= max_steps:\n      step_id += 1\n      #Ejecutamos la función\n      try:\n          print(\"model\", model(estado))\n      except Error:\n          print(\"tools\", model(tools))\n          print(\"model\", model(estado))\n      model(estado)\n  \n    raise NotImplementedError(\"Completá run_harness\")\n",
+          "passed": false,
+          "attempts": 14,
+          "lastRunAt": "2026-12-31T18:08:10.861Z",
+          "lastSavedAt": "2026-12-31T18:08:10.861Z",
+          "lastResult": {
+            "ok": true,
+            "allPassed": false,
+            "total": 2,
+            "passedCount": 0,
+            "failedCount": 2,
+            "errorCount": 0,
+            "skippedCount": 0,
+            "durationSeconds": 0.002,
+            "cases": [
+              {
+                "name": "test_suite_eval_multipaso_supera_80_porciento",
+                "classname": "test_solution",
+                "time": 0.001,
+                "status": "failed",
+                "message": "NotImplementedError: Completá run_harness",
+                "details": "test_solution.py:44: in test_suite_eval_multipaso_supera_80_porciento\r\n    out = run_harness(model, tools, \"eval\", max_steps=5, max_obs_chars=80)\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsolution.py:25: in run_harness\r\n    raise NotImplementedError(\"Completá run_harness\")\r\nE   NotImplementedError: Completá run_harness"
+              },
+              {
+                "name": "test_corta_al_agotar_max_steps",
+                "classname": "test_solution",
+                "time": 0.001,
+                "status": "failed",
+                "message": "NotImplementedError: Completá run_harness",
+                "details": "test_solution.py:53: in test_corta_al_agotar_max_steps\r\n    out = run_harness(infinite, {\"ping\": lambda n: n}, \"loop\", max_steps=3)\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsolution.py:25: in run_harness\r\n    raise NotImplementedError(\"Completá run_harness\")\r\nE   NotImplementedError: Completá run_harness"
+              }
+            ],
+            "errorMessage": null,
+            "rawOutput": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n________________ test_suite_eval_multipaso_supera_80_porciento ________________\r\ntest_solution.py:44: in test_suite_eval_multipaso_supera_80_porciento\r\n    out = run_harness(model, tools, \"eval\", max_steps=5, max_obs_chars=80)\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsolution.py:25: in run_harness\r\n    raise NotImplementedError(\"Complet� run_harness\")\r\nE   NotImplementedError: Complet� run_harness\r\n---------------------------- Captured stdout call -----------------------------\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\nmodel {'tipo': 'tool', 'herramienta': 'get_price', 'args': {'sku': 'pro'}}\r\n_______________________ test_corta_al_agotar_max_steps ________________________\r\ntest_solution.py:53: in test_corta_al_agotar_max_steps\r\n    out = run_harness(infinite, {\"ping\": lambda n: n}, \"loop\", max_steps=3)\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsolution.py:25: in run_harness\r\n    raise NotImplementedError(\"Complet� run_harness\")\r\nE   NotImplementedError: Complet� run_harness\r\n---------------------------- Captured stdout call -----------------------------\r\nmodel {'tipo': 'tool', 'herramienta': 'ping', 'args': {'n': 0}}\r\nmodel {'tipo': 'tool', 'herramienta': 'ping', 'args': {'n': 0}}\r\nmodel {'tipo': 'tool', 'herramienta': 'ping', 'args': {'n': 0}}\r\nmodel {'tipo': 'tool', 'herramienta': 'ping', 'args': {'n': 0}}\r\n=========================== short test summary info ===========================\r\nFAILED test_solution.py::test_suite_eval_multipaso_supera_80_porciento - NotI...\r\nFAILED test_solution.py::test_corta_al_agotar_max_steps - NotImplementedError...\r\n2 failed in 0.16s"
+          }
         }
       }
     },
@@ -41,6 +111,14 @@
       "nextReviewDate": null,
       "answeredQuestions": {},
       "workshops": {}
+    },
+    "agentes/contexto": {
+      "workshops": {
+        "ctx-w1": {
+          "code": "def build_context(system_msg, messages, max_tokens, token_counter):\n    \"\"\"\n    Construye el contexto final respetando max_tokens:\n    1. system_msg siempre primero (ValueError si excede max_tokens).\n    2. Mensajes con pinned=True tienen prioridad sobre no-pinned.\n    3. El presupuesto restante se llena con los mensajes no-pinned más recientes.\n    4. Los mensajes seleccionados se devuelven en orden cronológico original.\n    \"\"\"\n    # TODO: implementar build_context\n    raise NotImplementedError(\"Completá build_context\")\n",
+          "lastSavedAt": "2026-12-31T18:11:13.394Z"
+        }
+      }
     }
   }
 }

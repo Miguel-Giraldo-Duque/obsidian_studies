@@ -141,6 +141,33 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "build_context(system_msg, messages, max_tokens, token_counter)",
+      "inputs": [
+        {
+          "name": "system_msg",
+          "type": "dict",
+          "description": "Mensaje del sistema. Tiene `role` (`str`) y `content` (`str`). Se recibe separado de la lista `messages`.",
+          "example": "{\"role\": \"system\", \"content\": \"Sos un asistente FDE\"}"
+        },
+        {
+          "name": "messages",
+          "type": "list[dict]",
+          "description": "Mensajes en orden cronológico: el primero es el más antiguo y el último es el más reciente. Cada dict tiene `role` (`str`), `content` (`str`) y, a veces, `pinned` (`bool`). La lista puede estar vacía.",
+          "example": "[\n    {\"role\": \"tool\", \"content\": \"log \" * 30},\n    {\"role\": \"assistant\", \"content\": \"DECISION: usar GQA y RRF\", \"pinned\": True},\n    {\"role\": \"user\", \"content\": \"dato 1\", \"pinned\": True},\n    {\"role\": \"assistant\", \"content\": \"charla intermedia larga \" * 5},\n    {\"role\": \"user\", \"content\": \"pregunta actual\"}\n]"
+        },
+        {
+          "name": "max_tokens",
+          "type": "int",
+          "description": "Presupuesto total de tokens para el contexto, incluido `system_msg`.",
+          "example": "16"
+        },
+        {
+          "name": "token_counter",
+          "type": "Callable[[dict], int]",
+          "description": "Función que ya viene implementada. Recibe un mensaje completo (el dict, no solo su texto): llamala como `token_counter(mensaje)`.",
+          "example": "token_counter = lambda m: len(m[\"content\"].split())\ntoken_counter({\"role\": \"system\", \"content\": \"Sos un asistente FDE\"})",
+          "returns": "4  # int: cantidad de tokens del mensaje"
+        }
+      ],
       "objective": "Implementá un gestor de contexto para agentes que siempre fije el `system_msg`, conserve mensajes marcados con `pinned=True` (hechos críticos) y mantenga los turnos más recientes dentro de `max_tokens`, descartando primero salidas verbosas de tools antiguas.",
       "requirements": [
         "Cada mensaje es un dict `{'role': str, 'content': str, 'pinned': bool (opcional)}`.",

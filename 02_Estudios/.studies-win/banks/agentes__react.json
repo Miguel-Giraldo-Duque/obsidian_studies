@@ -141,6 +141,22 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "build_react_graph(classifier_fn, tools) -> compiled_graph",
+      "inputs": [
+        {
+          "name": "classifier_fn",
+          "type": "Callable[[str], str]",
+          "description": "Función que simula al clasificador. Recibe la consulta `query` (`str`); llamala como `classifier_fn(query)`. Puede devolver `\"reservas\"`, `\"horarios\"`, `\"precios\"`, `\"direct\"` u otro nombre que no exista en `tools`.\nTu función construye un grafo. Después, los tests lo ejecutan con un estado inicial; no recibís ese estado como parámetro de `build_react_graph`:",
+          "example": "classifier_fn(\"Quiero reservar mesa para 4\")\n\n# Estado con el que los tests invocan el grafo compilado:\ngraph.invoke({\n    \"query\": \"Quiero reservar mesa para 4\",  # str\n    \"route\": \"\",                            # str\n    \"tool_output\": \"\",                      # str\n    \"answer\": \"\",                           # str\n    \"steps\": 0                              # int\n})",
+          "returns": "\"reservas\"  # str devuelto por classifier_fn(\"Quiero reservar mesa para 4\")\n# classifier_fn(\"Hola buenas tardes!\") -> \"direct\""
+        },
+        {
+          "name": "tools",
+          "type": "dict[str, Callable[[str], str]]",
+          "description": "Diccionario de nombre de herramienta (`str`) a función. Cada función recibe la consulta `query` (`str`) como argumento posicional: `tools[nombre](query)`.",
+          "example": "tools = {\n    \"reservas\": lambda q: \"Disponibilidad confirmada 21:00\",\n    \"horarios\": lambda q: \"Abierto de 12:00 a 00:00\",\n    \"precios\": lambda q: \"Menu ejecutivo $18000\",\n}\ntools[\"reservas\"](\"Quiero reservar mesa para 4\")",
+          "returns": "\"Disponibilidad confirmada 21:00\"  # str"
+        }
+      ],
       "objective": "Construí un grafo ReAct real con `langgraph.graph.StateGraph` que clasifique consultas de un negocio (reservas, horarios, precios o respuesta directa), ejecute la tool correspondiente y logre ≥80% de precisión en un eval set.",
       "requirements": [
         "Definí un `AgentState(TypedDict)` con `query: str`, `route: str`, `tool_output: str`, `answer: str` y `steps: int`.",

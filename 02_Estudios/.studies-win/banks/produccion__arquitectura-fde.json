@@ -146,6 +146,50 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "calc_action_economics(turns, uncached_in, cached_in, out_tokens, pricing, success_rate=1.0, revenue_per_action=0.0)",
+      "inputs": [
+        {
+          "name": "turns",
+          "type": "int",
+          "description": "Cantidad de turnos o llamadas al modelo en una corrida.",
+          "example": "4"
+        },
+        {
+          "name": "uncached_in",
+          "type": "int",
+          "description": "Cantidad de tokens de entrada por turno que no vienen de la caché.",
+          "example": "500"
+        },
+        {
+          "name": "cached_in",
+          "type": "int",
+          "description": "Cantidad de tokens de entrada por turno que vienen de la caché. Puede ser `0`.",
+          "example": "2000"
+        },
+        {
+          "name": "out_tokens",
+          "type": "int",
+          "description": "Cantidad de tokens de salida generados por turno.",
+          "example": "200"
+        },
+        {
+          "name": "pricing",
+          "type": "dict[str, float]",
+          "description": "Precios en USD por cada millón de tokens. `input_per_m`: entrada sin caché; `cached_per_m`: entrada cacheada; `output_per_m`: salida.",
+          "example": "{\"input_per_m\": 3.0, \"cached_per_m\": 0.30, \"output_per_m\": 15.0}"
+        },
+        {
+          "name": "success_rate",
+          "type": "float",
+          "description": "Proporción de corridas exitosas, expresada como fracción. `0.9` es 90%. Por defecto es `1.0`.",
+          "example": "0.9"
+        },
+        {
+          "name": "revenue_per_action",
+          "type": "float",
+          "description": "Ingreso en USD que cobrás por cada acción. Por defecto es `0.0`.",
+          "example": "0.10"
+        }
+      ],
       "objective": "Implementá una calculadora de economía unitaria FDE que estime el costo real por acción **exitosa** (incluyendo reintentos por fallos, tokens cacheados vs no cacheados y margen bruto) para defender el pricing de un producto como Deka.",
       "requirements": [
         "`pricing` es un dict con precios por 1 millón de tokens: `{'input_per_m': float, 'cached_per_m': float, 'output_per_m': float}`.",

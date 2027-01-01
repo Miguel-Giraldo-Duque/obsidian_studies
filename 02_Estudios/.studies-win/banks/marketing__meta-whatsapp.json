@@ -141,6 +141,50 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "verify_webhook_get(params, expected_token) / verify_signature(raw_body, signature_header, app_secret) / extract_new_messages(payload, seen_ids)",
+      "inputs": [
+        {
+          "name": "verify_webhook_get: params",
+          "type": "dict[str, str]",
+          "description": "Parámetros de la consulta GET. Las claves son textos que incluyen el punto, por ejemplo `params[\"hub.mode\"]`; no son diccionarios anidados.",
+          "example": "{\n    \"hub.mode\": \"subscribe\",\n    \"hub.verify_token\": \"tok_123\",\n    \"hub.challenge\": \"ch_999\"\n}"
+        },
+        {
+          "name": "verify_webhook_get: expected_token",
+          "type": "str",
+          "description": "Token de verificación configurado en tu servidor. Los valores del ejemplo son de prueba.",
+          "example": "\"tok_123\""
+        },
+        {
+          "name": "verify_signature: raw_body",
+          "type": "bytes",
+          "description": "Cuerpo original de la petición POST, antes de parsearlo como JSON. Es `bytes`, no `str`.",
+          "example": "b'{\"object\":\"whatsapp_business_account\"}'"
+        },
+        {
+          "name": "verify_signature: signature_header",
+          "type": "str",
+          "description": "Firma recibida en el header de la petición: un prefijo de algoritmo seguido del valor de la firma. Puede llegar con otro prefijo.",
+          "example": "\"sha256=031229137e6e501e64fd10b6a74f06e9c4fc7e22654da45de78cf2299122487a\""
+        },
+        {
+          "name": "verify_signature: app_secret",
+          "type": "str",
+          "description": "Secreto de la aplicación con el que se verifica la firma. Lo recibís como `str`; este valor es solo de prueba.",
+          "example": "\"my_app_secret\""
+        },
+        {
+          "name": "extract_new_messages: payload",
+          "type": "dict",
+          "description": "Cuerpo JSON de la notificación, ya convertido a dict. `entry` es una lista de dicts y cada uno tiene una lista `changes`. El dict `value` de cada cambio puede contener `messages` o solamente `statuses`.\nCada mensaje trae `id` (`str`, el `wamid`), y puede traer `from` (`str`) y `text` (`dict`) con `body` (`str`). Algunos mensajes pueden no tener texto.",
+          "example": "{\n    \"object\": \"whatsapp_business_account\",\n    \"entry\": [\n        {\n            \"changes\": [\n                {\"value\": {\"statuses\": [{\"id\": \"wamid.status1\", \"status\": \"delivered\"}]}},\n                {\n                    \"value\": {\n                        \"messages\": [\n                            {\"id\": \"wamid.1\", \"from\": \"5491100001111\", \"text\": {\"body\": \"Hola\"}},\n                            {\"id\": \"wamid.2\", \"from\": \"5491100002222\", \"text\": {\"body\": \"Mesa para 2\"}}\n                        ]\n                    }\n                }\n            ]\n        }\n    ]\n}"
+        },
+        {
+          "name": "extract_new_messages: seen_ids",
+          "type": "set[str]",
+          "description": "Conjunto mutable con los `wamid` ya procesados. Los tests pasan el mismo conjunto en llamadas sucesivas, así que los cambios que hagas en él se conservan para la siguiente llamada.",
+          "example": "set()  # primera llamada\n# {\"wamid.1\", \"wamid.2\"}  # en una llamada posterior"
+        }
+      ],
       "objective": "Implementá las 3 piezas críticas de seguridad e idempotencia de un servidor de Webhooks de WhatsApp Cloud API: verificación `GET`, validación `HMAC-SHA256` en tiempo constante y extracción deduplicada de mensajes entrantes ignorando `statuses`.",
       "requirements": [
         "`verify_webhook_get(params, expected_token)`: si `params.get('hub.mode') == 'subscribe'` y `hmac.compare_digest(params.get('hub.verify_token', ''), expected_token)`, retorná `(200, params.get('hub.challenge', ''))`; si no, `(403, 'forbidden')`.",

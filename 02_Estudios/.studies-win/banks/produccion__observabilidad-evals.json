@@ -141,6 +141,20 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "summarize_eval_run(traces, k_consistency=3)",
+      "inputs": [
+        {
+          "name": "traces",
+          "type": "list[dict]",
+          "description": "Lista de trazas, una por ejecución evaluada. Cada traza tiene `trace_id` (`str`), `passed` (`bool`, si aprobó la evaluación) y `observations` (`list[dict]`).\nCada observación tiene `type` (`str`, por ejemplo `\"span\"` o `\"generation\"`), `latency_ms` (`int | float`, en milisegundos) y `cost_usd` (`int | float`, en USD). Un test pasa una lista vacía para comprobar la validación.",
+          "example": "[\n    {\n        \"trace_id\": \"t1\",\n        \"passed\": True,\n        \"observations\": [\n            {\"type\": \"span\", \"latency_ms\": 100, \"cost_usd\": 0.0},\n            {\"type\": \"generation\", \"latency_ms\": 400, \"cost_usd\": 0.003}\n        ]\n    },\n    {\n        \"trace_id\": \"t5\",\n        \"passed\": False,\n        \"observations\": [\n            {\"type\": \"generation\", \"latency_ms\": 300, \"cost_usd\": 0.003}\n        ]\n    }\n]"
+        },
+        {
+          "name": "k_consistency",
+          "type": "int",
+          "description": "Cantidad de ejecuciones consideradas para estimar la consistencia. Por defecto es `3`.",
+          "example": "3"
+        }
+      ],
       "objective": "Implementá un agregador de telemetría y evals (compatible con el modelo `Trace -> Observations` de Langfuse) que calcule tasa de éxito (`pass_at_1`), consistencia estimada (`pass_pow_k`), latencia p95 y costo total por corrida.",
       "requirements": [
         "Cada trace en `traces` tiene `{'trace_id': str, 'passed': bool, 'observations': list[{'type': str, 'latency_ms': float, 'cost_usd': float}]}`.",

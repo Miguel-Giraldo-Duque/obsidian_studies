@@ -119,6 +119,32 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "matryoshka_top_k(query_vec, doc_vecs, dim, top_k=2)",
+      "inputs": [
+        {
+          "name": "query_vec",
+          "type": "list[float]",
+          "description": "Embedding completo de la consulta, antes de truncarlo.",
+          "example": "[0.9, 0.1, 0.0, 0.8]"
+        },
+        {
+          "name": "doc_vecs",
+          "type": "dict[str, list[float]]",
+          "description": "Diccionario donde cada clave es el ID del documento (`str`) y cada valor es su embedding completo (`list[float]`).",
+          "example": "{\n    \"a\": [0.85, 0.15, 0.0, 0.0],\n    \"b\": [0.1, 0.9, 0.0, 0.9],\n    \"c\": [0.95, 0.05, 0.0, 0.0]\n}"
+        },
+        {
+          "name": "dim",
+          "type": "int",
+          "description": "Cantidad de dimensiones iniciales que conservás de cada vector. Por ejemplo, con `dim=2` y la consulta del ejemplo, las primeras dimensiones son `[0.9, 0.1]`.",
+          "example": "2"
+        },
+        {
+          "name": "top_k",
+          "type": "int",
+          "description": "Cantidad máxima de IDs de documentos que tenés que devolver. Por defecto es `2`.",
+          "example": "2"
+        }
+      ],
       "objective": "Implementá búsqueda vectorial truncando embeddings a `dim` dimensiones con renormalización L2 (patrón Matryoshka) y devolvé los `top_k` IDs más similares.",
       "requirements": [
         "Truncá `query_vec` y cada vector de `doc_vecs` (`dict[str, list[float]]`) a los primeros `dim` elementos.",

@@ -146,6 +146,38 @@
       "estimatedMinutes": 20,
       "filename": "solution.py",
       "signature": "hybrid_search(query_text, query_vec, docs, top_k=3, rrf_k=60)",
+      "inputs": [
+        {
+          "name": "query_text",
+          "type": "str",
+          "description": "Texto de la consulta, usado para la búsqueda léxica.",
+          "example": "\"ERR_131047\""
+        },
+        {
+          "name": "query_vec",
+          "type": "list[float]",
+          "description": "Embedding de la misma consulta, usado para la búsqueda vectorial. En estos tests tiene 3 componentes; puede ser un vector de ceros.",
+          "example": "[0.85, 0.15, 0.0]"
+        },
+        {
+          "name": "docs",
+          "type": "list[dict]",
+          "description": "Documentos del corpus. Cada dict tiene `id` (`str`), `text` (`str`) y `vec` (`list[float]`), con la misma cantidad de componentes que `query_vec`. Este ejemplo muestra dos de los documentos de los tests.",
+          "example": "[\n    {\"id\": \"d_waba\", \"text\": \"Error ERR_131047 ventana 24h WhatsApp Cloud API\", \"vec\": [0.9, 0.1, 0.0]},\n    {\"id\": \"d_rag\", \"text\": \"Contextual Retrieval combina BM25 con embeddings densos\", \"vec\": [0.0, 0.95, 0.1]}\n]"
+        },
+        {
+          "name": "top_k",
+          "type": "int",
+          "description": "Cantidad máxima de IDs de documentos que tenés que devolver. Por defecto es `3`.",
+          "example": "3"
+        },
+        {
+          "name": "rrf_k",
+          "type": "int",
+          "description": "Constante de Reciprocal Rank Fusion. Por defecto es `60`; los tests actuales usan ese valor predeterminado.",
+          "example": "60"
+        }
+      ],
       "objective": "Implementá búsqueda híbrida combinando coincidencia léxica y similitud coseno mediante Reciprocal Rank Fusion para superar el 80% de Recall@3 en un mini-corpus FDE con códigos exactos y sinónimos.",
       "requirements": [
         "Cada elemento de `docs` es un dict `{'id': str, 'text': str, 'vec': list[float]}`.",
