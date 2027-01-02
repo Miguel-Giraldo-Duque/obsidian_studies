@@ -1,3 +1,23 @@
+Quiero ser visto como alguien valiente que tiene la capacidad real de traer beneficios de negocio alguien que seria tu top perfomer..
+
+- Versatil
+- Comprometido
+- Vision punta a punta
+- Creatividad
+
+Como quiero que me vean?
+
+- Versátil 
+- Comprometido
+- TOP performer y resultados de negocio con AI
+
+¿Que quiero?
+- Ser visto como un top performer en AI que logra resultados de negocio.
+
+Acciones
+- Medir mi impacto (thought, ROI, otras métricas) ¿Que metrics son relevante para mi VP o manager que los haría comprar? y enviar reprote al equipo.
+- Trabajar en Deka para lograr ese objetivo, que miran como versatil que logra top performance returns con AI. 
+
 
 - Todos los días que me levanto, envió conexiones de  quienes vieron mi perfil 
 
