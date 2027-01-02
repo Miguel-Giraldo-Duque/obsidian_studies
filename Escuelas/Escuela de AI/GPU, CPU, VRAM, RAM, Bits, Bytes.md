@@ -1,7 +1,7 @@
 ---
 tags:
   - sesion-estudio
-estudio_estado: raw
+estudio_estado: cards
 prioridad: normal
 fecha_raw: 2026-12-31
 fecha_cornell: ""

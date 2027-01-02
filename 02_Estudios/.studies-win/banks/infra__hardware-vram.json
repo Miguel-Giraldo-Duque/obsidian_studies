@@ -132,6 +132,87 @@
           "claim": "In-flight/continuous batching planifica requests a nivel de iteración, evitando tiempos muertos de GPU esperando la secuencia más larga."
         }
       ]
+    },
+    {
+      "id": "hw-q7",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Tu notebook con GPU de 8 GB corre un 8B en INT4 rápido con contexto de 4K. Para meter documentos largos subís num_ctx a 32K: los tokens/s caen fuerte y `ollama ps` muestra `35%/65% CPU/GPU`. ¿Cuál es el diagnóstico y el ajuste más sensato?",
+      "options": [
+        "El KV-cache crece lineal con el contexto y empujó parte del modelo a la RAM del sistema (offloading); bajá el contexto al que realmente necesitás, cuantizá el KV-cache o recortá/resumí el input para volver a 100% GPU, aceptando menos contexto o algo de calidad.",
+        "La ventana de contexto del modelo es de 4K y por encima alucina; hay que volver a 4K porque el modelo no soporta más tokens.",
+        "El cuello es el cómputo: una GPU con más TFLOPs pero la misma VRAM resuelve la caída de tokens/s.",
+        "Subir el batch size aprovecha mejor la GPU y compensa el offloading."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ventana de contexto (lo que el modelo sabe manejar) y memoria (lo que entra en VRAM) son cosas distintas. El KV-cache ocupa bytes por cada token, así que 8× más contexto es ~8× más KV-cache; cuando no entra, el runtime reparte capas con la CPU/RAM y el decode pasa a depender de la memoria lenta del sistema. La señal observable es el split CPU/GPU de `ollama ps`. Referencia: Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size; NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size",
+      "sources": [
+        {
+          "title": "Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size",
+          "url": "https://docs.ollama.com/faq",
+          "claim": "`ollama ps` muestra en PROCESSOR si el modelo quedó 100% GPU, 100% CPU o repartido (p. ej. 48%/52% CPU/GPU); el contexto se configura con num_ctx u OLLAMA_CONTEXT_LENGTH (default 4096)."
+        },
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "Tamaño del KV-cache por token = 2 × num_layers × (num_heads × dim_head) × bytes de precisión; se requiere por cada token de la secuencia y por cada elemento del batch."
+        }
+      ]
+    },
+    {
+      "id": "hw-q8",
+      "level": 2,
+      "difficulty": "Nivel 2 · Trade-offs",
+      "prompt": "Necesitás más contexto en una GPU chica y tenés dos palancas: cuantizar más los pesos (de INT8 a INT4) o cuantizar el KV-cache (de FP16 a 8 bits o menos). ¿Cuándo conviene atacar primero el KV-cache?",
+      "options": [
+        "Cuando lo que domina el consumo es el contexto largo o el batch: los pesos son fijos, pero el KV-cache crece por token y por secuencia, así que cuantizarlo libera memoria proporcional al contexto con impacto moderado en calidad, a cambio de posible overhead de velocidad según la implementación.",
+        "Siempre primero, porque cuantizar el KV-cache no afecta la calidad en absoluto.",
+        "Nunca: el KV-cache es despreciable frente a los pesos en cualquier escenario.",
+        "Cuando el modelo es grande y el contexto es corto, porque ahí el KV-cache es lo que más ocupa."
+      ],
+      "correctIndex": 0,
+      "explanation": "En contexto largo el KV-cache puede ser una fracción enorme de la memoria (en Llama-2 7B con 10.000 tokens, ~5 GB en fp16, casi un tercio de los pesos). Por eso, si tu problema es contexto, la palanca que escala con el contexto es el KV-cache; si el modelo ni siquiera entra con contexto corto, la palanca son los pesos. Referencia: Hugging Face — Unlocking Longer Generation with Key-Value Cache Quantization; NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "Hugging Face — Unlocking Longer Generation with Key-Value Cache Quantization",
+      "sources": [
+        {
+          "title": "Hugging Face — Unlocking Longer Generation with Key-Value Cache Quantization",
+          "url": "https://huggingface.co/blog/kv-cache-quantization",
+          "claim": "Para Llama-2 7B con 10.000 tokens el KV-cache en fp16 ocupa ~5 GB (casi un tercio de los pesos en half precision); cuantizarlo reduce mucho la memoria con impacto mínimo en calidad, con trade-off entre memoria y velocidad de generación."
+        },
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "Tamaño del KV-cache por token = 2 × num_layers × (num_heads × dim_head) × bytes de precisión; se requiere por cada token de la secuencia y por cada elemento del batch."
+        }
+      ]
+    },
+    {
+      "id": "hw-q9",
+      "level": 3,
+      "difficulty": "Nivel 3 · Senior FDE",
+      "prompt": "Desplegás un asistente local en PCs Windows con GPU de 8 GB para un cliente. En pruebas aisladas todo iba rápido, pero en el piloto la latencia p95 se dispara a media mañana, cuando los usuarios abren Teams, el navegador y otras apps que usan la GPU. ¿Qué hacés?",
+      "options": [
+        "Lo tratás como presión de VRAM: redimensionás con una reserva explícita para el sistema operativo y otras apps (p. ej. ~2 GB), fijás contexto máximo y cuantización para que el modelo entre entero con esa reserva, y monitoreás el % GPU/CPU del runtime como señal de degradación, en vez de dimensionar con la VRAM nominal.",
+        "Aumentás el contexto para que el modelo tenga más margen para responder.",
+        "Cambiás a un modelo con más parámetros para ganar calidad y compensar la latencia.",
+        "Desactivás el KV-cache para ahorrar memoria manteniendo la misma latencia."
+      ],
+      "correctIndex": 0,
+      "explanation": "La VRAM nominal no es la VRAM disponible: el sistema y otras apps también la usan. Si el modelo más su KV-cache quedan justos, cualquier pico externo provoca offloading a RAM y el decode se vuelve lento. Dimensionar con reserva y vigilar el split CPU/GPU convierte una degradación silenciosa en una métrica accionable. Desactivar el KV-cache obliga a recalcular todo el contexto en cada token. Referencia: Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size; NVIDIA — Mastering LLM Techniques: Inference Optimization.",
+      "source": "Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size",
+      "sources": [
+        {
+          "title": "Ollama — FAQ: How can I tell if my model was loaded onto the GPU? / context window size",
+          "url": "https://docs.ollama.com/faq",
+          "claim": "`ollama ps` muestra en PROCESSOR si el modelo quedó 100% GPU, 100% CPU o repartido (p. ej. 48%/52% CPU/GPU); el contexto se configura con num_ctx u OLLAMA_CONTEXT_LENGTH (default 4096)."
+        },
+        {
+          "title": "NVIDIA — Mastering LLM Techniques: Inference Optimization",
+          "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+          "claim": "Tamaño del KV-cache por token = 2 × num_layers × (num_heads × dim_head) × bytes de precisión; se requiere por cada token de la secuencia y por cada elemento del batch."
+        }
+      ]
     }
   ],
   "workshops": [
@@ -225,6 +306,99 @@
       "starterCode": "GIB = 1024 ** 3\n\ndef estimate_vram_gb(\n    params_b,\n    bits,\n    layers,\n    kv_heads,\n    head_dim,\n    seq_len,\n    batch_size=1,\n    kv_bytes=2,\n    overhead_ratio=0.15,\n):\n    \"\"\"\n    Estima VRAM en GiB: pesos + KV-cache (K y V) + overhead de runtime.\n    Retorna {'weights_gb': float, 'kv_cache_gb': float, 'total_gb': float} (redondeado a 2 decimales).\n    \"\"\"\n    # TODO: implementar cálculo de pesos, KV-cache y total con overhead\n    raise NotImplementedError(\"Completá estimate_vram_gb\")\n\n\ndef recommend_gpu(total_gb, gpus):\n    \"\"\"\n    gpus: list[{'name': str, 'vram_gb': float}]\n    Retorna el nombre de la GPU más pequeña que soporta total_gb, o 'multi_gpu_required'.\n    \"\"\"\n    # TODO: implementar selección de GPU\n    raise NotImplementedError(\"Completá recommend_gpu\")\n",
       "referenceSolution": "GIB = 1024 ** 3\n\ndef estimate_vram_gb(\n    params_b,\n    bits,\n    layers,\n    kv_heads,\n    head_dim,\n    seq_len,\n    batch_size=1,\n    kv_bytes=2,\n    overhead_ratio=0.15,\n):\n    weights_gb = (params_b * 1e9 * (bits / 8.0)) / GIB\n    kv_bytes_total = 2 * layers * kv_heads * head_dim * seq_len * batch_size * kv_bytes\n    kv_cache_gb = kv_bytes_total / GIB\n    total_gb = (weights_gb + kv_cache_gb) * (1.0 + overhead_ratio)\n    return {\n        \"weights_gb\": round(weights_gb, 2),\n        \"kv_cache_gb\": round(kv_cache_gb, 2),\n        \"total_gb\": round(total_gb, 2),\n    }\n\n\ndef recommend_gpu(total_gb, gpus):\n    candidates = [g for g in gpus if g[\"vram_gb\"] >= total_gb]\n    if not candidates:\n        return \"multi_gpu_required\"\n    candidates.sort(key=lambda g: g[\"vram_gb\"])\n    return candidates[0][\"name\"]\n",
       "testCode": "from solution import estimate_vram_gb, recommend_gpu\n\nGPUS = [\n    {\"name\": \"RTX 4060 8GB\", \"vram_gb\": 8},\n    {\"name\": \"RTX 4090 24GB\", \"vram_gb\": 24},\n    {\"name\": \"A100 80GB\", \"vram_gb\": 80},\n]\n\n\ndef test_llama_8b_int4_gqa_entra_en_8gb():\n    est = estimate_vram_gb(8, 4, layers=32, kv_heads=8, head_dim=128, seq_len=8192, batch_size=2)\n    assert est[\"weights_gb\"] == 3.73\n    assert est[\"kv_cache_gb\"] == 2.0\n    assert est[\"total_gb\"] == 6.58\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"RTX 4060 8GB\"\n\n\ndef test_contexto_largo_y_batch_alto_disparan_kv_cache():\n    est = estimate_vram_gb(8, 4, layers=32, kv_heads=8, head_dim=128, seq_len=32768, batch_size=8)\n    assert est[\"kv_cache_gb\"] == 32.0\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"A100 80GB\"\n\n\ndef test_modelo_70b_fp16_requiere_multi_gpu():\n    est = estimate_vram_gb(70, 16, layers=80, kv_heads=8, head_dim=128, seq_len=8192, batch_size=1)\n    assert est[\"total_gb\"] > 80\n    assert recommend_gpu(est[\"total_gb\"], GPUS) == \"multi_gpu_required\"\n"
+    },
+    {
+      "id": "hw-w2",
+      "title": "Planificador de Contexto Local: máximo num_ctx sin offloading y techo de tokens/s",
+      "estimatedMinutes": 20,
+      "filename": "solution.py",
+      "signature": "max_context_tokens(params_b, bits, layers, kv_heads, head_dim, vram_gb, os_reserve_gb=2.0, kv_bytes=2, overhead_ratio=0.10)",
+      "inputs": [
+        {
+          "name": "params_b",
+          "type": "int | float",
+          "description": "Parámetros del modelo en miles de millones. `8` = 8.000 millones.",
+          "example": "8"
+        },
+        {
+          "name": "bits",
+          "type": "int",
+          "description": "Bits por peso de la cuantización de los pesos (16, 8, 4…).",
+          "example": "4"
+        },
+        {
+          "name": "layers",
+          "type": "int",
+          "description": "Cantidad de capas del transformer.",
+          "example": "32"
+        },
+        {
+          "name": "kv_heads",
+          "type": "int",
+          "description": "Cabezas de key/value (con GQA son menos que las de query).",
+          "example": "8"
+        },
+        {
+          "name": "head_dim",
+          "type": "int",
+          "description": "Dimensión de cada cabeza.",
+          "example": "128"
+        },
+        {
+          "name": "vram_gb",
+          "type": "int | float",
+          "description": "VRAM física de la GPU en GiB.",
+          "example": "8"
+        },
+        {
+          "name": "os_reserve_gb",
+          "type": "float",
+          "description": "GiB que dejás libres para Windows y otras apps. Por defecto `2.0`; un test lo pone en `0`.",
+          "example": "2.0"
+        },
+        {
+          "name": "kv_bytes",
+          "type": "int",
+          "description": "Bytes por elemento del KV-cache: `2` = FP16, `1` = KV-cache cuantizado a 8 bits.",
+          "example": "1"
+        },
+        {
+          "name": "overhead_ratio",
+          "type": "float",
+          "description": "Fracción extra sobre los pesos por overhead del runtime. Por defecto `0.10` (10%), el que usan los tests.",
+          "example": "0.10"
+        },
+        {
+          "name": "kv_bytes_per_token(layers, kv_heads, head_dim, kv_bytes=2)",
+          "type": "función → int",
+          "description": "Función auxiliar que también testean: devuelve los bytes de KV-cache de UN token (keys y values, todas las capas).",
+          "example": "kv_bytes_per_token(32, 8, 128) → 131072",
+          "returns": "int"
+        },
+        {
+          "name": "decode_tps_ceiling(params_b, bits, bandwidth_gbs)",
+          "type": "función → float",
+          "description": "Techo teórico de tokens/s en decode con batch 1. `bandwidth_gbs` es el ancho de banda de memoria de la GPU en GB/s (decimal, 1e9).",
+          "example": "decode_tps_ceiling(8, 4, 272) → 68.0",
+          "returns": "float redondeado a 1 decimal"
+        }
+      ],
+      "objective": "Calculá cuánto contexto podés darle a un modelo local para que quede 100% en GPU dejando reserva para el sistema, y estimá el techo de velocidad de decode por ancho de banda.",
+      "requirements": [
+        "`kv_bytes_per_token` = 2 (keys y values) × layers × kv_heads × head_dim × kv_bytes.",
+        "Pesos en bytes = params_b × 1e9 × bits / 8. Memoria usable = (vram_gb − os_reserve_gb) × 1024³.",
+        "Presupuesto para KV-cache = memoria usable − pesos × (1 + overhead_ratio). Si es ≤ 0, devolvé `0`.",
+        "`max_context_tokens` devuelve los tokens que entran en el presupuesto, redondeados hacia abajo al múltiplo de 256 más cercano.",
+        "`decode_tps_ceiling` = bandwidth_gbs × 1e9 / bytes de pesos, redondeado a 1 decimal (cada token nuevo lee todos los pesos; ignorá el KV-cache en este techo)."
+      ],
+      "example": {
+        "input": "max_context_tokens(8, 4, layers=32, kv_heads=8, head_dim=128, vram_gb=8)",
+        "output": "15360"
+      },
+      "description": "Tu sesión: VRAM = escritorio, KV-cache = bloc de notas encima, reserva para Windows y offloading cuando no entra. Convertí esa intuición en un planificador que te diga el num_ctx máximo seguro y cuánto ganás cuantizando el KV-cache.",
+      "starterCode": "def kv_bytes_per_token(layers, kv_heads, head_dim, kv_bytes=2):\n    \"\"\"Bytes de KV-cache que ocupa UN token (keys + values, todas las capas).\"\"\"\n    raise NotImplementedError(\"Completá kv_bytes_per_token\")\n\n\ndef max_context_tokens(params_b, bits, layers, kv_heads, head_dim, vram_gb,\n                       os_reserve_gb=2.0, kv_bytes=2, overhead_ratio=0.10):\n    \"\"\"Máximo de tokens de contexto que entran 100% en GPU (múltiplo de 256, o 0).\"\"\"\n    raise NotImplementedError(\"Completá max_context_tokens\")\n\n\ndef decode_tps_ceiling(params_b, bits, bandwidth_gbs):\n    \"\"\"Techo teórico de tokens/s en decode con batch 1 (redondeado a 1 decimal).\"\"\"\n    raise NotImplementedError(\"Completá decode_tps_ceiling\")\n",
+      "referenceSolution": "import math\n\n\ndef kv_bytes_per_token(layers, kv_heads, head_dim, kv_bytes=2):\n    return 2 * layers * kv_heads * head_dim * kv_bytes\n\n\ndef max_context_tokens(params_b, bits, layers, kv_heads, head_dim, vram_gb,\n                       os_reserve_gb=2.0, kv_bytes=2, overhead_ratio=0.10):\n    weights = params_b * 1e9 * bits / 8\n    usable = (vram_gb - os_reserve_gb) * 1024 ** 3\n    budget = usable - weights * (1 + overhead_ratio)\n    if budget <= 0:\n        return 0\n    tokens = int(budget // kv_bytes_per_token(layers, kv_heads, head_dim, kv_bytes))\n    return (tokens // 256) * 256\n\n\ndef decode_tps_ceiling(params_b, bits, bandwidth_gbs):\n    weight_bytes = params_b * 1e9 * bits / 8\n    return round(bandwidth_gbs * 1e9 / weight_bytes, 1)\n",
+      "testCode": "import pytest\nfrom solution import kv_bytes_per_token, max_context_tokens, decode_tps_ceiling\n\nLLAMA_8B = dict(layers=32, kv_heads=8, head_dim=128)\n\n\ndef test_kv_por_token_fp16_con_gqa():\n    assert kv_bytes_per_token(**LLAMA_8B) == 131072\n\n\ndef test_kv_por_token_en_8_bits_es_la_mitad():\n    assert kv_bytes_per_token(**LLAMA_8B, kv_bytes=1) == 65536\n\n\ndef test_8b_int4_en_gpu_de_8gb_con_reserva_de_windows():\n    assert max_context_tokens(8, 4, vram_gb=8, **LLAMA_8B) == 15360\n\n\ndef test_cuantizar_kv_cache_casi_duplica_el_contexto():\n    assert max_context_tokens(8, 4, vram_gb=8, kv_bytes=1, **LLAMA_8B) == 30976\n\n\ndef test_sin_reserva_entra_mas_contexto_pero_es_riesgoso():\n    con = max_context_tokens(8, 4, vram_gb=8, **LLAMA_8B)\n    sin = max_context_tokens(8, 4, vram_gb=8, os_reserve_gb=0, **LLAMA_8B)\n    assert sin > con\n    assert sin % 256 == 0\n\n\ndef test_modelo_que_no_entra_devuelve_cero():\n    assert max_context_tokens(70, 4, layers=80, kv_heads=8, head_dim=128, vram_gb=8) == 0\n\n\ndef test_techo_de_decode_limitado_por_ancho_de_banda():\n    assert decode_tps_ceiling(8, 4, 272) == 68.0\n    assert decode_tps_ceiling(8, 16, 272) == 17.0\n\n\ndef test_cuantizar_pesos_sube_el_techo_de_tokens_por_segundo():\n    assert decode_tps_ceiling(8, 4, 1008) > decode_tps_ceiling(8, 8, 1008)\n"
     }
   ]
 }
