@@ -7,7 +7,7 @@
   "totalGoldEarned": 7568,
   "totalHabitsCompleted": 963,
   "totalQuestsCompleted": 116,
-  "lastPlayedDate": "Fri Jan 01 2027",
+  "lastPlayedDate": "Sat Jan 02 2027",
   "domains": [
     {
       "id": "psychologicalWellbeing",
@@ -14856,6 +14856,10 @@
           "quest_ventas_d03"
         ],
         "2027-01-01": [
+          "quest_ventas_d02",
+          "quest_ventas_d03"
+        ],
+        "2027-01-02": [
           "quest_ventas_d02",
           "quest_ventas_d03"
         ]
